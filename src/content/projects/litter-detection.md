@@ -1,6 +1,6 @@
 ---
 slug: litter-detection
-title: Drone Litter Mapping + Recovery System
+title: Drone Litter Mapping System
 subtitle: >-
   An F450 drone that finds litter from the air, GPS-tags it, posts it to a
   mapping backend — while a separate walking robot handles the recovery.
@@ -9,7 +9,7 @@ summary: >-
   companion flies GPS waypoint surveys, detects litter with YOLOv5 (90%
   accuracy), syncs camera frames to telemetry, and files every hit into a
   PostGIS-backed litter map. A ROS2 walking robot built for recovery rounds out
-  the system, documented in a published paper.
+  the system, documented in a paper.
 category: Hardware / Robotics
 year: '2025'
 status: RESEARCH
@@ -22,7 +22,7 @@ metrics:
     value: 500 g stable
   - label: Data Loop
     value: Drone → Postgres API → Map
-badge: Published Paper · YOLOv5 · 90% Detection
+badge: YOLOv5 · 90% Detection
 featured: true
 media:
   - type: video
@@ -86,7 +86,6 @@ caseStudyText:
     Walking Robot project).
   outcome: >-
     90% detection accuracy in outdoor tests, ~1 m loiter/landing accuracy, 500 g
-    carried with no attitude degradation, and a documented end-to-end system:
-    survey → detect → GPS tag → map → walk and pick up. Published as the
-    Autonomous Litter Detection and Recovery System research paper.
+    carried with no attitude degradation. Drone survey, detection and mapping
+    working. Recovery robot is a walking prototype I didn't end up finishing.
 ---
