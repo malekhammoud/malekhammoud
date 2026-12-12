@@ -141,7 +141,6 @@ module.exports = ({ theme }) => ({
       figcaption: {
         fontFamily: 'var(--font-mono)',
         fontSize: theme('fontSize.xs')[0],
-        textTransform: 'uppercase',
         marginTop: '0.75rem',
       },
 

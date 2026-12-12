@@ -1,7 +1,8 @@
 import { Archivo, Newsreader, Martian_Mono } from 'next/font/google'
 
-// Industrial grotesque, highway-signage lineage. The width axis is what makes
-// the headlines read as engineering signage rather than another startup sans.
+// Wide industrial grotesque, highway-signage lineage. The width axis is what
+// makes the headlines read as engineering signage rather than another startup
+// sans; `display-wide` in site.css sets it.
 export const displayFont = Archivo({
   subsets: ['latin'],
   axes: ['wdth'],
@@ -9,19 +10,19 @@ export const displayFont = Archivo({
   variable: '--font-display',
 })
 
-// Serif body — reads as documentation, not marketing.
-// Next has no metric overrides for Newsreader, so the automatic size-adjust
-// fallback is disabled and a close serif is named explicitly. Without this the
-// build warns and the swap is measured against a mismatched default.
+// Serif body — reads as documentation, not marketing. Both cuts are loaded:
+// the hero and log pull-quotes use the italic, and a synthesised oblique is
+// not the same thing.
 export const bodyFont = Newsreader({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-body',
   adjustFontFallback: false,
   fallback: ['Georgia', 'Times New Roman', 'serif'],
 })
 
-// Spec labels, figure numbers, data.
+// Spec labels, years, figure numbers, data.
 export const monoFont = Martian_Mono({
   subsets: ['latin'],
   display: 'swap',

@@ -6,7 +6,7 @@ import clsx from 'clsx'
  * same voice as the footnotes. Width/height come from the data so the frame
  * holds its place while the image loads.
  */
-export function MediaFrame({ src, alt, width, height, caption, className, priority = false }) {
+export function MediaFrame({ src, alt, width, height, caption, className, preload = false }) {
   return (
     <figure className={clsx('my-10 first:mt-0', className)}>
       <div className="overflow-hidden rounded border border-rule bg-panel">
@@ -16,7 +16,7 @@ export function MediaFrame({ src, alt, width, height, caption, className, priori
           width={width}
           height={height}
           sizes="(min-width: 768px) 46rem, 100vw"
-          priority={priority}
+          preload={preload}
           className="h-auto w-full"
         />
       </div>

@@ -189,7 +189,7 @@ export function LogEditor({ initial, mode }) {
                 name="featured"
                 checked={featured}
                 onChange={(e) => setFeatured(e.target.checked)}
-                className="h-4 w-4 accent-[#1E4D3B]"
+                className="h-4 w-4 accent-[#2B5436]"
               />
             </label>
             {featured && (

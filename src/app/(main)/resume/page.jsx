@@ -1,6 +1,5 @@
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
-import { Counter } from '@/components/Counter'
 import { Reveal } from '@/components/Reveal'
 import { siteConfig } from '@/lib/site'
 import {
@@ -134,8 +133,8 @@ export default function Resume() {
 <Container>
       <header className="py-12 sm:py-20">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="animate-rise font-mono text-2xs uppercase tracking-[0.14em] text-accent">
-            Resume — the living version of the PDF
+          <p className="animate-rise font-display text-sm font-semibold text-accent">
+            The living version of the PDF
           </p>
           <Button
             href={siteConfig.resumeUrl}
@@ -148,7 +147,7 @@ export default function Resume() {
           </Button>
         </div>
         <h1
-          className="animate-rise mt-6 font-display text-5xl font-semibold sm:text-6xl"
+          className="animate-rise mt-6 font-display text-5xl font-bold sm:text-6xl"
           style={{ animationDelay: '60ms' }}
         >
           {siteConfig.name}.
@@ -158,7 +157,7 @@ export default function Resume() {
           style={{ animationDelay: '120ms' }}
         >
           Software &amp; systems builder, first-year CS at McMaster, seeking
-          a software engineering internship for Summer 2027..
+          a software engineering internship for Summer 2027.
         </p>
 
         <div
@@ -189,11 +188,12 @@ export default function Resume() {
           <dl className="grid grid-cols-2 gap-x-6 gap-y-10 py-8 sm:grid-cols-4 sm:py-10">
             {stats.map((stat, i) => (
               <Reveal as="div" key={stat.label} delay={i * 80}>
-                <dt className="font-mono text-2xs uppercase leading-tight tracking-[0.12em] text-mute">
+                <dt className="font-display text-[0.8rem] font-semibold leading-snug text-mute">
                   {stat.label}
                 </dt>
-                <dd className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
-                  <Counter value={stat.value} suffix={stat.suffix} />
+                <dd className="mt-3 font-display text-4xl font-bold sm:text-5xl">
+                  {stat.value.toLocaleString('en-US')}
+                  {stat.suffix}
                 </dd>
               </Reveal>
             ))}
@@ -208,7 +208,7 @@ export default function Resume() {
             {skills.map((group, i) => (
               <Reveal key={group.label} delay={Math.min(i * 60, 180)}>
                 <div className="h-full rounded border border-rule bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/60">
-                  <h3 className="font-mono text-2xs uppercase tracking-[0.12em] text-accent">
+                  <h3 className="font-display text-xs font-semibold text-field">
                     {group.label}
                   </h3>
                   <ul className="mt-3 flex flex-wrap gap-1.5">

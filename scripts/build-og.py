@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
 """
-Builds public/og.png (1200x630): the cursor-M mark centered, the wordmark
-above, the accent rule beneath it, and the tagline below. Fonts are Noto
-Sans / Noto Sans Mono, stand-ins for the site's Archivo and Martian Mono.
+Builds public/og.png (1200x630): the hero portrait on the right, the name and
+the site's line on the left, over the engineering-pad paper. Fonts are Noto
+Sans / Noto Serif / Noto Sans Mono, stand-ins for Archivo, Newsreader and
+Martian Mono (the site's licensed faces, not installed here).
 
-The mark itself is NOT drawn here: it is cropped from src/app/icon.png
-(block cells 1..14) and upscaled, so the OG image can never drift from
-the favicon.
+The palette matches tailwind.config.js. Regenerate with:
+    python3 scripts/build-og.py
 """
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-INK = (23, 25, 29)
-SURFACE = (234, 236, 235)
-ACCENT = (30, 77, 59)
-MUTE = (90, 96, 102)
+INK = (26, 26, 22)
+SURFACE = (244, 242, 234)
+ACCENT = (169, 52, 16)
+SAFETY = (214, 75, 31)
+MUTE = (86, 90, 81)
+RULE = (213, 210, 197)
 
 W, H = 1200, 630
+PHOTO_W = 540
 
-FONT_DISPLAY = ImageFont.truetype("/usr/share/fonts/noto/NotoSans-Bold.ttf", 88)
-FONT_MONO = ImageFont.truetype("/usr/share/fonts/noto/NotoSansMono-Bold.ttf", 30)
+FONT_NAME = ImageFont.truetype("/usr/share/fonts/noto/NotoSans-Bold.ttf", 94)
+FONT_LINE = ImageFont.truetype("/usr/share/fonts/noto/NotoSans-Regular.ttf", 28)
+FONT_MONO = ImageFont.truetype("/usr/share/fonts/noto/NotoSansMono-Regular.ttf", 18)
 
 
 def tracked_size(font, text, tracking):
-    total = 0
-    for ch in text:
-        total += font.getlength(ch) + tracking
-    return total - tracking
+    return sum(font.getlength(ch) + tracking for ch in text) - tracking
 
 
 def draw_tracked(draw, font, xy, text, tracking, fill):
@@ -36,40 +37,60 @@ def draw_tracked(draw, font, xy, text, tracking, fill):
         x += font.getlength(ch) + tracking
 
 
-def crop_mark(block_px):
-    """The brand mark from public/brand-mark.png, scaled to block_px wide."""
-    mark = Image.open("public/brand-mark.png").convert("RGBA")
-    ratio = mark.height / mark.width
-    return mark.resize((block_px, int(block_px * ratio)), Image.LANCZOS)
+img = Image.new("RGB", (W, H), SURFACE).convert("RGBA")
 
+# The pad's grid, only on the paper side.
+grid = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+gd = ImageDraw.Draw(grid)
+for x in range(0, W, 24):
+    gd.line([(x, 0), (x, H)], fill=(43, 84, 54, 10), width=1)
+for y in range(0, H, 24):
+    gd.line([(0, y), (W, y)], fill=(43, 84, 54, 10), width=1)
+for x in range(0, W, 120):
+    gd.line([(x, 0), (x, H)], fill=(43, 84, 54, 22), width=1)
+for y in range(0, H, 120):
+    gd.line([(0, y), (W, y)], fill=(43, 84, 54, 22), width=1)
+img = Image.alpha_composite(img, grid)
 
-img = Image.new("RGB", (W, H), SURFACE)
+# The current portrait, cropped to the card's right edge.
+photo = Image.open("public/images/photos/Malek_Hammoud.webp").convert("RGB")
+photo = ImageOps.fit(
+    photo,
+    (PHOTO_W, H),
+    method=Image.LANCZOS,
+    centering=(0.5, 0.4),
+)
+img.paste(photo, (W - PHOTO_W, 0))
+
 draw = ImageDraw.Draw(img)
 
+# The name, stacked like the hero.
+draw_tracked(draw, FONT_NAME, (64, 98), "MALEK", 2, INK)
+draw_tracked(draw, FONT_NAME, (64, 188), "HAMMOUD", 2, INK)
 
-def center_x(font, text, tracking):
-    return (W - tracked_size(font, text, tracking)) / 2
+# The hero's orange rule.
+draw.rectangle((64, 324, 160, 329), fill=SAFETY)
 
+# The line that carries the whole site.
+draw.text((64, 366), "I build software", font=FONT_LINE, fill=INK)
+draw.text((64, 404), "that has to work.", font=FONT_LINE, fill=INK)
 
-# Wordmark.
-title = "MALEK HAMMOUD"
-tw = tracked_size(FONT_DISPLAY, title, 10)
-draw_tracked(draw, FONT_DISPLAY, ((W - tw) / 2, 96), title, 10, INK)
+# Footer line.
+draw.text(
+    (64, 552),
+    "malekhammoud.com",
+    font=FONT_MONO,
+    fill=ACCENT,
+)
+draw.text(
+    (W - PHOTO_W - 64 - draw.textlength("LONDON, ON", font=FONT_MONO), 552),
+    "LONDON, ON",
+    font=FONT_MONO,
+    fill=MUTE,
+)
 
-# Accent rule (the hero's draw-in line).
-rule_w = 96
-for y in range(214, 217):
-    draw.rectangle(((W - rule_w) // 2, y, (W + rule_w) // 2, y + 1), fill=ACCENT)
+# A thin edge where paper meets photograph.
+draw.rectangle((W - PHOTO_W - 1, 0, W - PHOTO_W, H), fill=RULE)
 
-# Mark, centered.
-block = 205
-mark_img = crop_mark(block)
-img.paste(mark_img, ((W - block) // 2, 260), mark_img)
-
-# Tagline.
-tag = "SOFTWARE & SYSTEMS BUILDER"
-tw = tracked_size(FONT_MONO, tag, 6)
-draw_tracked(draw, FONT_MONO, ((W - tw) / 2, 514), tag, 6, MUTE)
-
-img.save("public/og.png")
+img.convert("RGB").save("public/og.png", optimize=True)
 print("wrote public/og.png")

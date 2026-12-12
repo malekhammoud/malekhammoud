@@ -62,7 +62,7 @@ export default async function LogDetailPage(props) {
         <nav aria-label="Breadcrumb">
           <Link
             href="/logs"
-            className="font-mono text-2xs uppercase tracking-[0.12em] text-mute transition hover:text-accent"
+            className="font-display text-sm font-semibold text-mute transition hover:text-accent"
           >
             ← All engineering logs
           </Link>
@@ -77,7 +77,7 @@ export default async function LogDetailPage(props) {
               <span>·</span>
               <span>{log.readTime}</span>
               <span>·</span>
-              <span className="uppercase">{log.category}</span>
+              <span>{log.category}</span>
               {source && (
                 <>
                   <span>·</span>
@@ -93,7 +93,7 @@ export default async function LogDetailPage(props) {
               )}
             </div>
 
-            <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="display-wide mt-4 font-display text-3xl font-bold sm:text-4xl lg:text-5xl">
               {log.title}
             </h1>
 
@@ -198,9 +198,9 @@ export default async function LogDetailPage(props) {
 
           {/* Related Case Study Bridge */}
           {related && (
-            <div className="mt-14 rounded border border-rule bg-panel/40 p-6">
-              <p className="font-mono text-2xs uppercase tracking-[0.12em] text-accent font-medium">
-                Related Project Case Study
+            <div className="mt-14 rounded-sm border border-field/25 bg-field/[0.06] p-6">
+              <p className="font-mono text-xs font-medium text-field">
+                Related project case study
               </p>
               <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
@@ -213,7 +213,7 @@ export default async function LogDetailPage(props) {
                 </div>
                 <Link
                   href={`/projects/${related.slug}`}
-                  className="inline-flex shrink-0 items-center gap-1 rounded bg-accent px-4 py-2 font-mono text-xs font-medium text-surface transition hover:bg-accent/90"
+                  className="inline-flex shrink-0 items-center gap-1 rounded bg-field px-4 py-2 font-display text-sm font-semibold text-surface transition hover:bg-accent"
                 >
                   View Case Study →
                 </Link>

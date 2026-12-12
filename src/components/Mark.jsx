@@ -16,7 +16,6 @@ export function Mark({ size = 16 } = {}) {
       width={Math.round(size)}
       height={Math.round(size * 1.16)}
       sizes={`${Math.round(size)}px`}
-      priority
       unoptimized
       className="shrink-0 block"
     />
