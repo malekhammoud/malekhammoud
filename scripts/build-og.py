@@ -83,8 +83,8 @@ draw.text(
     fill=ACCENT,
 )
 draw.text(
-    (W - PHOTO_W - 64 - draw.textlength("LONDON, ON", font=FONT_MONO), 552),
-    "LONDON, ON",
+    (W - PHOTO_W - 64 - draw.textlength("HAMILTON, ON", font=FONT_MONO), 552),
+    "HAMILTON, ON",
     font=FONT_MONO,
     fill=MUTE,
 )

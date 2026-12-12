@@ -19,7 +19,7 @@ function Hero() {
       <div>
         <p className="intro font-display text-sm font-semibold">
           Malek Hammoud{' '}
-          <span className="font-normal text-mute">— London, Ontario</span>
+          <span className="font-normal text-mute">— Hamilton, Ontario</span>
         </p>
 
         <h1

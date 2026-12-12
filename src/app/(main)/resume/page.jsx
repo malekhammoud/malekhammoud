@@ -1,29 +1,32 @@
+import clsx from 'clsx'
+
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
-import { Reveal } from '@/components/Reveal'
 import { siteConfig } from '@/lib/site'
 import {
   awards,
   education,
   experience,
   links,
+  profile,
   projects,
+  securityResearch,
   skills,
+  teams,
 } from '@/lib/resume'
-import clsx from 'clsx'
 
 export const metadata = {
   title: 'Resume',
   description:
-    'Malek Hammoud — Honours CS at McMaster. Experience, technical projects, skills, honours, and a printable PDF.',
+    'Malek Hammoud — Honours CS at McMaster. Experience, technical projects, security research, leadership, skills, honours, and a printable CV.',
   alternates: { canonical: '/resume' },
 }
 
 const stats = [
   { value: 2000, suffix: '+', label: 'Monthly users on IsMyTripSafe' },
   { value: 700, suffix: '+', label: 'Downloads of Flow Arch OS' },
-  { value: 2, suffix: '', label: 'Internships before university' },
-  { value: 5, suffix: '/5', label: 'AP Computer Science A' },
+  { value: 3, suffix: '', label: 'Hackathon podiums' },
+  { value: 1, suffix: 'st', label: 'Hack the North 2026, Dominion Dynamics track' },
 ]
 
 function SectionTitle({ index, children }) {
@@ -33,7 +36,10 @@ function SectionTitle({ index, children }) {
         {index}
       </span>
       <h2 className="font-display text-2xl font-semibold">{children}</h2>
-      <span aria-hidden="true" className="h-px flex-1 translate-y-[-4px] bg-rule" />
+      <span
+        aria-hidden="true"
+        className="h-px flex-1 translate-y-[-4px] bg-rule"
+      />
     </div>
   )
 }
@@ -88,9 +94,7 @@ function ProjectCard({ project, featured = false }) {
     >
       <div>
         {project.accolade && (
-          <p className="font-mono text-2xs uppercase tracking-[0.12em] text-accent">
-            {project.accolade}
-          </p>
+          <p className="font-mono text-2xs text-accent">{project.accolade}</p>
         )}
         <h3
           className={clsx(
@@ -121,6 +125,12 @@ function ProjectCard({ project, featured = false }) {
         </span>
       </p>
 
+      {project.stack && (
+        <p className="mt-1.5 font-mono text-xs leading-relaxed text-mute">
+          {project.stack}
+        </p>
+      )}
+
       <Bullets notes={project.notes} />
     </article>
   )
@@ -128,13 +138,14 @@ function ProjectCard({ project, featured = false }) {
 
 export default function Resume() {
   const contactLinks = links.filter((link) => !link.primary)
+  const projectGroups = [...new Set(projects.map((project) => project.group))]
 
   return (
-<Container>
+    <Container>
       <header className="py-12 sm:py-20">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <p className="animate-rise font-display text-sm font-semibold text-accent">
-            The living version of the PDF
+            The living version of the CV
           </p>
           <Button
             href={siteConfig.resumeUrl}
@@ -143,7 +154,7 @@ export default function Resume() {
             variant="secondary"
             className="no-print animate-rise shrink-0"
           >
-            Download PDF ↓
+            Download CV ↓
           </Button>
         </div>
         <h1
@@ -153,13 +164,17 @@ export default function Resume() {
           {siteConfig.name}.
         </h1>
         <p
-          className="animate-rise mt-5 max-w-[56ch] text-lg leading-relaxed text-mute"
+          className="animate-rise mt-5 max-w-[62ch] text-lg leading-relaxed text-mute"
           style={{ animationDelay: '120ms' }}
         >
-          Software &amp; systems builder, first-year CS at McMaster, seeking
-          a software engineering internship for Summer 2027.
+          {profile}
+        </p>{' '}
+        <p
+          className="animate-rise mt-4 font-display text-sm font-semibold text-field"
+          style={{ animationDelay: '150ms' }}
+        >
+          Looking for a software engineering internship for Summer 2027.
         </p>
-
         <div
           className="animate-rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-xs"
           style={{ animationDelay: '180ms' }}
@@ -184,171 +199,206 @@ export default function Resume() {
         </div>
       </header>
 
-        <Reveal className="border-y border-rule">
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 py-8 sm:grid-cols-4 sm:py-10">
-            {stats.map((stat, i) => (
-              <Reveal as="div" key={stat.label} delay={i * 80}>
-                <dt className="font-display text-[0.8rem] font-semibold leading-snug text-mute">
-                  {stat.label}
-                </dt>
-                <dd className="mt-3 font-display text-4xl font-bold sm:text-5xl">
-                  {stat.value.toLocaleString('en-US')}
-                  {stat.suffix}
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
-        </Reveal>
-
-        <section className="py-12 sm:py-16">
-          <Reveal>
-            <SectionTitle index="01">Technical skills</SectionTitle>
-          </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {skills.map((group, i) => (
-              <Reveal key={group.label} delay={Math.min(i * 60, 180)}>
-                <div className="h-full rounded border border-rule bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/60">
-                  <h3 className="font-display text-xs font-semibold text-field">
-                    {group.label}
-                  </h3>
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {group.items.map((item) => (
-                      <li
-                        key={item}
-                        className="rounded border border-rule bg-surface px-2.5 py-1 font-mono text-xs text-mute transition-colors duration-300 hover:border-accent/60 hover:text-ink"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <section className="py-12 sm:py-16">
-          <Reveal>
-            <SectionTitle index="02">Experience</SectionTitle>
-          </Reveal>
-          <ul className="group grid gap-10">
-            {experience.map((role, i) => (
-              <Reveal
-                as="li"
-                key={role.company}
-                delay={Math.min(i * 80, 160)}
-              >
-                <Entry
-                  dates={`${role.start} – ${role.end}`}
-                  location={role.location}
-                >
-                  <h3 className="font-display text-xl font-semibold">
-                    {role.title}
-                  </h3>
-                  <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em] text-mute">
-                    <span className="font-bold text-ink">{role.company}</span>
-                  </p>
-                  <Bullets notes={role.notes} />
-                </Entry>
-              </Reveal>
-            ))}
-          </ul>
-        </section>
-
-        <section className="py-12 sm:py-16">
-          <Reveal>
-            <SectionTitle index="03">Technical projects</SectionTitle>
-          </Reveal>
-          <ul className="grid gap-4 lg:grid-cols-2">
-            {projects.map((project, i) => (
-              <Reveal
-                as="li"
-                key={project.name}
-                delay={Math.min(i * 70, 140)}
-                className={i === 0 ? 'lg:col-span-2' : undefined}
-              >
-                <ProjectCard project={project} featured={i === 0} />
-              </Reveal>
-            ))}
-          </ul>
-        </section>
-
-        <section className="py-12 sm:py-16">
-          <Reveal>
-            <SectionTitle index="04">Education</SectionTitle>
-          </Reveal>
-          <ul className="group grid gap-8">
-            {education.map((item, i) => (
-              <Reveal
-                as="li"
-                key={item.school}
-                delay={Math.min(i * 80, 160)}
-              >
-                <Entry
-                  dates={`${item.start} – ${item.end}`}
-                  location={item.location}
-                >
-                  <h3 className="font-display text-xl font-semibold">
-                    {item.school}
-                  </h3>
-                  <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em] text-mute">
-                    {item.programme}
-                  </p>
-                  <Bullets notes={item.notes} />
-                </Entry>
-              </Reveal>
-            ))}
-          </ul>
-        </section>
-
-        <section className="py-12 sm:py-16">
-          <Reveal>
-            <SectionTitle index="05">
-              Honours, awards &amp; security research
-            </SectionTitle>
-          </Reveal>
-          <div className="grid gap-8 md:grid-cols-2 md:gap-x-8">
-            {awards.map((group, i) => (
-              <Reveal key={group.label} delay={Math.min(i * 70, 140)}>
-                <h3 className="font-mono text-2xs uppercase tracking-[0.12em] text-accent">
-                  {group.label}
-                </h3>
-                <ul className="mt-3 space-y-2">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex gap-2.5 text-sm leading-relaxed">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[7px] block h-1.5 w-1.5 shrink-0 rounded-full bg-rule"
-                      />
-                      <span className="min-w-0">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <div className="no-print pb-16 pt-4 sm:pb-20">
-          <Reveal>
-            <div className="flex flex-col items-start justify-between gap-6 rounded border border-rule bg-panel/40 p-7 sm:flex-row sm:items-center sm:p-8">
-              <div>
-<h2 className="font-display text-xl font-semibold">
-                  Prefer a static copy?
-                </h2>
-              </div>
-              <Button
-                href={siteConfig.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                className="shrink-0"
-              >
-                Download PDF
-              </Button>
+      <div className="border-y border-rule">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 py-8 sm:grid-cols-4 sm:py-10">
+          {stats.map((stat) => (
+            <div key={stat.label}>
+              <dt className="font-display text-[0.8rem] font-semibold leading-snug text-mute">
+                {stat.label}
+              </dt>
+              <dd className="mt-3 font-display text-4xl font-bold sm:text-5xl">
+                {stat.value.toLocaleString('en-US')}
+                {stat.suffix}
+              </dd>
             </div>
-          </Reveal>
+          ))}
+        </dl>
+      </div>
+
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="01">Technical skills</SectionTitle>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {skills.map((group, i) => (
+            <div
+              key={group.label}
+              className={clsx(
+                'h-full rounded border border-rule bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/60',
+                i === skills.length - 1 && 'sm:col-span-2',
+              )}
+            >
+              <h3 className="font-display text-xs font-semibold text-field">
+                {group.label}
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded border border-rule bg-surface px-2.5 py-1 font-mono text-xs text-mute transition-colors duration-300 hover:border-accent/60 hover:text-ink"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="02">Experience</SectionTitle>
+        <ul className="group grid gap-10">
+          {experience.map((role) => (
+            <Entry
+              key={role.company}
+              dates={role.dates || `${role.start} – ${role.end}`}
+              location={role.location}
+            >
+              <h3 className="font-display text-xl font-semibold">
+                {role.title}
+              </h3>
+              <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em] text-mute">
+                <span className="font-bold text-ink">{role.company}</span>
+              </p>
+              <Bullets notes={role.notes} />
+            </Entry>
+          ))}
+        </ul>
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="03">Technical projects</SectionTitle>
+
+        {projectGroups.map((group) => {
+          const groupProjects = projects.filter(
+            (project) => project.group === group,
+          )
+          // An odd group reads better with its first project as a full-width
+          // lead; an even group fills two neat rows.
+          const featureFirst = groupProjects.length % 2 === 1
+
+          return (
+            <div key={group} className="mt-9 first:mt-0">
+              <h3 className="font-display text-xs font-semibold text-field">
+                {group}
+              </h3>
+              <ul className="mt-3 grid gap-4 lg:grid-cols-2">
+                {groupProjects.map((project, i) => (
+                  <li
+                    key={project.name}
+                    className={
+                      featureFirst && i === 0 ? 'lg:col-span-2' : undefined
+                    }
+                  >
+                    <ProjectCard
+                      project={project}
+                      featured={featureFirst && i === 0}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })}
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="04">Security research</SectionTitle>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {securityResearch.map((item) => (
+            <li
+              key={item}
+              className="rounded border border-rule bg-panel/40 p-5 text-sm leading-relaxed"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="05">Teams &amp; leadership</SectionTitle>
+        <ul className="group grid gap-8">
+          {teams.map((team) => (
+            <Entry
+              key={team.org}
+              dates={`${team.start} – ${team.end}`}
+              location={team.location}
+            >
+              <h3 className="font-display text-xl font-semibold">
+                {team.role}
+              </h3>
+              <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em] text-mute">
+                <span className="font-bold text-ink">{team.org}</span>
+              </p>
+              <Bullets notes={team.notes} />
+            </Entry>
+          ))}
+        </ul>
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="06">Education</SectionTitle>
+        <ul className="group grid gap-8">
+          {education.map((item) => (
+            <Entry
+              key={item.school}
+              dates={`${item.start} – ${item.end}`}
+              location={item.location}
+            >
+              <h3 className="font-display text-xl font-semibold">
+                {item.school}
+              </h3>
+              <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em] text-mute">
+                {item.programme}
+              </p>
+              <Bullets notes={item.notes} />
+            </Entry>
+          ))}
+        </ul>
+      </section>
+
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="07">Honours &amp; awards</SectionTitle>
+        <div className="grid gap-8 md:grid-cols-2 md:gap-x-8">
+          {awards.map((group) => (
+            <div key={group.label}>
+              <h3 className="font-display text-xs font-semibold text-field">
+                {group.label}
+              </h3>
+              <ul className="mt-3 space-y-2">
+                {group.items.map((item) => (
+                  <li key={item} className="flex gap-2.5 text-sm leading-relaxed">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[7px] block h-1.5 w-1.5 shrink-0 rounded-full bg-rule"
+                    />
+                    <span className="min-w-0">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="no-print pb-16 pt-4 sm:pb-20">
+        <div className="flex flex-col items-start justify-between gap-6 rounded border border-rule bg-panel/40 p-7 sm:flex-row sm:items-center sm:p-8">
+          <div>
+            <h2 className="font-display text-xl font-semibold">
+              Prefer a static copy?
+            </h2>
+          </div>
+          <Button
+            href={siteConfig.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="secondary"
+            className="shrink-0"
+          >
+            Download CV
+          </Button>
+        </div>
+      </div>
     </Container>
   )
 }
