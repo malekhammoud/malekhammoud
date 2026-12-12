@@ -43,7 +43,7 @@ export function ArrowLink({ href, children, className, ...props }) {
     <Link
       href={href}
       className={clsx(
-        'group/arrow inline-flex items-center gap-1.5 font-mono text-xs uppercase text-accent',
+        'group/arrow inline-flex items-center gap-1.5 font-display text-sm font-semibold text-accent',
         className,
       )}
       {...props}

@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
 import { Container } from '@/components/Container'
 import { contactLinks, siteConfig } from '@/lib/site'
@@ -52,23 +53,27 @@ export default function About() {
   return (
     <>
       <Container>
-        <header className="py-14 sm:py-20">
-          <p className="font-mono text-2xs uppercase tracking-[0.14em] text-accent">
-            About
-          </p>
-          <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">
+        <header className="max-w-[62ch] py-14 sm:py-20">
+          <h1 className="display-wide font-display text-4xl font-bold sm:text-5xl">
             How I got here.
           </h1>
+          <p className="mt-5 text-lg leading-relaxed text-mute">
+            A short version of a long story: robots, a Linux distribution, two
+            internships, and a habit of building the thing I needed instead of
+            waiting for it to exist.
+          </p>
         </header>
       </Container>
 
       <Container>
-        <div className="grid gap-12 pb-16 lg:grid-cols-[1fr_16rem] lg:gap-14">
-          <div className="space-y-14">
+        <div className="grid gap-12 pb-16 lg:grid-cols-[1fr_20rem] lg:gap-16">
+          <div className="space-y-12">
             {chapters.map((chapter) => (
-              <section key={chapter.heading}>
-                <p className="font-mono text-xs text-mute">{chapter.year}</p>
-                <h2 className="mt-2 font-display text-2xl font-semibold">
+              <section key={chapter.heading} className="border-t border-rule pt-6">
+                <p className="font-mono text-xs font-medium text-accent">
+                  {chapter.year}
+                </p>
+                <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
                   {chapter.heading}
                 </h2>
                 <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-mute">
@@ -78,30 +83,34 @@ export default function About() {
             ))}
           </div>
 
-          <aside className="lg:pt-2">
-            <div className="lg:sticky lg:top-24">
-              <div className="aspect-square overflow-hidden rounded border border-rule bg-panel">
+          <aside>
+            <div className="lg:sticky lg:top-28">
+              <div className="plate overflow-hidden rounded border border-rule bg-panel">
                 <Image
-                  src="/images/photos/Malek_Hammoud.webp"
-                  alt="Malek Hammoud"
-                  width={1080}
-                  height={1080}
-                  sizes="(min-width: 1024px) 16rem, 100vw"
-                  className="h-full w-full object-cover"
-                  priority
+                  src="/images/portrait.jpg"
+                  alt="Malek holding GreenGuardian, a plywood rover with an orange spray arm and exposed wiring, at the Canada-Wide Science Fair"
+                  width={2573}
+                  height={3071}
+                  sizes="(min-width: 1024px) 20rem, 100vw"
+                  className="aspect-[4/5] h-auto w-full object-cover"
                 />
               </div>
+              <p className="mt-3 font-mono text-xs text-mute">
+                GreenGuardian — Canada-Wide Science Fair, 2024
+              </p>
 
-              <dl className="mt-6 space-y-4 font-mono text-xs">
+              <dl className="mt-8 space-y-4 border-t border-rule pt-5 text-sm">
                 {[
                   ['Now', 'First-year CS @ McMaster'],
                   ['Seeking', 'Internship, Summer 2027'],
                   ['Located', siteConfig.location],
                   ['Email', siteConfig.email],
                 ].map(([label, value]) => (
-                  <div key={label}>
-                    <dt className="text-mute">{label}</dt>
-                    <dd className="mt-0.5 text-ink">{value}</dd>
+                  <div key={label} className="grid grid-cols-[5.5rem_1fr] gap-3">
+                    <dt className="font-display text-sm font-semibold text-field">
+                      {label}
+                    </dt>
+                    <dd className="text-ink">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -112,17 +121,17 @@ export default function About() {
 
       <Container>
         <div className="border-t border-rule py-14 sm:py-20">
-          <h2 className="font-display text-2xl font-semibold">
+          <h2 className="display-wide font-display text-3xl font-bold sm:text-4xl">
             Honours &amp; results
           </h2>
-          <div className="mt-4 divide-y divide-rule border-t border-rule">
+          <div className="mt-6 border-t border-rule">
             {honours.map((row) => (
               <div
                 key={row.item}
-                className="grid gap-2 py-5 sm:grid-cols-[6rem_1fr] sm:gap-6"
+                className="grid gap-2 border-b border-rule py-4 sm:grid-cols-[6rem_1fr] sm:gap-6"
               >
-                <span className="font-mono text-xs text-mute">{row.year}</span>
-                <p className="max-w-[58ch] text-sm leading-relaxed">
+                <span className="font-mono text-xs text-accent">{row.year}</span>
+                <p className="max-w-[58ch] text-[15px] leading-relaxed">
                   {row.item}
                 </p>
               </div>
@@ -131,22 +140,25 @@ export default function About() {
         </div>
       </Container>
 
-      <Container>
-        <div id="contact" className="border-t border-rule py-16 sm:py-24">
-          <h2 className="font-display text-2xl font-semibold">
-            Get in touch.
-          </h2>
-          <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-mute">
-            I read email and answer every reasonable note — a co-op
-            opportunity, a question about Flow Arch, or just a hello.
-          </p>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="mt-8 inline-block font-display text-2xl font-semibold text-ink underline decoration-rule underline-offset-4 transition hover:decoration-accent sm:text-3xl"
-          >
-            {siteConfig.email}
-          </a>
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
+      <section id="contact" className="field-panel text-surface">
+        <Container className="grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <h2 className="display-wide font-display text-4xl font-bold sm:text-5xl">
+              Get in touch.
+            </h2>
+            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-surface/75">
+              I read email and answer every reasonable note — a co-op
+              opportunity, a question about Flow Arch, or just a hello.
+            </p>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="mt-8 inline-block font-display text-2xl font-semibold text-surface underline decoration-surface/30 underline-offset-8 transition hover:decoration-surface sm:text-3xl"
+            >
+              {siteConfig.email}
+            </a>
+          </div>
+
+          <div className="flex flex-wrap gap-x-6 gap-y-2 lg:flex-col lg:items-end lg:gap-2">
             {contactLinks
               .filter((link) => link.label !== 'Email')
               .map((link) => (
@@ -155,14 +167,20 @@ export default function About() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-accent underline decoration-rule underline-offset-4 transition hover:decoration-accent"
+                  className="undraw font-display text-sm font-semibold text-surface"
                 >
                   {link.label} ↗
                 </a>
               ))}
+            <Link
+              href="/resume"
+              className="undraw font-display text-sm font-semibold text-field-lift"
+            >
+              Resume
+            </Link>
           </div>
-        </div>
-      </Container>
+        </Container>
+      </section>
     </>
   )
 }

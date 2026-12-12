@@ -81,7 +81,7 @@ export default async function ProjectDetailPage(props) {
       <nav aria-label="Breadcrumb" className="pt-10">
         <Link
           href="/projects"
-          className="font-mono text-2xs uppercase tracking-[0.12em] text-mute transition hover:text-accent"
+          className="font-display text-sm font-semibold text-mute transition hover:text-accent"
         >
           ← All work
         </Link>
@@ -89,10 +89,10 @@ export default async function ProjectDetailPage(props) {
 
       <article className="py-10 sm:py-14">
         <header className="max-w-2xl">
-          <p className="font-mono text-2xs uppercase tracking-[0.12em] text-mute">
+          <p className="font-mono text-xs text-mute">
             {project.year} · {project.category}
           </p>
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="display-wide mt-4 max-w-4xl font-display text-4xl font-bold sm:text-5xl">
             {project.title}
           </h1>
           <p className="mt-5 font-body text-xl italic leading-relaxed text-mute">
@@ -152,12 +152,12 @@ export default async function ProjectDetailPage(props) {
           </div>
         )}
 
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_13rem] lg:gap-10">
+        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_15.5rem] lg:gap-12">
           <div className="min-w-0 space-y-12">
             {/* The problem */}
             {project.caseStudyText?.problem && (
               <section>
-                <h2 className="font-mono text-2xs uppercase tracking-[0.12em] text-mute">
+                <h2 className="font-display text-2xl font-semibold text-ink">
                   The problem
                 </h2>
                 <div className="mt-3 space-y-4 max-w-[62ch] text-base leading-relaxed text-ink">
@@ -171,7 +171,7 @@ export default async function ProjectDetailPage(props) {
             {/* The constraint */}
             {project.caseStudyText?.constraint && (
               <section>
-                <h2 className="font-mono text-2xs uppercase tracking-[0.12em] text-mute">
+                <h2 className="font-display text-2xl font-semibold text-ink">
                   The constraint
                 </h2>
                 <div className="mt-3 space-y-4 max-w-[62ch] text-base leading-relaxed text-mute">
@@ -185,7 +185,7 @@ export default async function ProjectDetailPage(props) {
             {/* What I built */}
             {project.caseStudyText?.whatIBuilt && (
               <section>
-                <h2 className="font-mono text-2xs uppercase tracking-[0.12em] text-mute">
+                <h2 className="font-display text-2xl font-semibold text-ink">
                   What I built
                 </h2>
                 <div className="mt-3 space-y-4 max-w-[62ch] text-base leading-relaxed text-ink">
@@ -202,7 +202,7 @@ export default async function ProjectDetailPage(props) {
             {/* The outcome */}
             {project.caseStudyText?.outcome && (
               <section>
-                <h2 className="font-mono text-2xs uppercase tracking-[0.12em] text-mute">
+                <h2 className="font-display text-2xl font-semibold text-ink">
                   The outcome
                 </h2>
                 <div className="mt-3 space-y-4 max-w-[62ch] text-base leading-relaxed text-mute">
@@ -216,7 +216,7 @@ export default async function ProjectDetailPage(props) {
             {/* Links */}
             {project.links?.length > 0 && (
               <section>
-                <h2 className="font-mono text-2xs uppercase tracking-[0.12em] text-mute">
+                <h2 className="font-display text-2xl font-semibold text-ink">
                   Links
                 </h2>
                 <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs">
@@ -238,7 +238,7 @@ export default async function ProjectDetailPage(props) {
 
           <aside>
             <div className="lg:sticky lg:top-24 space-y-6">
-              <div className="rounded border border-rule bg-panel/50 p-5">
+              <div className="rounded-sm border border-rule border-t-2 border-t-accent bg-panel/60 p-5">
                 <dl className="space-y-3 font-mono text-xs">
                   {[
                     ['Year', project.year],
@@ -260,8 +260,8 @@ export default async function ProjectDetailPage(props) {
               </div>
 
               {project.metrics?.length > 0 && (
-                <div className="rounded border border-rule bg-panel/50 p-5">
-                  <h3 className="font-mono text-2xs uppercase tracking-[0.12em] text-mute mb-3">
+                <div className="rounded-sm border border-rule border-t-2 border-t-accent bg-panel/60 p-5">
+                  <h3 className="mb-3 font-display text-sm font-semibold text-ink">
                     At a glance
                   </h3>
                   <dl className="space-y-2.5 font-mono text-xs">

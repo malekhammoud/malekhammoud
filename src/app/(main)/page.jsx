@@ -1,10 +1,10 @@
 import Image from 'next/image'
-import { ThumbVideo } from '@/components/ThumbVideo'
 import Link from 'next/link'
 
 import { ArrowLink } from '@/components/Button'
 import { Container } from '@/components/Container'
-import { Reveal } from '@/components/Reveal'
+import { ThumbVideo } from '@/components/ThumbVideo'
+import { getAllProjects } from '@/lib/projects'
 import { buildLog, contactLinks, siteConfig } from '@/lib/site'
 
 export const metadata = {
@@ -15,163 +15,205 @@ export const metadata = {
 
 function Hero() {
   return (
-    <Container>
-      <div className="py-16 sm:py-24">
-        <div
-          aria-hidden="true"
-          className="animate-draw-in mb-10 h-px w-24 bg-accent sm:mb-14"
-        />
-
-        <p
-          className="animate-rise font-mono text-2xs uppercase tracking-[0.14em] text-accent"
-          style={{ animationDelay: '0ms' }}
-        >
-          {siteConfig.tagline} — computer science @ McMaster
+    <Container className="pb-12 pt-10 sm:pb-16 sm:pt-16">
+      <div>
+        <p className="intro font-display text-sm font-semibold">
+          Malek Hammoud{' '}
+          <span className="font-normal text-mute">— London, Ontario</span>
         </p>
 
         <h1
-          className="animate-rise mt-8 max-w-[24ch] font-body text-3xl italic leading-[1.15] sm:text-5xl"
+          className="intro display-wide mt-5 max-w-[52rem] font-display text-[clamp(2.9rem,5.4vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em]"
           style={{ animationDelay: '60ms' }}
         >
-          I’m Malek Hammoud. I build software that has to work: Linux distros,
-          weed-finding robots, and local AI.
+          <span className="block">I build software</span>
+          <span className="block">that has to work.</span>
         </h1>
 
-        <p
-          className="animate-rise mt-8 max-w-[62ch] text-lg leading-relaxed text-mute"
-          style={{ animationDelay: '120ms' }}
-        >
-          I started in high school with games and robots, and kept going until
-          the projects crossed into things people actually run in the wild: a
-          weed-spraying rover that took bronze at the Canada-Wide Science Fair,
-          an Arch Linux distribution with a SourceForge award, and a
-          travel-safety platform now serving over two thousand users a month
-          (as of Oct 2026). I interned twice before university — as a
-          full-stack developer at Playtoon IT (2025) and a software developer
-          at Bryck Technologies (2024–25). I’m looking for a software
-          engineering internship for Summer 2027.
-        </p>
+        <div className="intro-rule mt-8 h-[3px] w-24 bg-safety" />
 
-        <div
-          className="animate-rise mt-12 border-y border-rule py-5"
-          style={{ animationDelay: '180ms' }}
-        >
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-mono text-2xs uppercase tracking-[0.12em] text-mute">
-              {siteConfig.seeking}
+        <div className="mt-7 grid gap-y-10 lg:grid-cols-[minmax(0,40rem)_15rem] lg:gap-x-14">
+          <div>
+            <p
+              className="intro max-w-[52ch] text-lg leading-relaxed"
+              style={{ animationDelay: '180ms' }}
+            >
+              Linux distros, weed-finding robots, and local AI. I’m a
+              first-year computer science student at McMaster, and I’ve been
+              shipping things people actually run since high school.
             </p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              <li>
-                <a
-                  href={siteConfig.resumeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-ink underline decoration-rule underline-offset-4 transition hover:decoration-accent"
-                >
-                  Resume (PDF)
-                </a>
-              </li>
-              {contactLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    {...(link.external
-                      ? { target: '_blank', rel: 'noopener noreferrer' }
-                      : {})}
-                    className="text-sm text-ink underline decoration-rule underline-offset-4 transition hover:decoration-accent"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+
+            <p
+              className="intro mt-5 flex max-w-[52ch] items-start gap-2.5 text-[15px] leading-relaxed text-mute"
+              style={{ animationDelay: '240ms' }}
+            >
+              <span
+                aria-hidden="true"
+                className="status-dot mt-[7px] h-2 w-2 shrink-0 rounded-full bg-field"
+              />
+              <span>
+                Looking for a software engineering internship for{' '}
+                <span className="font-medium text-ink">Summer 2027</span>.
+              </span>
+            </p>
+
+            <div
+              className="intro mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"
+              style={{ animationDelay: '300ms' }}
+            >
+              <a
+                href="#work"
+                className="inline-flex items-center gap-2 rounded bg-ink px-5 py-3 font-display text-sm font-semibold text-surface transition hover:bg-field"
+              >
+                See the work
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href={siteConfig.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="undraw font-display text-sm font-semibold text-ink"
+              >
+                Resume (PDF)
+              </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="undraw font-display text-sm font-semibold text-ink"
+              >
+                Email
+              </a>
+            </div>
           </div>
+
+          <aside
+            className="intro w-full max-w-[15rem] lg:justify-self-end"
+            style={{ animationDelay: '200ms' }}
+          >
+            <div className="plate overflow-hidden rounded border border-rule bg-panel">
+              <Image
+                src="/images/photos/Malek_Hammoud.webp"
+                alt="Malek Hammoud"
+                width={1080}
+                height={1080}
+                sizes="(min-width: 1024px) 15rem, 15rem"
+                loading="eager"
+                className="aspect-square w-full object-cover"
+              />
+            </div>
+            <p className="mt-3 font-mono text-xs text-mute">Malek Hammoud</p>
+            <p className="mt-1 text-sm leading-relaxed text-mute">
+              The person behind the build log.
+            </p>
+          </aside>
         </div>
       </div>
+
+      <div
+        className="intro-rule mt-12 h-px bg-rule sm:mt-14"
+        style={{ animationDelay: '360ms' }}
+      />
     </Container>
   )
 }
 
-function EntryThumb({ image }) {
+function WorkImage({ image, title, year }) {
   if (!image?.src) {
-    return <span aria-hidden="true" />
+    return <span aria-hidden="true" className="block aspect-[4/3]" />
   }
 
   return (
-    <span className="relative block aspect-square w-full overflow-hidden rounded-md bg-deep/90 ring-1 ring-inset ring-rule/70 transition duration-300 group-hover:ring-accent/60 sm:aspect-[4/3]">
+    <div
+      className={`plate relative aspect-[4/3] overflow-hidden rounded border border-rule ${
+        image.video ? 'bg-deep/90' : 'bg-panel'
+      }`}
+    >
       {image.video ? (
         <ThumbVideo
           src={image.video}
           poster={image.src}
           label={image.alt}
-          className="absolute inset-0 h-full w-full object-cover object-center opacity-90 saturate-[.85] transition duration-500 group-hover:scale-[1.04] group-hover:opacity-100 group-hover:saturate-100"
+          className="absolute inset-0 h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
         />
       ) : (
-      <Image
-        src={image.src}
-        alt={image.alt || ''}
-        fill
-        loading="lazy"
-        sizes="(min-width: 640px) 10rem, 5.5rem"
-        unoptimized={image.src.endsWith('.gif')}
-        className="object-cover object-center opacity-90 saturate-[.85] transition duration-500 group-hover:scale-[1.04] group-hover:opacity-100 group-hover:saturate-100"
-      />
+        <Image
+          src={image.src}
+          alt={image.alt || title}
+          fill
+          sizes="(min-width: 768px) 42vw, 92vw"
+          unoptimized={image.src.endsWith('.gif')}
+          className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+        />
       )}
-    </span>
+
+      <span className="pointer-events-none absolute left-3 top-3 rounded-sm border border-rule bg-surface/95 px-2 py-1 font-mono text-2xs font-medium leading-none text-accent shadow-sm">
+        {year}
+      </span>
+
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-surface/95 px-2 py-1 font-display text-2xs font-semibold leading-none text-accent opacity-0 transition duration-300 group-hover:opacity-100"
+      >
+        Case study ↗
+      </span>
+    </div>
   )
 }
 
-function BuildLog() {
+function Work() {
+  const projects = getAllProjects()
+
   return (
-    <Container>
-      <div className="border-t border-rule py-14 sm:py-20">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 className="font-display text-2xl font-semibold">
-            A few things I’ve shipped
+    <Container id="work" className="pb-20 pt-12 sm:pb-28 sm:pt-16">
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
+        <div>
+          <h2 className="display-wide font-display text-4xl font-bold sm:text-5xl">
+            Selected work
           </h2>
-          <ArrowLink href="/projects">All work</ArrowLink>
+          <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-mute">
+            Hardware, software, and the messy seam between them. Each one links
+            to the build, the trade-offs, and the code.
+          </p>
         </div>
+        <ArrowLink href="/projects">
+          All {projects.length} projects
+        </ArrowLink>
+      </div>
 
-        <ol className="mt-4 divide-y divide-rule">
-          {buildLog.map((entry, index) => (
-            <Reveal key={entry.title} as="li" delay={Math.min(index * 60, 240)}>
-              <Link
-                href={entry.href}
-                {...(entry.href.startsWith('http')
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-                className="group grid grid-cols-[1fr_5.5rem] items-start gap-5 py-7 sm:grid-cols-[4.5rem_1fr_10rem] sm:gap-8"
-              >
-                <span className="hidden font-mono text-xs text-mute transition group-hover:text-accent sm:block sm:pt-1.5">
-                  {entry.year}
-                </span>
-                <span className="min-w-0">
-                  <span className="mb-1.5 block font-mono text-[0.7rem] uppercase tracking-wider text-mute sm:hidden">
-                    {entry.year}
-                  </span>
-                  <span className="font-display text-lg font-semibold leading-snug transition group-hover:text-accent sm:text-xl">
-                    {entry.title}
-                    <sup className="footnote-marker text-accent">
-                      [{index + 1}]
-                    </sup>
-                  </span>
-                  <span className="mt-1.5 block max-w-[58ch] text-sm leading-relaxed text-mute">
-                    {entry.subtitle}
-                  </span>
-                  <span
-                    aria-hidden="true"
-                    className="mt-3 hidden font-mono text-xs text-accent opacity-0 transition duration-300 group-hover:translate-x-1 group-hover:opacity-100 sm:inline-block"
-                  >
-                    Read →
-                  </span>
-                </span>
-                <EntryThumb image={entry.image} />
-              </Link>
-            </Reveal>
-          ))}
-        </ol>
+      <ol className="mt-10 grid gap-x-8 gap-y-12 sm:mt-12 sm:grid-cols-2 sm:gap-y-16">
+        {buildLog.map((entry, index) => (
+          <li key={entry.title}>
+            <Link
+              href={entry.href}
+              {...(entry.href.startsWith('http')
+                ? { target: '_blank', rel: 'noopener noreferrer' }
+                : {})}
+              className="group block"
+            >
+              <WorkImage
+                image={entry.image}
+                title={entry.title}
+                year={entry.year}
+              />
 
-        <ol className="mt-10 space-y-1.5 font-mono text-xs text-mute">
+              <h3 className="mt-4 font-display text-xl font-semibold leading-snug transition group-hover:text-accent">
+                {entry.title}
+                <sup className="footnote-marker ml-0.5 text-accent">
+                  [{index + 1}]
+                </sup>
+              </h3>
+              <p className="mt-1.5 line-clamp-2 max-w-[60ch] text-[15px] leading-relaxed text-mute">
+                {entry.subtitle}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-14 border-t border-rule pt-6">
+        <p className="font-display text-sm font-semibold text-ink">
+          Receipts
+        </p>
+        <ol className="mt-3 grid gap-x-10 gap-y-1.5 font-mono text-xs leading-relaxed text-mute sm:grid-flow-col sm:grid-rows-3">
           {buildLog.map((entry, index) => (
             <li key={entry.title}>
               [{index + 1}] {entry.source}
@@ -185,33 +227,65 @@ function BuildLog() {
 
 function Now() {
   return (
-    <Container>
-      <div className="border-t border-rule py-14 sm:py-20">
-        <h2 className="font-display text-2xl font-semibold">Right now</h2>
-        <div className="mt-6 grid gap-10 lg:grid-cols-2">
-          <p className="max-w-[58ch] text-base leading-relaxed text-mute">
+    <section className="field-panel text-surface">
+      <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
+        <div>
+          <h2 className="display-wide font-display text-4xl font-bold sm:text-5xl">
+            Right now
+          </h2>
+          <p className="mt-6 max-w-[42ch] font-body text-xl italic leading-snug text-surface/90">
             Most of my time goes into IsMyTripSafe, an autonomous drone-swarm
             search system, and whatever local LLM infrastructure I’m tuning
-            that week — plus the occasional write-up for the logs page.
+            that week.
           </p>
-          <div className="flex flex-wrap content-start items-baseline gap-x-5 gap-y-2 lg:justify-end">
-            {contactLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                {...(link.external
-                  ? { target: '_blank', rel: 'noopener noreferrer' }
-                  : {})}
-                className="font-mono text-xs uppercase text-accent underline decoration-rule underline-offset-4 transition hover:decoration-accent"
-              >
-                {link.label}
-                {link.external ? ' ↗' : ''}
-              </Link>
-            ))}
+          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-surface/70">
+            The rest goes into keeping Flow Arch alive and writing up the hard
+            parts on the logs page — so the next person, usually me, doesn’t
+            make the same mistake twice.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="inline-flex items-center gap-2 rounded bg-surface px-5 py-3 font-display text-sm font-semibold text-field transition hover:bg-field-lift"
+            >
+              Email me
+            </a>
+            {contactLinks
+              .filter((link) => link.label !== 'Email')
+              .map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="undraw self-center font-display text-sm font-semibold text-surface"
+                >
+                  {link.label}
+                </a>
+              ))}
           </div>
         </div>
-      </div>
-    </Container>
+
+        <dl className="divide-y divide-surface/15 border-t border-surface/20 lg:border-t-0">
+          {[
+            ['Building', 'IsMyTripSafe · Shadow Stalker · Flow Arch'],
+            ['Studying', 'Computer Science, McMaster University'],
+            ['Based in', siteConfig.location],
+            ['Open to', 'Software engineering internship, Summer 2027'],
+          ].map(([label, value]) => (
+            <div key={label} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
+              <dt className="font-display text-sm font-semibold text-field-lift">
+                {label}
+              </dt>
+              <dd className="max-w-[40ch] text-[15px] leading-relaxed text-surface/85">
+                {value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Container>
+    </section>
   )
 }
 
@@ -219,7 +293,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <BuildLog />
+      <Work />
       <Now />
     </>
   )

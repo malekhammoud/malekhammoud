@@ -22,8 +22,8 @@ function Brand() {
       aria-label="Malek Hammoud — Home"
       className="flex items-center gap-2.5"
     >
-      <Mark size={22} />
-      <span className="font-mono text-sm font-semibold tracking-tight">
+      <Mark size={24} />
+      <span className="font-display text-[0.95rem] font-semibold tracking-tight">
         Malek Hammoud
       </span>
     </Link>
@@ -38,21 +38,21 @@ export function Header() {
     pathname === href || (href !== '/' && pathname?.startsWith(`${href}/`))
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-surface/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-rule/80 bg-surface/90 backdrop-blur-sm">
       <Container>
-        <div className="flex h-16 items-center justify-between gap-6">
+        <div className="flex h-[72px] items-center justify-between gap-6">
           <Brand />
 
-          <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
             {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(item.href) ? 'page' : undefined}
                 className={clsx(
-                  'undraw px-3 py-2 font-display text-sm transition',
+                  'undraw font-display text-[0.95rem] font-medium transition',
                   isActive(item.href)
-                    ? 'font-medium text-ink undraw-active'
+                    ? 'text-ink undraw-active'
                     : 'text-mute hover:text-ink',
                 )}
               >
@@ -66,23 +66,26 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="-mr-2 flex items-center gap-2 p-2 font-mono text-xs uppercase md:hidden"
+            className="-mr-2 flex items-center gap-2 p-2 font-mono text-xs md:hidden"
           >
             {open ? 'Close' : 'Menu'}
-            <span aria-hidden="true" className="flex flex-col gap-[3px]">
+            <span aria-hidden="true" className="flex flex-col gap-[4px]">
               <span
                 className={clsx(
-                  'block h-px w-4 bg-ink transition',
-                  open && 'translate-y-[4px] rotate-45',
+                  'block h-[1.5px] w-5 bg-ink transition',
+                  open && 'translate-y-[5.5px] rotate-45',
                 )}
               />
               <span
-                className={clsx('block h-px w-4 bg-ink transition', open && 'opacity-0')}
+                className={clsx(
+                  'block h-[1.5px] w-5 bg-ink transition',
+                  open && 'opacity-0',
+                )}
               />
               <span
                 className={clsx(
-                  'block h-px w-4 bg-ink transition',
-                  open && '-translate-y-[4px] -rotate-45',
+                  'block h-[1.5px] w-5 bg-ink transition',
+                  open && '-translate-y-[5.5px] -rotate-45',
                 )}
               />
             </span>
@@ -101,9 +104,9 @@ export function Header() {
                   onClick={() => setOpen(false)}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={clsx(
-                    'undraw px-3 py-3 font-display text-base transition',
+                    'undraw py-3 font-display text-xl font-medium transition',
                     isActive(item.href)
-                      ? 'font-medium text-ink undraw-active'
+                      ? 'text-ink undraw-active'
                       : 'text-mute hover:text-ink',
                   )}
                 >

@@ -29,6 +29,16 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   async rewrites() {
     return [
+      // IndexNow verification. `/<key>.txt` is the standard location, and
+      // `/indexnow.txt?key=…` is the query form. Both land on one route.
+      {
+        source: '/indexnow.txt',
+        destination: '/api/indexnow',
+      },
+      {
+        source: '/:key([a-zA-Z0-9_-]{8,128}).txt',
+        destination: '/api/indexnow?key=:key',
+      },
       {
         source: '/ingest/static/:path*',
         destination: 'https://us-assets.i.posthog.com/static/:path*',

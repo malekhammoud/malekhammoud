@@ -10,10 +10,8 @@ export default function NotFound() {
   return (
     <Container>
       <div className="max-w-measure py-24 sm:py-32">
-        <p className="font-mono text-2xs uppercase tracking-[0.14em] text-accent">
-          404
-        </p>
-        <h1 className="mt-4 font-display text-4xl font-semibold sm:text-5xl">
+        <p className="font-mono text-sm font-medium text-accent">404</p>
+        <h1 className="display-wide mt-3 font-display text-4xl font-bold sm:text-6xl">
           That page isn’t here.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-mute">
