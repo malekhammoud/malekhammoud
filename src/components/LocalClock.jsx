@@ -25,7 +25,7 @@ export function LocalClock() {
 
   return (
     <span suppressHydrationWarning>
-      {time ? `It’s ${time} in London, ON` : 'London, ON'}
+      {time ? `It’s ${time} in Hamilton, ON` : 'Hamilton, ON'}
     </span>
   )
 }

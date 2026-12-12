@@ -8,9 +8,9 @@ export const siteConfig = {
   description:
     'Malek Hammoud builds software that has to work: Linux distributions, computer-vision robots, and local AI infrastructure. Computer Science at McMaster.',
   email: 'malek@malekhammoud.com',
-  location: 'London, ON · McMaster CS',
+  location: 'Hamilton, ON · McMaster CS',
   seeking: 'SEEKING A SOFTWARE ENGINEERING INTERNSHIP FOR SUMMER 2027',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: '/CV.pdf',
   socials: {
     github: 'https://github.com/malekhammoud',
     linkedin: 'https://www.linkedin.com/in/malekhammoud/',
