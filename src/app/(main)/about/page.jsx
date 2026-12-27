@@ -50,21 +50,19 @@ const fieldNotes = [
     src: '/images/photos/IMG_0920.webp',
     alt: 'GreenGuardian project board at the Canada-Wide Science Fair',
     caption: 'CWSF 2024 / GreenGuardian',
+    href: '/projects/greenguardian',
   },
   {
     src: '/images/photos/ht6ix.webp',
     alt: 'Malek and teammates at Hack the 6ix',
     caption: 'Hack the 6ix 2025 / Deloitte Green AI',
+    href: '/projects/basil-home-ai',
   },
   {
     src: '/images/photos/htn.webp',
     alt: 'Team at Hack the North',
-    caption: 'Hack the North / Waterloo',
-  },
-  {
-    src: '/images/photos/IMG_0922.webp',
-    alt: 'Oscilloscope, power supply and electronics on a workbench',
-    caption: 'Hardware bench / scope, solder, serial',
+    caption: 'Hack the North 2026 / Shadow Stalker',
+    href: '/logs/shadow-stalker',
   },
 ]
 
@@ -187,29 +185,35 @@ export default function About() {
               />
             </h2>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
             {fieldNotes.map((photo) => (
-              <figure
+              <Link
                 key={photo.src}
-                className="plate group rounded border border-rule bg-panel p-1.5"
+                href={photo.href}
+                className="plate group block rounded border border-rule bg-panel p-1.5 transition last:col-span-2 hover:border-accent sm:last:col-span-1"
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-rule/70 bg-deep">
-                  <div className="h-full w-full transition duration-700 group-hover:scale-[1.03]">
-                    <MaterializeMedia
-                      key={photo.src}
-                      kind="image"
-                      src={photo.src}
-                      alt={photo.alt}
-                      loading="lazy"
-                      wrapperClassName="h-full w-full align-top"
-                      className="block h-full w-full object-cover"
-                    />
+                <figure>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-rule/70 bg-deep">
+                    <div className="h-full w-full transition duration-700 group-hover:scale-[1.03]">
+                      <MaterializeMedia
+                        key={photo.src}
+                        kind="image"
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        wrapperClassName="h-full w-full align-top"
+                        className="block h-full w-full object-cover"
+                      />
+                    </div>
                   </div>
-                </div>
-                <figcaption className="mt-2 px-1 pb-1 font-mono text-[10px] leading-relaxed text-mute">
-                  {photo.caption}
-                </figcaption>
-              </figure>
+                  <figcaption className="mt-2 flex items-center justify-between gap-2 px-1 pb-1 font-mono text-[10px] leading-relaxed text-mute transition group-hover:text-ink">
+                    <span>{photo.caption}</span>
+                    <span aria-hidden="true" className="text-accent">
+                      -&gt;
+                    </span>
+                  </figcaption>
+                </figure>
+              </Link>
             ))}
           </div>
         </section>
@@ -252,14 +256,18 @@ export default function About() {
               />
             </h2>
             <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink">
-              The mark is an M lifted from the Linux console 8×16 bitmap font:
-              square blocks that read the same on a terminal screen, a PCB pad
-              and this page. No curves, no gradients — pixels placed on a grid.
-              That is the work: take a complex system and project it down until
-              you can read it.
+              The M comes from the Linux console font: an 8x16 grid of square
+              pixels. No curves, no gradients. It looks the same in a terminal
+              as it does here.
+            </p>
+            <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-mute">
+              The pattern behind it is a Penrose tiling, made by flattening a
+              five-dimensional grid onto a flat surface. It never repeats, yet
+              every piece fits. That’s how I like to build: take something too
+              complex to hold in your head, flatten it, and make it make sense.
             </p>
             <p className="mt-4 font-mono text-xs text-accent">
-              TTY M / 8×16 bitmap / block by block
+              TTY M / 8×16 bitmap · Penrose P3 / 5D -&gt; 2D
             </p>
           </div>
         </section>
