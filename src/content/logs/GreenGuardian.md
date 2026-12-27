@@ -102,6 +102,6 @@ The Pi serializes commands to the Pico over `/dev/ttyACM0` at 2 Mb/s. The Pico f
 - **~90% reduction in sprayed volume** vs. broadcast: the core claim, measured.
 - **Bronze Medal**, Canada-Wide Science Fair 2024, Ottawa.
 
-The insight that carried the project: cheap precision agriculture is a *software* problem. When detection and aiming can run on a $35 computer and a $5 microcontroller, the hardware argument for spot spraying disappears.
+The insight that carried the project: cheap precision agriculture is a software problem. When detection and aiming can run on a $35 computer and a $5 microcontroller, the hardware argument for spot spraying disappears.
 
 Full project: [CWSF ProjectBoard](https://partner.projectboard.world/ysc/project/greenguardian-automated-weed-detection-and-elimination).

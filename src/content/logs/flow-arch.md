@@ -103,7 +103,7 @@ On top of that, the active window's title is checked on every `windowtitle` even
 
 ## 4. OS-level adblock and per-goal filters
 
-Distraction filtering happens at the system boundary, not the browser: a `hosts_manager.py` writes /etc/hosts to block ad/tracker domains system-wide, and the session applies a *goal-specific* blocklist on top. For even harder cases a media-blackout mode adds known video CDNs (googlevideo.com, ytimg.com, tiktokv.com…) at the source-level. All of it configured per goal. During a "code" session you get the code blocklist; during a break, only the system-wide ad and tracker block stays on.
+Distraction filtering happens at the system boundary, not the browser: a `hosts_manager.py` writes /etc/hosts to block ad/tracker domains system-wide, and the session applies a goal-specific blocklist on top. For even harder cases a media-blackout mode adds known video CDNs (googlevideo.com, ytimg.com, tiktokv.com…) at the source-level. All of it configured per goal. During a "code" session you get the code blocklist; during a break, only the system-wide ad and tracker block stays on.
 
 ## 5. Deadlines that are deadlines
 

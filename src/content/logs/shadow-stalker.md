@@ -186,7 +186,7 @@ The obvious move is YOLO. We didn't. The target is sub-pixel at long range, blen
 
 We score every pixel with four cues: **LAB redness** (`a*` sits near 128 for neutral, ~140–200 for the boat), **HSV red** in both hue bands at once, **direct contrast** (`R − max(G, B)`), and a **Mahalanobis distance** against a background color distribution fitted from a downsampled frame. The combined map is thresholded, morphologically closed, and passed to connected components, then filtered by area and aspect ratio.
 
-That's a *candidate* generator, not a classifier. It finds red things. Some red things are not boats.
+That's a candidate generator, not a classifier. It finds red things. Some red things are not boats.
 
 ### Stage 2: the patch verifier
 
@@ -229,7 +229,7 @@ The antenna-tracker towers were the asset everyone else ignored. They can't fly 
 
 **It triangulates.** One mast gives a bearing line, not a point. Two masts seeing the same boat intersect to a fix. In local ENU, a ray on bearing `b` is `p + t·(sin b, cos b)`, and the two-ray intersection is a cross product. We reject near-parallel crossings (under 8°, where error explodes) and intersections behind either sensor, and estimate uncertainty as `max(t1, t2) · σ_bearing / sin(cross)`.
 
-A confirmed contact becomes a *tip* the glider diverts to. If the glider finds nothing, the tip goes dry after 45 seconds and the patrol resumes. A sensor network built out of two things that were never designed to be one.
+A confirmed contact becomes a tip the glider diverts to. If the glider finds nothing, the tip goes dry after 45 seconds and the patrol resumes. A sensor network built out of two things that were never designed to be one.
 
 ## The mission, as a state machine
 
@@ -273,7 +273,7 @@ He and Riyan also built a small local LLM as a tactical supervisor. A local Olla
 
 Every surviving fix goes to the competition's track endpoint: POST a name and lat/lon and it creates a track; POST the same name and it updates, bumping a fix counter. We derive **heading** and **speed** from the previous fix so the track carries motion, not just position.
 
-We rate-limit ourselves, because the endpoint throttles: at most one request per second globally, and per track one every five seconds *and* only if the target moved more than five metres. On HTTP 429 the client honours `Retry-After` and backs off exponentially. Being polite to the scorer's API is not the place to be clever.
+We rate-limit ourselves, because the endpoint throttles: at most one request per second globally, and per track one every five seconds and only if the target moved more than five metres. On HTTP 429 the client honours `Retry-After` and backs off exponentially. Being polite to the scorer's API is not the place to be clever.
 
 ## Everything that broke
 
