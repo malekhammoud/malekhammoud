@@ -2,38 +2,74 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-const CANVAS_W = 880
-const CANVAS_H = 660
-const ASPECT = CANVAS_H / CANVAS_W
-const COLS = 160
-const ROWS = Math.round(COLS * ASPECT)
+const STAGE_W = 880
+const STAGE_H = 660
+const ASPECT = STAGE_H / STAGE_W
+const ANIM_COLS = 104
+const ANIM_ROWS = Math.round(ANIM_COLS * ASPECT)
 const BG = 0.03
 const STAGE_BG = '#060606'
-const CYCLE_MS = 5200
-const MORPH_MS = 920
-const STAGGER = 0.38
-const GRID_GAP = 0.75
+const CYCLE_MS = 4600
+const PIXELATE_MS = 220
+const MORPH_MS = 1000
+const RESOLVE_MS = 420
+const STAGGER = 0.42
+const GRID_GAP = 1.25
 
 const SOURCES = [
   {
     id: 'greenguardian',
     label: 'GreenGuardian',
     src: '/images/projects/green.webp',
+    alt: 'GreenGuardian rover with an orange spray arm in a field',
   },
   {
     id: 'portrait',
     label: 'Portrait',
     src: '/images/portrait.webp',
+    alt: 'Portrait of Malek Hammoud',
   },
   {
-    id: 'drone',
-    label: 'Litter Drone',
-    src: '/videos/drone.poster.jpg',
+    id: 'flowarch',
+    label: 'Flow Arch',
+    src: '/videos/flowarch.poster.jpg',
+    alt: 'Flow Arch desktop session',
   },
   {
     id: 'hackthe6ix',
     label: 'Hack the 6ix',
     src: '/images/photos/ht6ix.webp',
+    alt: 'Malek and teammates at Hack the 6ix with a Raspberry Pi',
+  },
+  {
+    id: 'shadowstalker',
+    label: 'Shadow Stalker',
+    src: '/images/logs/shadow-stalker/wing-refined-fix.jpg',
+    alt: 'Fixed-wing camera feed showing a boat detection in Shadow Stalker',
+  },
+  {
+    id: 'hackthenorth',
+    label: 'Hack the North',
+    src: '/images/photos/htn.webp',
+    alt: 'Team at Hack the North in front of the sign',
+  },
+  {
+    id: 'ismytripsafe',
+    label: 'IsMyTripSafe',
+    src: '/images/projects/ismytripsafe.webp',
+    alt: 'IsMyTripSafe destination safety report',
+  },
+  {
+    id: 'htnbuild',
+    label: 'Hack the North build',
+    src: '/images/photos/htnproject.webp',
+    alt: 'Hardware prototype and electronics on a table at Hack the North',
+  },
+  {
+    id: 'cwsc',
+    label: 'CWSF 2024',
+    src: '/images/photos/IMG_0920.webp',
+    alt: 'GreenGuardian project board at the Canada-Wide Science Fair',
   },
 ]
 
@@ -42,8 +78,7 @@ function clamp(value, min, max) {
 }
 
 function hash(c, r, seed = 0) {
-  const value =
-    Math.sin(c * 127.1 + r * 311.7 + seed * 74.7) * 43758.5453
+  const value = Math.sin(c * 127.1 + r * 311.7 + seed * 74.7) * 43758.5453
   return value - Math.floor(value)
 }
 
@@ -69,59 +104,51 @@ function imageTarget(image, cols, rows) {
   ctx.drawImage(image, sx, sy, sw, sh, 0, 0, cols, rows)
   const data = ctx.getImageData(0, 0, cols, rows).data
   const total = cols * rows
-  const lums = new Float32Array(total)
-  for (let i = 0; i < total; i += 1) {
-    const offset = i * 4
-    lums[i] =
-      (0.299 * data[offset] +
-        0.587 * data[offset + 1] +
-        0.114 * data[offset + 2]) /
-      255
-  }
-  // Gently stretch contrast based on each frame's tonal range, keeping color.
-  const sorted = Array.from(lums).sort((a, b) => a - b)
-  const lo = sorted[Math.floor(total * 0.02)]
-  const hi = sorted[Math.floor(total * 0.98)]
-  const gain = 0.96 / Math.max(0.25, hi - lo)
-  const lift = 0.035 - lo * gain
   const values = new Float32Array(total * 3)
   for (let i = 0; i < total; i += 1) {
     const src = i * 4
     const dst = i * 3
-    values[dst] = clamp((data[src] / 255) * gain + lift, 0, 1)
-    values[dst + 1] = clamp((data[src + 1] / 255) * gain + lift, 0, 1)
-    values[dst + 2] = clamp((data[src + 2] / 255) * gain + lift, 0, 1)
+    values[dst] = data[src] / 255
+    values[dst + 1] = data[src + 1] / 255
+    values[dst + 2] = data[src + 2] / 255
   }
   return values
 }
 
-function buildGrid() {
+function buildGrid(cols, rows) {
   const grid = document.createElement('canvas')
-  grid.width = CANVAS_W
-  grid.height = CANVAS_H
+  grid.width = STAGE_W
+  grid.height = STAGE_H
   const ctx = grid.getContext('2d')
   if (!ctx) return grid
-  ctx.fillStyle = 'rgba(6, 6, 6, 0.3)'
-  const cellW = CANVAS_W / COLS
-  const cellH = CANVAS_H / ROWS
-  for (let c = 1; c < COLS; c += 1) {
-    ctx.fillRect(c * cellW - GRID_GAP / 2, 0, GRID_GAP, CANVAS_H)
+  ctx.fillStyle = 'rgba(6, 6, 6, 0.46)'
+  const cellW = STAGE_W / cols
+  const cellH = STAGE_H / rows
+  for (let c = 1; c < cols; c += 1) {
+    ctx.fillRect(c * cellW - GRID_GAP / 2, 0, GRID_GAP, STAGE_H)
   }
-  for (let r = 1; r < ROWS; r += 1) {
-    ctx.fillRect(0, r * cellH - GRID_GAP / 2, CANVAS_W, GRID_GAP)
+  for (let r = 1; r < rows; r += 1) {
+    ctx.fillRect(0, r * cellH - GRID_GAP / 2, STAGE_W, GRID_GAP)
   }
   return grid
 }
 
+/*
+  Pixel deck: the settled frame is always the real image. Swaps pixelate the
+  frame, morph the pixels into the next image, then resolve back to full res.
+*/
 export function PixelStage() {
   const [index, setIndex] = useState(0)
+  const [shownIndex, setShownIndex] = useState(0)
   const [paused, setPaused] = useState(false)
   const canvasRef = useRef(null)
+  const imgRef = useRef(null)
   const imagesRef = useRef(new Map())
   const valuesRef = useRef(null)
   const dimsRef = useRef({ cols: 0, rows: 0 })
 
-  const source = SOURCES[index]
+  const targetSource = SOURCES[index]
+  const shownSource = SOURCES[shownIndex]
 
   useEffect(() => {
     SOURCES.forEach((item) => {
@@ -147,8 +174,23 @@ export function PixelStage() {
     const ctx = canvas.getContext('2d')
     if (!ctx) return undefined
 
-    const cols = COLS
-    const rows = ROWS
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+
+    if (reduce) {
+      let raf = window.requestAnimationFrame(() => {
+        setShownIndex(index)
+      })
+      return () => {
+        window.cancelAnimationFrame(raf)
+        raf = 0
+      }
+    }
+
+    const activeSource = SOURCES[index]
+    const cols = ANIM_COLS
+    const rows = ANIM_ROWS
     const total = cols * rows
     const previous =
       valuesRef.current &&
@@ -156,12 +198,6 @@ export function PixelStage() {
       dimsRef.current.rows === rows
         ? valuesRef.current
         : null
-    const from = previous || new Float32Array(total * 3).fill(BG)
-    const reduce = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    const duration = reduce ? 0 : previous ? MORPH_MS : 820
-    const span = 1 - STAGGER
 
     const off = document.createElement('canvas')
     off.width = cols
@@ -170,93 +206,184 @@ export function PixelStage() {
     if (!offCtx) return undefined
     const pixels = offCtx.createImageData(cols, rows)
     for (let i = 3; i < pixels.data.length; i += 4) pixels.data[i] = 255
-    const grid = buildGrid()
+    const grid = buildGrid(cols, rows)
 
-    const starts = new Float32Array(total)
-    for (let r = 0; r < rows; r += 1) {
-      for (let c = 0; c < cols; c += 1) {
-        const i = r * cols + c
-        const sweep = (c / cols + r / rows) / 2
-        const order = hash(c, r, 1) * 0.62 + sweep * 0.38
-        starts[i] = order * STAGGER
+    const renderMosaic = (values) => {
+      for (let i = 0; i < total; i += 1) {
+        const src = i * 3
+        const dst = i * 4
+        pixels.data[dst] = Math.round(clamp(values[src], 0, 1) * 255)
+        pixels.data[dst + 1] = Math.round(clamp(values[src + 1], 0, 1) * 255)
+        pixels.data[dst + 2] = Math.round(clamp(values[src + 2], 0, 1) * 255)
       }
+      offCtx.putImageData(pixels, 0, 0)
+      ctx.imageSmoothingEnabled = false
+      ctx.drawImage(off, 0, 0, STAGE_W, STAGE_H)
+      ctx.imageSmoothingEnabled = true
+      ctx.drawImage(grid, 0, 0)
     }
 
     let cancelled = false
     let raf = 0
+    let resolveTimer = 0
 
-    const start = (target) => {
-      const drawn = new Float32Array(total * 3)
+    const run = (image) => {
+      const target = imageTarget(image, cols, rows)
+
+      // First frame: keep the crisp image on screen, but cache its pixel
+      // version offscreen so the next swap can pixelate it cleanly.
+      if (!previous) {
+        valuesRef.current = target
+        dimsRef.current = { cols, rows }
+        renderMosaic(target)
+        canvas.style.opacity = '0'
+        setShownIndex(index)
+        return
+      }
+
+      const from = previous
+      const starts = new Float32Array(total)
+      const seed = index + 2
+      const mode = index % 4
+      for (let r = 0; r < rows; r += 1) {
+        for (let c = 0; c < cols; c += 1) {
+          const i = r * cols + c
+          const x = c / cols
+          const y = r / rows
+          let sweep
+          if (mode === 0) sweep = (x + y) / 2
+          else if (mode === 1) sweep = 1 - (x + y) / 2
+          else if (mode === 2) sweep = y
+          else sweep = Math.hypot(x - 0.5, y - 0.5) / 0.707
+          const order = hash(c, r, seed) * 0.55 + sweep * 0.45
+          starts[i] = order * STAGGER
+        }
+      }
+      const span = 1 - STAGGER
+
+      renderMosaic(from)
+      canvas.style.opacity = '0'
       const begin = performance.now()
+      const pixelateEnd = begin + PIXELATE_MS
+      const morphEnd = pixelateEnd + MORPH_MS
+      let resolving = false
+
+      const startResolve = () => {
+        if (cancelled) return
+        const resolveBegin = performance.now()
+        const fade = (now) => {
+          if (cancelled) return
+          const p = clamp((now - resolveBegin) / RESOLVE_MS, 0, 1)
+          const eased = 1 - Math.pow(1 - p, 2)
+          canvas.style.opacity = String(1 - eased)
+          if (p < 1) {
+            raf = window.requestAnimationFrame(fade)
+          } else {
+            canvas.style.opacity = '0'
+          }
+        }
+        raf = window.requestAnimationFrame(fade)
+      }
 
       const frame = (now) => {
         if (cancelled) return
-        const t =
-          duration <= 0 ? 1 : Math.min(1, (now - begin) / duration)
 
-        for (let i = 0; i < total; i += 1) {
-          const local =
-            duration <= 0 ? 1 : clamp((t - starts[i]) / span, 0, 1)
-          const ease = local * local * (3 - 2 * local)
-          // Pixels shift color in place, with a brief lift while changing.
-          const pulse =
-            local > 0 && local < 1 ? Math.sin(Math.PI * local) * 0.06 : 0
-          const src = i * 3
-          const dst = i * 4
-          for (let ch = 0; ch < 3; ch += 1) {
-            const value = clamp(
-              from[src + ch] + (target[src + ch] - from[src + ch]) * ease + pulse,
-              0,
-              1,
-            )
-            drawn[src + ch] = value
-            pixels.data[dst + ch] = Math.round(value * 255)
-          }
+        if (now < pixelateEnd) {
+          const p = clamp((now - begin) / PIXELATE_MS, 0, 1)
+          canvas.style.opacity = String(p * p * (3 - 2 * p))
+          raf = window.requestAnimationFrame(frame)
+          return
         }
 
-        offCtx.putImageData(pixels, 0, 0)
-        valuesRef.current = drawn
-        dimsRef.current = { cols, rows }
-        ctx.imageSmoothingEnabled = false
-        ctx.drawImage(off, 0, 0, CANVAS_W, CANVAS_H)
-        ctx.imageSmoothingEnabled = true
-        ctx.drawImage(grid, 0, 0)
+        canvas.style.opacity = '1'
 
-        if (t < 1) {
+        if (now < morphEnd) {
+          const t = clamp((now - pixelateEnd) / MORPH_MS, 0, 1)
+          for (let i = 0; i < total; i += 1) {
+            const local = clamp((t - starts[i]) / span, 0, 1)
+            const ease = local * local * (3 - 2 * local)
+            const pulse =
+              local > 0 && local < 1 ? Math.sin(Math.PI * local) * 0.055 : 0
+            const src = i * 3
+            const dst = i * 4
+            for (let ch = 0; ch < 3; ch += 1) {
+              const value = clamp(
+                from[src + ch] +
+                  (target[src + ch] - from[src + ch]) * ease +
+                  pulse,
+                0,
+                1,
+              )
+              pixels.data[dst + ch] = Math.round(value * 255)
+            }
+          }
+          offCtx.putImageData(pixels, 0, 0)
+          ctx.imageSmoothingEnabled = false
+          ctx.drawImage(off, 0, 0, STAGE_W, STAGE_H)
+          ctx.imageSmoothingEnabled = true
+          ctx.drawImage(grid, 0, 0)
           raf = window.requestAnimationFrame(frame)
+          return
+        }
+
+        if (!resolving) {
+          resolving = true
+          renderMosaic(target)
+          valuesRef.current = target
+          dimsRef.current = { cols, rows }
+          setShownIndex(index)
+
+          let done = false
+          const finish = () => {
+            if (done || cancelled) return
+            done = true
+            window.clearTimeout(resolveTimer)
+            startResolve()
+          }
+
+          window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+              if (cancelled) return
+              const img = imgRef.current
+              const decode =
+                img && typeof img.decode === 'function'
+                  ? img.decode().catch(() => undefined)
+                  : Promise.resolve()
+              resolveTimer = window.setTimeout(finish, 280)
+              decode.then(finish)
+            })
+          })
         }
       }
 
       raf = window.requestAnimationFrame(frame)
     }
 
-    const cached = imagesRef.current.get(source.id)
+    const cached = imagesRef.current.get(activeSource.id)
     if (cached) {
-      start(imageTarget(cached, cols, rows))
-      return () => {
-        cancelled = true
-        window.cancelAnimationFrame(raf)
+      run(cached)
+    } else {
+      ctx.fillStyle = STAGE_BG
+      ctx.fillRect(0, 0, STAGE_W, STAGE_H)
+      const image = new window.Image()
+      image.decoding = 'async'
+      image.onload = () => {
+        imagesRef.current.set(activeSource.id, image)
+        if (!cancelled) run(image)
       }
+      image.onerror = () => {
+        if (!cancelled) setShownIndex(index)
+      }
+      image.src = activeSource.src
     }
-
-    ctx.fillStyle = STAGE_BG
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H)
-    const image = new window.Image()
-    image.decoding = 'async'
-    image.onload = () => {
-      imagesRef.current.set(source.id, image)
-      if (!cancelled) start(imageTarget(image, cols, rows))
-    }
-    image.onerror = () => {
-      if (!cancelled) start(new Float32Array(total * 3).fill(BG))
-    }
-    image.src = source.src
 
     return () => {
       cancelled = true
       window.cancelAnimationFrame(raf)
+      window.clearTimeout(resolveTimer)
+      canvas.style.opacity = '0'
     }
-  }, [source])
+  }, [index])
 
   return (
     <div className="w-full">
@@ -269,17 +396,28 @@ export function PixelStage() {
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
-        <div className="relative overflow-hidden rounded-sm border border-deep-rule bg-black">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-deep-rule bg-[#060606]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={imgRef}
+            src={shownSource.src}
+            alt={shownSource.alt}
+            draggable={false}
+            decoding="async"
+            className="absolute inset-0 block h-full w-full object-cover"
+          />
           <canvas
             ref={canvasRef}
-            width={CANVAS_W}
-            height={CANVAS_H}
-            role="img"
-            aria-label={`Pixel mosaic showing ${source.label}`}
-            className="block h-auto w-full"
+            width={STAGE_W}
+            height={STAGE_H}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full opacity-0"
           />
-          <div aria-hidden="true" className="pointer-events-none absolute left-2 top-2 rounded-sm border border-deep-rule bg-deep/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-silver">
-            {source.label}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-2 top-2 rounded-sm border border-deep-rule bg-deep/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-silver"
+          >
+            {targetSource.label}
           </div>
         </div>
       </div>
