@@ -119,7 +119,11 @@ export default function Home() {
                 className="status-dot mt-[7px] h-2.5 w-2.5 shrink-0 bg-field"
               />
               <span>
-                Open to select client projects and a{' '}
+                Open to select{' '}
+                <Link href="/geo" className="undraw text-ink">
+                  client projects
+                </Link>{' '}
+                and a{' '}
                 <span className="font-medium text-ink">Summer 2027</span>{' '}
                 internship.
               </span>
