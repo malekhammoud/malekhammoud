@@ -5,11 +5,11 @@ const typographyStyles = require('./typography')
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{js,jsx,ts,tsx,mdx}'],
-  // Single committed light theme. No dark mode, no toggle.
+  // Single committed light theme — warm engineering paper with the rover
+  // orange and science-fair green. Dark tokens are reserved for framed demo
+  // stages (video, pixel deck, code).
   plugins: [typographyPlugin],
   theme: {
-    // A working scale: reading sizes are comfortable, the display sizes are
-    // loud enough to carry a page without another weight or face.
     fontSize: {
       '2xs': ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.04em' }],
       xs: ['0.75rem', { lineHeight: '1.125rem', letterSpacing: '0.02em' }],
@@ -33,8 +33,11 @@ module.exports = {
       ink: '#1A1A16',
       mute: '#565A51',
       rule: '#D5D2C5',
+      edge: '#8C887A',
       // The rover's chassis orange, darkened for anything that reads as text.
       accent: '#A93410',
+      // Silver lives inside dark stages only.
+      silver: '#D4D4D4',
       safety: '#D64B1F',
       // The science-fair poster green, used for whole surfaces and status.
       field: '#2B5436',

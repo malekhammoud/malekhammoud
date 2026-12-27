@@ -7,6 +7,7 @@ import remarkGfm from 'remark-gfm'
 
 import { Container } from '@/components/Container'
 import { InlineVideo } from '@/components/InlineVideo'
+import { MaterializeMedia } from '@/components/MaterializeMedia'
 import { MediaFrame } from '@/components/MediaFrame'
 import { Prose } from '@/components/Prose'
 import { YouTubeEmbed } from '@/components/YouTubeEmbed'
@@ -64,7 +65,7 @@ export default async function LogDetailPage(props) {
             href="/logs"
             className="font-display text-sm font-semibold text-mute transition hover:text-accent"
           >
-            ← All engineering logs
+            &lt;- all notes
           </Link>
         </nav>
 
@@ -74,20 +75,20 @@ export default async function LogDetailPage(props) {
               <time dateTime={log.date} className="text-accent font-medium">
                 {log.date}
               </time>
-              <span>·</span>
+              <span className="text-rule">/</span>
               <span>{log.readTime}</span>
-              <span>·</span>
+              <span className="text-rule">/</span>
               <span>{log.category}</span>
               {source && (
                 <>
-                  <span>·</span>
+                  <span className="text-rule">/</span>
                   <a
                     href={source}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium text-accent underline decoration-rule underline-offset-4 transition hover:decoration-accent"
                   >
-                    Source ↗
+                    Source [^]
                   </a>
                 </>
               )}
@@ -159,6 +160,17 @@ export default async function LogDetailPage(props) {
               remarkPlugins={[remarkGfm]}
               rehypePlugins={[rehypeRaw]}
               components={{
+                img: ({ src, alt }) => (
+                  <MaterializeMedia
+                    key={String(src)}
+                    kind="image"
+                    src={src}
+                    alt={alt || ''}
+                    loading="lazy"
+                    wrapperClassName="my-6 inline-block max-w-full border border-rule bg-panel"
+                    className="block h-auto max-h-[520px] w-auto max-w-full object-contain"
+                  />
+                ),
                 p: ({ children, ...props }) => {
                   const flat = React.Children.toArray(children)
                   const nonEmpty = flat.filter((c) => !(typeof c === 'string' && c.trim() === ''))
@@ -215,7 +227,7 @@ export default async function LogDetailPage(props) {
                   href={`/projects/${related.slug}`}
                   className="inline-flex shrink-0 items-center gap-1 rounded bg-field px-4 py-2 font-display text-sm font-semibold text-surface transition hover:bg-accent"
                 >
-                  View Case Study →
+                  {'View case study ->'}
                 </Link>
               </div>
             </div>

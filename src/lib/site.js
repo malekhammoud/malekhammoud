@@ -1,16 +1,18 @@
 export const siteConfig = {
   name: 'Malek Hammoud',
-  tagline: 'Software & systems builder',
+  tagline: 'Product Systems Engineer',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://malekhammoud.com').replace(
     /\/$/,
     '',
   ),
   description:
-    'Malek Hammoud builds software that has to work: Linux distributions, computer-vision robots, and local AI infrastructure. Computer Science at McMaster.',
+    'Malek Hammoud is a product systems engineer in Hamilton, ON. He builds GEO systems that get companies cited and recommended in AI search — and the data, product and autonomous systems behind them.',
   email: 'malek@malekhammoud.com',
-  location: 'Hamilton, ON · McMaster CS',
-  seeking: 'SEEKING A SOFTWARE ENGINEERING INTERNSHIP FOR SUMMER 2027',
-  resumeUrl: '/CV.pdf',
+  location: 'Hamilton, ON',
+  seeking: 'OPEN FOR SELECT CLIENT PROJECTS',
+  resumeUrl: '/resume.pdf',
+  bookingUrl:
+    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0l3xC50zCsAVuXPaX0_QncbfIsohYnOZRwIAeGXkKo5sLR9UEuBrYVsNW0CEMBAbXIuMhnrQ-w?gv=true',
   socials: {
     github: 'https://github.com/malekhammoud',
     linkedin: 'https://www.linkedin.com/in/malekhammoud/',
@@ -49,9 +51,9 @@ export const buildLog = [
   {
     year: '2026',
     title: 'Flow Arch',
-    subtitle: 'An Arch Linux distribution built around enforced focus — compositor-level control, not another Pomodoro app. 700+ downloads.',
+    subtitle: 'An Arch Linux distribution built around enforced focus — compositor-level control, not another Pomodoro app. 1,300+ downloads.',
     href: '/projects/flow-arch',
-    source: 'SourceForge — 700+ downloads, Rising Star Award.',
+    source: 'SourceForge — 1,300+ downloads, Rising Star Award.',
     image: {
       src: '/videos/flowarch.poster.jpg',
       video: '/videos/flowarch',
@@ -117,6 +119,7 @@ export const logSources = {
 export const startHereLogs = ['shadow-stalker']
 
 export const contactLinks = [
+  { label: 'Contact', href: '/contact' },
   { label: 'Email', href: `mailto:${siteConfig.email}` },
   { label: 'GitHub', href: siteConfig.socials.github, external: true },
   { label: 'LinkedIn', href: siteConfig.socials.linkedin, external: true },

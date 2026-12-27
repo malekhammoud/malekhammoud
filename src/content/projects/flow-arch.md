@@ -8,20 +8,20 @@ summary: >-
   Shipped an Arch Linux distribution driven by the Hyprland Wayland compositor
   with enforced Pomodoro breaks, intention prompts before starting work, a
   goal-based host/network blocking suite, and a custom Calamares installer.
-  700+ downloads and SourceForge Rising Star Award.
+  1,300+ downloads and SourceForge Rising Star Award.
 category: Systems / OS
 year: '2026'
 status: PRODUCTION
 metrics:
   - label: Downloads
-    value: 700+
+    value: 1,300+
   - label: Idle Memory
     value: ~380 MB
   - label: Award
     value: SourceForge Rising Star
   - label: Desktop
     value: Hyprland (Wayland)
-badge: 700+ Downloads · SourceForge Rising Star Award
+badge: 1,300+ Downloads · SourceForge Rising Star Award
 featured: true
 media:
   - type: video
@@ -81,6 +81,6 @@ caseStudyText:
     and installs the theme. The result is a distribution-level focus suite in a
     lean 380 MB idle session.
   outcome: >-
-    700+ downloads, a SourceForge Rising Star Award for community adoption, and
+    1,300+ downloads, a SourceForge Rising Star Award for community adoption, and
     a working answer to "enforce focus where it can't be clicked away."
 ---

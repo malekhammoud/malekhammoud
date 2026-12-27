@@ -1,8 +1,8 @@
-import Image from 'next/image'
+import { MaterializeMedia } from '@/components/MaterializeMedia'
 
 /**
  * A catalogue plate for the project and log indexes. Real stills, 4:3, with
- * the video variants playing only when they are on screen.
+ * the video variants materialising only when they are on screen.
  */
 export function CatalogueThumb({ thumb, media, title, fallback }) {
   const item = thumb || (Array.isArray(media) ? media[0] : media)
@@ -23,7 +23,6 @@ export function CatalogueThumb({ thumb, media, title, fallback }) {
     poster ||
     (Array.isArray(media) ? media[0]?.src : null) ||
     fallback
-  const isGif = typeof src === 'string' && src.endsWith('.gif')
 
   return (
     <div
@@ -32,27 +31,22 @@ export function CatalogueThumb({ thumb, media, title, fallback }) {
       }`}
     >
       {isVideo ? (
-        <video
-          className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+        <MaterializeMedia
+          key={videoItem.sources.map((source) => source.src).join('|')}
+          kind="video"
+          wrapperClassName="h-full w-full"
+          className="block h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
           poster={poster || undefined}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-        >
-          {videoItem.sources.map((source) => (
-            <source key={source.src} src={source.src} type={source.type} />
-          ))}
-        </video>
+          sources={videoItem.sources}
+        />
       ) : (
-        <Image
+        <MaterializeMedia
+          key={src}
+          kind="image"
           src={src}
           alt={item?.alt || title || 'Project preview'}
-          fill
-          sizes="(min-width: 640px) 20rem, 100vw"
-          unoptimized={isGif}
-          className="h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
+          wrapperClassName="h-full w-full"
+          className="block h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
         />
       )}
     </div>

@@ -27,7 +27,7 @@ export const metadata = {
         url: `${siteConfig.url}/og.png`,
         width: 1200,
         height: 630,
-        alt: 'Malek Hammoud — software & systems builder',
+        alt: 'Malek Hammoud — Product Systems Engineer',
       },
     ],
   },

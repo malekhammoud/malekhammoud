@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { CatalogueThumb } from '@/components/CatalogueThumb'
 import { Container } from '@/components/Container'
+import { TtyText } from '@/components/TtyText'
 import { getAllLogs } from '@/lib/logs'
 import { startHereLogs } from '@/lib/site'
 
@@ -25,8 +26,14 @@ export default function LogsCatalog() {
   return (
     <Container>
       <header className="max-w-[62ch] pb-12 pt-14 sm:pb-16 sm:pt-20">
-        <h1 className="display-wide font-display text-4xl font-bold sm:text-5xl">
-          Notes on the hard parts.
+        <p className="mb-4 text-xs text-mute">
+          <span className="text-accent">$</span> ls notes/
+        </p>
+        <h1 className="mt-3">
+          <TtyText
+            text={'NOTES ON\nTHE HARD PARTS.'}
+            className="w-full max-w-[19rem] text-ink sm:max-w-[23rem]"
+          />
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-mute">
           Technical deep-dives, hardware post-mortems, and system write-ups I
@@ -81,10 +88,10 @@ export default function LogsCatalog() {
                 </p>
                 <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs text-mute">
                   <span>{log.category}</span>
-                  <span aria-hidden="true">·</span>
+                  <span aria-hidden="true" className="text-rule">/</span>
                   <span>{log.readTime}</span>
                   <span className="font-display text-sm font-semibold text-accent">
-                    Read write-up →
+                    {'Read write-up ->'}
                   </span>
                 </p>
               </div>

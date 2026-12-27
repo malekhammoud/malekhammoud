@@ -46,8 +46,8 @@ export function PipelineDiagram({ title, steps }) {
                   aria-hidden="true"
                   className="py-0.5 pl-4 font-mono text-xs text-accent sm:px-2 sm:py-0 sm:pl-2"
                 >
-                  <span className="sm:hidden">↓</span>
-                  <span className="hidden sm:inline">→</span>
+                  <span className="sm:hidden">v</span>
+                  <span className="hidden sm:inline">-&gt;</span>
                 </span>
               )}
             </li>

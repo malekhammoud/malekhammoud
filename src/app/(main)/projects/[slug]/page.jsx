@@ -83,14 +83,14 @@ export default async function ProjectDetailPage(props) {
           href="/projects"
           className="font-display text-sm font-semibold text-mute transition hover:text-accent"
         >
-          ← All work
+          &lt;- all work
         </Link>
       </nav>
 
       <article className="py-10 sm:py-14">
         <header className="max-w-2xl">
           <p className="font-mono text-xs text-mute">
-            {project.year} · {project.category}
+            {project.year} / {project.category}
           </p>
           <h1 className="display-wide mt-4 max-w-4xl font-display text-4xl font-bold sm:text-5xl">
             {project.title}
@@ -109,7 +109,7 @@ export default async function ProjectDetailPage(props) {
                 rel="noopener noreferrer"
                 className="font-mono text-xs font-medium text-accent underline decoration-rule underline-offset-4 transition hover:decoration-accent"
               >
-                Source ↗
+                Source [^]
               </a>
             </p>
           )}
@@ -228,7 +228,7 @@ export default async function ProjectDetailPage(props) {
                       rel="noopener noreferrer"
                       className="text-accent underline decoration-rule underline-offset-4 transition hover:decoration-accent font-medium"
                     >
-                      {link.label} {link.href.startsWith('http') || link.href.endsWith('.pdf') ? '↗' : '→'}
+                      {link.label} {link.href.startsWith('http') || link.href.endsWith('.pdf') ? '[^]' : '->'}
                     </a>
                   ))}
                 </div>
@@ -253,7 +253,7 @@ export default async function ProjectDetailPage(props) {
                   <div>
                     <dt className="text-mute">Stack</dt>
                     <dd className="mt-1 leading-relaxed text-ink">
-                      {project.stack.join(' · ')}
+                      {project.stack.join(' / ')}
                     </dd>
                   </div>
                 </dl>

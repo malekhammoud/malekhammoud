@@ -1,8 +1,9 @@
 /*
   The site's atmosphere: a warm engineering pad on a workbench, lit by the
   orange of Malek's rover and the green of his science-fair poster. The grid is
-  real — this is graph paper, not a broadsheet. Paper grain sits on top of it.
-  One rule: the work is the decoration.
+  real — graph paper, not a broadsheet. Paper grain sits on top of it.
+  One rule: the work is the decoration. Dark surfaces are stages for moving
+  pixels, video, and code.
 */
 
 :root {
@@ -11,14 +12,22 @@
   --ink: #1a1a16;
   --mute: #565a51;
   --rule: #d5d2c5;
+  --edge: #8c887a;
   --accent: #a93410;
+  --silver: #d4d4d4;
   --safety: #d64b1f;
   --field: #2b5436;
+  --field-lift: #c4d8bb;
+  --deep: #14171a;
+  --deep-rule: #2b2f34;
+  --fog: #9aa2a8;
+  --accent-lift: #f0a184;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 /* Keep anchors clear of the sticky header. */
@@ -27,21 +36,26 @@ html {
 }
 
 body {
+  position: relative;
+  z-index: 0;
   background-color: var(--surface);
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
-    linear-gradient(to right, rgba(43, 84, 54, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(43, 84, 54, 0.05) 1px, transparent 1px),
-    linear-gradient(to right, rgba(43, 84, 54, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(43, 84, 54, 0.08) 1px, transparent 1px);
-  background-size:
-    160px 160px,
-    24px 24px,
-    24px 24px,
-    120px 120px,
-    120px 120px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
   color: var(--ink);
   font-family: var(--font-body), Georgia, serif;
+}
+
+/* A faint Penrose tiling tint, fixed behind the page like the old graph grid. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('/penrose-bg.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 ::selection {
@@ -61,7 +75,7 @@ body {
   border-radius: 1px;
 }
 
-/* ── Page load: one orchestrated entrance, hero only ─────────────────────── */
+/* ── Page load: one orchestrated entrance ─────────────────────────────────── */
 @keyframes intro-up {
   from {
     opacity: 0;
@@ -137,8 +151,7 @@ body {
   animation: status-pulse 2.4s ease-out 2;
 }
 
-/* ── Footnotes ─────────────────────────────────────────────────────────────
-   Superscript markers in mono, printed in the page's own type size. */
+/* ── Footnotes ─────────────────────────────────────────────────────────────── */
 .footnote-marker {
   font-family: var(--font-mono);
   font-size: 0.62em;
@@ -146,7 +159,7 @@ body {
   line-height: 1;
 }
 
-/* Hover underline that draws itself in, keyed to the 140ms transition token. */
+/* Hover underline that draws itself in. */
 .undraw {
   position: relative;
 }
@@ -156,9 +169,13 @@ body {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -3px;
-  height: 2px;
-  background: var(--safety);
+  bottom: -4px;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--safety) 0 4px,
+    transparent 4px 7px
+  );
   transform: scaleX(0);
   transform-origin: 100% 50%;
   transition: transform 140ms ease-out;
@@ -175,13 +192,13 @@ body {
   transform-origin: 0 50%;
 }
 
-/* A dark field for the "Right now" band: the same pad, printed in reverse. */
+/* A dark field for whole-surface bands: the same pad, printed in reverse. */
 .field-panel {
   background-color: var(--field);
-  background-image:
-    linear-gradient(to right, rgba(244, 242, 234, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 242, 234, 0.055) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: url('/penrose-field-light.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .field-panel :focus-visible {
@@ -191,7 +208,9 @@ body {
 /* A photo mounted on the board. */
 .plate {
   box-shadow: 7px 7px 0 0 rgba(43, 84, 54, 0.12);
-  transition: box-shadow 200ms ease-out;
+  transition:
+    box-shadow 200ms ease-out,
+    transform 200ms ease-out;
 }
 
 a:hover .plate,
@@ -199,7 +218,101 @@ a:focus-visible .plate {
   box-shadow: 10px 10px 0 0 rgba(214, 75, 31, 0.18);
 }
 
-/* ── Print: the /resume page is a real document ───────────────────────────── */
+/* Hard pixel offset for buttons and small controls. */
+.pixel-shadow {
+  box-shadow: 3px 3px 0 0 rgba(43, 84, 54, 0.18);
+  transition:
+    transform 140ms ease-out,
+    box-shadow 140ms ease-out,
+    background-color 140ms ease-out,
+    color 140ms ease-out;
+}
+
+.pixel-shadow:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 rgba(214, 75, 31, 0.22);
+}
+
+.pixel-shadow:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 rgba(43, 84, 54, 0.18);
+}
+
+/* ── TTY pixel text: blocks snap into the name ─────────────────────────────── */
+@keyframes tty-text-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.tty-text-block {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tty-text-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--tty-text-delay, 0ms);
+  transition:
+    transform 420ms cubic-bezier(0.22, 0.8, 0.25, 1),
+    opacity 320ms ease;
+  transition-delay: calc(var(--tty-text-delay, 0ms) * 0.28);
+}
+
+.tty-text.is-tracking .tty-text-block {
+  transition-duration: 130ms;
+  transition-delay: 0ms;
+}
+
+/* ── TTY block logo: pixels converge into the M ───────────────────────────── */
+@keyframes tty-block-assemble {
+  0% {
+    opacity: 0;
+    transform: translate(var(--tty-dx), var(--tty-dy)) rotate(var(--tty-rot))
+      scale(0.35);
+  }
+  14% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1.16);
+  }
+  84% {
+    transform: translate(0, 0) rotate(0deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.tty-mark-block {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.25, 1);
+  transition-delay: calc(var(--tty-delay, 0ms) * 0.22);
+}
+
+.tty-mark.is-playing .tty-mark-block {
+  animation: tty-block-assemble 720ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--tty-delay, 0ms);
+}
+
+/* Pixels near the pointer separate while the pointer is over the text. */
+.wordmark.is-tracking .tty-mark-block,
+.tty-mark.is-tracking .tty-mark-block {
+  transition-duration: 130ms;
+  transition-delay: 0ms;
+}
+
+/* ── Print: the /resume page is a real document ────────────────────────────── */
 @media print {
   body {
     background: #fff;
@@ -223,7 +336,7 @@ a:focus-visible .plate {
   }
 }
 
-/* ── Reduced motion: everything is already still ──────────────────────────── */
+/* ── Reduced motion: everything is already still ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -233,12 +346,17 @@ a:focus-visible .plate {
   .intro-rule,
   .animate-rise,
   .animate-draw-in,
-  .status-dot {
+  .status-dot,
+  .tty-text-block,
+  .tty-mark.is-playing .tty-mark-block {
     animation: none !important;
   }
 
+
   .animate-rise,
-  .animate-draw-in {
+  .animate-draw-in,
+  .tty-text-block,
+  .tty-mark-block {
     opacity: 1 !important;
     transform: none !important;
   }

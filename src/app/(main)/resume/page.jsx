@@ -18,13 +18,13 @@ import {
 export const metadata = {
   title: 'Resume',
   description:
-    'Malek Hammoud — Honours CS at McMaster. Experience, technical projects, security research, leadership, skills, honours, and a printable CV.',
+    'Malek Hammoud — Honours CS at McMaster. Experience, technical projects, security research, leadership, skills, honours, and a printable résumé.',
   alternates: { canonical: '/resume' },
 }
 
 const stats = [
   { value: 2000, suffix: '+', label: 'Monthly users on IsMyTripSafe' },
-  { value: 700, suffix: '+', label: 'Downloads of Flow Arch OS' },
+  { value: 1300, suffix: '+', label: 'Downloads of Flow Arch OS' },
   { value: 3, suffix: '', label: 'Hackathon podiums' },
   { value: 1, suffix: 'st', label: 'Hack the North 2026, Dominion Dynamics track' },
 ]
@@ -108,7 +108,7 @@ function ProjectCard({ project, featured = false }) {
 
       <p className="mt-2 flex flex-wrap items-baseline gap-x-2 font-mono text-xs text-mute">
         <span>{project.role}</span>
-        <span aria-hidden="true">·</span>
+        <span aria-hidden="true" className="text-rule">/</span>
         <a
           href={project.href}
           target={project.href.startsWith('http') ? '_blank' : '_self'}
@@ -118,7 +118,7 @@ function ProjectCard({ project, featured = false }) {
           {project.hrefLabel}
         </a>
         <span aria-hidden="true" className="text-mute">
-          ·
+          /
         </span>
         <span className="uppercase">
           {project.end ? `${project.start} – ${project.end}` : project.start}
@@ -144,8 +144,8 @@ export default function Resume() {
     <Container>
       <header className="py-12 sm:py-20">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="animate-rise font-display text-sm font-semibold text-accent">
-            The living version of the CV
+          <p className="animate-rise text-xs text-mute">
+            <span className="text-ink">$</span> cat résumé.txt
           </p>
           <Button
             href={siteConfig.resumeUrl}
@@ -154,7 +154,7 @@ export default function Resume() {
             variant="secondary"
             className="no-print animate-rise shrink-0"
           >
-            Download CV ↓
+            Download résumé
           </Button>
         </div>
         <h1
@@ -395,7 +395,7 @@ export default function Resume() {
             variant="secondary"
             className="shrink-0"
           >
-            Download CV
+            Download résumé
           </Button>
         </div>
       </div>

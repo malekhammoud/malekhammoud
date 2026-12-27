@@ -1,80 +1,138 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
-import { ArrowLink } from '@/components/Button'
+import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
-import { ThumbVideo } from '@/components/ThumbVideo'
-import { getAllProjects } from '@/lib/projects'
-import { buildLog, contactLinks, siteConfig } from '@/lib/site'
+import { MaterializeMedia } from '@/components/MaterializeMedia'
+import { PixelStage } from '@/components/PixelStage'
+import { ProjectCard } from '@/components/ProjectCard'
+import { TtyText } from '@/components/TtyText'
+import { getAllLogs } from '@/lib/logs'
+import { primaryMedia } from '@/lib/media'
+import { getAllProjects, getFeaturedProjects } from '@/lib/projects'
+import { siteConfig } from '@/lib/site'
 
 export const metadata = {
-  title: `${siteConfig.name} — ${siteConfig.tagline}`,
+  title: { absolute: `${siteConfig.name} — Product Systems Engineer` },
   description: siteConfig.description,
   alternates: { canonical: '/' },
 }
 
-function Hero() {
+const stats = [
+  { value: '1,300+', label: 'Flow Arch downloads' },
+  { value: '2,000+', label: 'Monthly IsMyTripSafe users' },
+  { value: '1st', label: 'Hack the North 2026, Dominion track' },
+  { value: 'Bronze', label: 'Canada-Wide Science Fair' },
+]
+
+function NoteCard({ log }) {
+  const media = primaryMedia(log)
   return (
-    <Container className="pb-12 pt-10 sm:pb-16 sm:pt-16">
-      <div>
-        <p className="intro font-display text-sm font-semibold">
-          Malek Hammoud{' '}
-          <span className="font-normal text-mute">— Hamilton, Ontario</span>
+    <Link
+      href={`/logs/${log.slug}`}
+      className="plate group flex flex-col rounded border border-rule bg-panel p-1.5 transition hover:border-accent"
+    >
+      <div className="relative aspect-[16/9] overflow-hidden rounded-sm border border-rule/70 bg-deep">
+        <div className="h-full w-full transition duration-700 group-hover:scale-[1.025]">
+          {media?.type === 'video' ? (
+            <MaterializeMedia
+              key={media.sources.map((source) => source.src).join('|')}
+              kind="video"
+              sources={media.sources}
+              poster={media.poster || undefined}
+              wrapperClassName="h-full w-full align-top"
+              className="block h-full w-full object-cover"
+            />
+          ) : media ? (
+            <MaterializeMedia
+              key={media.src}
+              kind="image"
+              src={media.src}
+              alt={media.alt || log.title}
+              loading="lazy"
+              wrapperClassName="h-full w-full align-top"
+              className="block h-full w-full object-cover"
+            />
+          ) : (
+            <div className="h-full w-full bg-deep" />
+          )}
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col px-2 pb-2 pt-3">
+        <div className="flex items-baseline justify-between gap-3 font-mono text-[10px] text-mute">
+          <span>{log.date}</span>
+          <span className="truncate text-right">{log.category}</span>
+        </div>
+        <h3 className="mt-1.5 font-display text-lg font-semibold leading-snug text-ink transition group-hover:text-accent">
+          {log.title}
+        </h3>
+        <p className="mt-auto pt-4 font-display text-sm font-semibold text-accent transition group-hover:translate-x-0.5">
+          read write-up -&gt;
         </p>
+      </div>
+    </Link>
+  )
+}
 
-        <h1
-          className="intro display-wide mt-5 max-w-[52rem] font-display text-[clamp(2.9rem,5.4vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em]"
-          style={{ animationDelay: '60ms' }}
-        >
-          <span className="block">I build software</span>
-          <span className="block">that has to work.</span>
-        </h1>
+export default function Home() {
+  const projects = [...getFeaturedProjects()].sort((a, b) => {
+    const diff = parseInt(b.year, 10) - parseInt(a.year, 10)
+    return diff !== 0 ? diff : 0
+  })
+  const allProjectCount = getAllProjects().length
+  const logs = getAllLogs()
+    .filter((log) => primaryMedia(log))
+    .slice(0, 3)
 
-        <div className="intro-rule mt-8 h-[3px] w-24 bg-safety" />
-
-        <div className="mt-7 grid gap-y-10 lg:grid-cols-[minmax(0,40rem)_15rem] lg:gap-x-14">
-          <div>
-            <p
-              className="intro max-w-[52ch] text-lg leading-relaxed"
-              style={{ animationDelay: '180ms' }}
-            >
-              Linux distros, weed-finding robots, and local AI. I’m a
-              first-year computer science student at McMaster, and I’ve been
-              shipping things people actually run since high school.
+  return (
+    <>
+      <Container>
+        <section className="grid gap-10 pb-12 pt-10 sm:pb-16 sm:pt-14 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:items-center lg:gap-14">
+          <div className="min-w-0">
+            <p className="intro font-mono text-[11px] text-mute">
+              <span className="text-accent">$</span> whoami
             </p>
-
-            <p
-              className="intro mt-5 flex max-w-[52ch] items-start gap-2.5 text-[15px] leading-relaxed text-mute"
-              style={{ animationDelay: '240ms' }}
+            <h1
+              className="intro mt-4"
+              style={{ animationDelay: '40ms' }}
+              aria-label="Malek Hammoud — Product Systems Engineer"
             >
+              <TtyText
+                text={'MALEK\nHAMMOUD'}
+                className="w-full max-w-[20rem] text-ink sm:max-w-[23rem]"
+              />
+            </h1>
+            <p className="mt-4 font-mono text-xs text-mute">
+              Product Systems Engineer / Hamilton, Ontario
+            </p>
+            <p className="intro display-wide mt-4 max-w-[16ch] font-display text-[clamp(2.4rem,4.2vw,3.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
+              I build software that has to work.
+            </p>
+            <p className="intro mt-5 max-w-[48ch] text-lg leading-relaxed text-ink">
+              An operating system that enforces focus. A rover that finds weeds
+              and sprays only those. A travel-safety product that helps 2,000
+              people a month decide where it&apos;s safe to go. I make models,
+              data, interfaces and hardware behave like one system.
+            </p>
+            <p className="intro mt-5 flex max-w-[48ch] items-start gap-2.5 text-[15px] leading-relaxed text-mute">
               <span
                 aria-hidden="true"
-                className="status-dot mt-[7px] h-2 w-2 shrink-0 rounded-full bg-field"
+                className="status-dot mt-[7px] h-2.5 w-2.5 shrink-0 bg-field"
               />
               <span>
-                Looking for a software engineering internship for{' '}
-                <span className="font-medium text-ink">Summer 2027</span>.
+                Open to select client projects and a{' '}
+                <span className="font-medium text-ink">Summer 2027</span>{' '}
+                internship.
               </span>
             </p>
-
-            <div
-              className="intro mt-9 flex flex-wrap items-center gap-x-7 gap-y-4"
-              style={{ animationDelay: '300ms' }}
-            >
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded bg-ink px-5 py-3 font-display text-sm font-semibold text-surface transition hover:bg-field"
-              >
-                See the work
-                <span aria-hidden="true">↓</span>
-              </a>
+            <div className="intro mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Button href="#work">See the work ↓</Button>
               <a
                 href={siteConfig.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="undraw font-display text-sm font-semibold text-ink"
               >
-                Resume (PDF)
+                Résumé (PDF)
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
@@ -85,216 +143,180 @@ function Hero() {
             </div>
           </div>
 
-          <aside
-            className="intro w-full max-w-[15rem] lg:justify-self-end"
-            style={{ animationDelay: '200ms' }}
-          >
-            <div className="plate overflow-hidden rounded border border-rule bg-panel">
-              <Image
-                src="/images/photos/Malek_Hammoud.webp"
-                alt="Malek Hammoud"
-                width={1080}
-                height={1080}
-                sizes="(min-width: 1024px) 15rem, 15rem"
-                loading="eager"
-                className="aspect-square w-full object-cover"
+          <div className="intro min-w-0" style={{ animationDelay: '120ms' }}>
+            <PixelStage />
+          </div>
+        </section>
+      </Container>
+
+      <Container>
+        <section aria-label="Proof" className="border-y border-rule py-7 sm:py-8">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="min-w-0">
+                <dt className="sr-only">{stat.label}</dt>
+                <dd>
+                  <span className="display-wide block font-display text-3xl font-bold leading-none tracking-tight text-ink sm:text-4xl">
+                    {stat.value}
+                  </span>
+                  <span className="mt-2 block font-mono text-[11px] leading-relaxed text-mute">
+                    {stat.label}
+                  </span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </Container>
+
+      <Container>
+        <section id="work" className="scroll-mt-24 py-12 sm:py-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] text-mute">
+                <span className="text-accent">$</span> ls work/
+              </p>
+              <h2 className="mt-3">
+                <TtyText
+                  text={'SELECTED\nWORK.'}
+                  className="w-full max-w-[13rem] text-ink sm:max-w-[15rem]"
+                />
+              </h2>
+            </div>
+            <Link
+              href="/projects"
+              className="undraw shrink-0 font-display text-sm font-semibold text-accent"
+            >
+              All {allProjectCount} projects -&gt;
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, index) => (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                priority={index < 2}
+              />
+            ))}
+          </div>
+        </section>
+      </Container>
+
+      <Container>
+        <section className="grid gap-8 border-t border-rule py-12 sm:py-16 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] lg:items-center lg:gap-12">
+          <figure className="plate max-w-sm rounded border border-rule bg-panel p-1.5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-rule/70 bg-deep">
+              <MaterializeMedia
+                kind="image"
+                src="/images/portrait.webp"
+                alt="Headshot portrait of Malek Hammoud"
+                loading="lazy"
+                wrapperClassName="h-full w-full align-top"
+                className="block h-full w-full object-cover"
               />
             </div>
-            <p className="mt-3 font-mono text-xs text-mute">Malek Hammoud</p>
-            <p className="mt-1 text-sm leading-relaxed text-mute">
-              The person behind the build log.
+            <figcaption className="px-1 pb-1 pt-2 font-mono text-[10px] text-mute">
+              Malek Hammoud — Product Systems Engineer
+            </figcaption>
+          </figure>
+          <div className="min-w-0">
+            <p className="font-mono text-[11px] text-mute">
+              <span className="text-accent">$</span> cat about.txt
             </p>
-          </aside>
-        </div>
-      </div>
-
-      <div
-        className="intro-rule mt-12 h-px bg-rule sm:mt-14"
-        style={{ animationDelay: '360ms' }}
-      />
-    </Container>
-  )
-}
-
-function WorkImage({ image, title, year }) {
-  if (!image?.src) {
-    return <span aria-hidden="true" className="block aspect-[4/3]" />
-  }
-
-  return (
-    <div
-      className={`plate relative aspect-[4/3] overflow-hidden rounded border border-rule ${
-        image.video ? 'bg-deep/90' : 'bg-panel'
-      }`}
-    >
-      {image.video ? (
-        <ThumbVideo
-          src={image.video}
-          poster={image.src}
-          label={image.alt}
-          className="absolute inset-0 h-full w-full object-cover object-center transition duration-700 group-hover:scale-[1.03]"
-        />
-      ) : (
-        <Image
-          src={image.src}
-          alt={image.alt || title}
-          fill
-          sizes="(min-width: 768px) 42vw, 92vw"
-          unoptimized={image.src.endsWith('.gif')}
-          className="object-cover object-center transition duration-700 group-hover:scale-[1.03]"
-        />
-      )}
-
-      <span className="pointer-events-none absolute left-3 top-3 rounded-sm border border-rule bg-surface/95 px-2 py-1 font-mono text-2xs font-medium leading-none text-accent shadow-sm">
-        {year}
-      </span>
-
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 right-3 rounded-sm bg-surface/95 px-2 py-1 font-display text-2xs font-semibold leading-none text-accent opacity-0 transition duration-300 group-hover:opacity-100"
-      >
-        Case study ↗
-      </span>
-    </div>
-  )
-}
-
-function Work() {
-  const projects = getAllProjects()
-
-  return (
-    <Container id="work" className="pb-20 pt-12 sm:pb-28 sm:pt-16">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5">
-        <div>
-          <h2 className="display-wide font-display text-4xl font-bold sm:text-5xl">
-            Selected work
-          </h2>
-          <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-mute">
-            Hardware, software, and the messy seam between them. Each one links
-            to the build, the trade-offs, and the code.
-          </p>
-        </div>
-        <ArrowLink href="/projects">
-          All {projects.length} projects
-        </ArrowLink>
-      </div>
-
-      <ol className="mt-10 grid gap-x-8 gap-y-12 sm:mt-12 sm:grid-cols-2 sm:gap-y-16">
-        {buildLog.map((entry, index) => (
-          <li key={entry.title}>
-            <Link
-              href={entry.href}
-              {...(entry.href.startsWith('http')
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
-              className="group block"
-            >
-              <WorkImage
-                image={entry.image}
-                title={entry.title}
-                year={entry.year}
+            <h2 className="mt-3">
+              <TtyText
+                text={'COMPLEX SYSTEMS,\nMADE LEGIBLE.'}
+                className="w-full max-w-[20rem] text-ink sm:max-w-[24rem]"
               />
+            </h2>
+            <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-ink">
+              I&apos;m Malek — first-year computer science at McMaster, keeping
+              Flow Arch alive, building GEO systems for clients, tuning
+              self-hosted LLMs so data never leaves the machine, and writing
+              down the hard parts. My first computer was a Chromebook that
+              wouldn&apos;t let me install Python; that detour ended in Linux
+              and a habit of building the thing I needed.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-display text-sm font-semibold">
+              <Link href="/about" className="undraw text-accent">
+                More about me -&gt;
+              </Link>
+              <Link href="/resume" className="undraw text-ink">
+                Résumé -&gt;
+              </Link>
+            </div>
+          </div>
+        </section>
+      </Container>
 
-              <h3 className="mt-4 font-display text-xl font-semibold leading-snug transition group-hover:text-accent">
-                {entry.title}
-                <sup className="footnote-marker ml-0.5 text-accent">
-                  [{index + 1}]
-                </sup>
-              </h3>
-              <p className="mt-1.5 line-clamp-2 max-w-[60ch] text-[15px] leading-relaxed text-mute">
-                {entry.subtitle}
+      <Container>
+        <section className="border-t border-rule py-12 sm:py-16">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <div>
+              <p className="font-mono text-[11px] text-mute">
+                <span className="text-accent">$</span> ls notes/
               </p>
+              <h2 className="mt-3">
+                <TtyText
+                  text={'NOTES ON\nTHE HARD PARTS.'}
+                  className="w-full max-w-[19rem] text-ink sm:max-w-[22rem]"
+                />
+              </h2>
+            </div>
+            <Link
+              href="/logs"
+              className="undraw shrink-0 font-display text-sm font-semibold text-accent"
+            >
+              All notes -&gt;
             </Link>
-          </li>
-        ))}
-      </ol>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {logs.map((log) => (
+              <NoteCard key={log.slug} log={log} />
+            ))}
+          </div>
+        </section>
+      </Container>
 
-      <div className="mt-14 border-t border-rule pt-6">
-        <p className="font-display text-sm font-semibold text-ink">
-          Receipts
-        </p>
-        <ol className="mt-3 grid gap-x-10 gap-y-1.5 font-mono text-xs leading-relaxed text-mute sm:grid-flow-col sm:grid-rows-3">
-          {buildLog.map((entry, index) => (
-            <li key={entry.title}>
-              [{index + 1}] {entry.source}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </Container>
-  )
-}
-
-function Now() {
-  return (
-    <section className="field-panel text-surface">
-      <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20">
-        <div>
-          <h2 className="display-wide font-display text-4xl font-bold sm:text-5xl">
-            Right now
-          </h2>
-          <p className="mt-6 max-w-[42ch] font-body text-xl italic leading-snug text-surface/90">
-            Most of my time goes into IsMyTripSafe, an autonomous drone-swarm
-            search system, and whatever local LLM infrastructure I’m tuning
-            that week.
-          </p>
-          <p className="mt-5 max-w-[52ch] text-base leading-relaxed text-surface/70">
-            The rest goes into keeping Flow Arch alive and writing up the hard
-            parts on the logs page — so the next person, usually me, doesn’t
-            make the same mistake twice.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+      <section className="field-panel mt-6 text-surface">
+        <Container className="grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div>
+            <p className="font-mono text-[11px] text-surface/65">
+              <span className="text-surface">$</span> cat contact.txt
+            </p>
+            <h2 className="mt-3">
+              <TtyText
+                text={'HAVE SOMETHING\nTHAT HAS TO WORK?'}
+                className="w-full max-w-[20rem] text-surface sm:max-w-[24rem]"
+              />
+            </h2>
+            <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-surface/80">
+              A project, a role, or a question about something I built — tell
+              me a bit and I&apos;ll get back to you within a working day.
+            </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="inline-flex items-center gap-2 rounded bg-surface px-5 py-3 font-display text-sm font-semibold text-field transition hover:bg-field-lift"
+              className="undraw mt-6 inline-block font-display text-2xl font-semibold text-surface sm:text-3xl"
             >
-              Email me
+              {siteConfig.email}
             </a>
-            {contactLinks
-              .filter((link) => link.label !== 'Email')
-              .map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="undraw self-center font-display text-sm font-semibold text-surface"
-                >
-                  {link.label}
-                </a>
-              ))}
           </div>
-        </div>
-
-        <dl className="divide-y divide-surface/15 border-t border-surface/20 lg:border-t-0">
-          {[
-            ['Building', 'IsMyTripSafe · Shadow Stalker · Flow Arch'],
-            ['Studying', 'Computer Science, McMaster University'],
-            ['Based in', siteConfig.location],
-            ['Open to', 'Software engineering internship, Summer 2027'],
-          ].map(([label, value]) => (
-            <div key={label} className="grid gap-1 py-4 sm:grid-cols-[7rem_1fr] sm:gap-6">
-              <dt className="font-display text-sm font-semibold text-field-lift">
-                {label}
-              </dt>
-              <dd className="max-w-[40ch] text-[15px] leading-relaxed text-surface/85">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Container>
-    </section>
-  )
-}
-
-export default function Home() {
-  return (
-    <>
-      <Hero />
-      <Work />
-      <Now />
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-end">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded bg-surface px-5 py-3 font-display text-sm font-semibold text-ink transition hover:bg-field-lift"
+            >
+              Send a note
+            </Link>
+            <Link
+              href="/resume"
+              className="undraw font-display text-sm font-semibold text-surface"
+            >
+              Résumé
+            </Link>
+          </div>
+        </Container>
+      </section>
     </>
   )
 }

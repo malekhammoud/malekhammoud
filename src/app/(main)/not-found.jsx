@@ -16,7 +16,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-mute">
           It may have moved during a rebuild. Everything worth reading is still
-          on the work and logs pages.
+          on the work and notes pages.
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Button href="/">Home</Button>

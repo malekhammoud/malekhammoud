@@ -1,17 +1,23 @@
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
+import { MaterializeMedia } from '@/components/MaterializeMedia'
+import { TtyText } from '@/components/TtyText'
 import { contactLinks, siteConfig } from '@/lib/site'
 
 export const metadata = {
   title: 'About',
   description:
-    'How Malek Hammoud got here: maze robots and Java games, a Canada-Wide Science Fair bronze medal, an Arch Linux distribution, hackathon wins, and first-year CS at McMaster.',
+    'Malek Hammoud is a product systems engineer in Hamilton, ON. Robots, a Linux distribution, two internships, a failed startup, an AI search product, and GEO systems for clients.',
   alternates: { canonical: '/about' },
 }
 
 const chapters = [
+  {
+    year: 'First computer',
+    heading: 'The Chromebook detour.',
+    body: 'My first computer was a Chromebook, and it would not let me install Python. So I went looking for a way around it, found Crostini, and ended up with a Debian container doing the work my laptop was supposed to refuse. That was the bridge into Linux: a locked-down machine taught me how to build anyway. These days I live in the terminal. Flow Arch is my daily driver on the laptop, Ubuntu runs my servers because stable matters, and pacman is the package manager I judge everything else against.',
+  },
   {
     year: '2023',
     heading: 'The beginning was robots and games.',
@@ -25,28 +31,68 @@ const chapters = [
   {
     year: '2025',
     heading: 'The OS detour.',
-    body: 'I got tired of fighting my own computer, so I shipped my own. Flow Arch is an Arch Linux distribution with compositor-level focus enforcement — the OS version of do not disturb. It blocks distracting windows by title, screen-samples what you’re actually looking at, and can even switch your computer off at a deadline. It passed 700 downloads and picked up the SourceForge Rising Star Award.',
+    body: 'I got tired of fighting my own computer, so I shipped my own. Flow Arch is an Arch Linux distribution with compositor-level focus enforcement — the OS version of do not disturb. It blocks distracting windows by title, screen-samples what you’re actually looking at, and can even switch your computer off at a deadline. It passed 1,300 downloads, picked up the SourceForge Rising Star Award, and has been my daily driver since.',
   },
   {
     year: '2025–2026',
     heading: 'Making software people run.',
-    body: 'Two full-stack internships before university. At Hack the 6ix, Basil Home AI — a smart fridge running QNX RTOS on a Raspberry Pi — won Deloitte’s Best Use of AI for Green. Hack the North put us in the top 32 of 250+ teams. From there the work shifted to things meant to stay running: IsMyTripSafe, a travel-safety platform now serving over two thousand monthly users (as of Oct 2026), and a fleet of 22 autonomous scrapers on Apify.',
+    body: 'Two full-stack internships before university, then a co-founder run at Outley.ai — an autonomous go-to-market agent we shut down in September 2026 with no customers. At Hack the 6ix, Basil Home AI — a smart fridge running QNX RTOS on a Raspberry Pi — won Deloitte’s Best Use of AI for Green. Hack the North put us in the top 32 of 250+ teams in 2025, and first place in the Dominion Dynamics track in 2026. From there the work shifted to things meant to stay running: IsMyTripSafe, a travel-safety platform now serving over two thousand monthly users (as of Oct 2026), and a fleet of 22 autonomous scrapers on Apify.',
   },
   {
     year: 'Now',
     heading: 'Currently.',
-    body: 'I’m in first-year computer science at McMaster. Most weeks I’m keeping Flow Arch alive, tuning self-hosted LLMs with MLX so data never leaves the machine, and writing up the hard parts on the logs page. I’m looking for a software engineering internship for Summer 2027.',
+    body: 'I’m in first-year computer science at McMaster. Most weeks I’m keeping Flow Arch alive, building GEO systems for clients, tuning self-hosted LLMs with MLX so data never leaves the machine, and writing up the hard parts on the notes page. I’m open to select client projects and to Summer 2027 roles.',
+  },
+]
+
+const fieldNotes = [
+  {
+    src: '/images/photos/IMG_0920.webp',
+    alt: 'GreenGuardian project board at the Canada-Wide Science Fair',
+    caption: 'CWSF 2024 / GreenGuardian',
+  },
+  {
+    src: '/images/photos/ht6ix.webp',
+    alt: 'Malek and teammates at Hack the 6ix',
+    caption: 'Hack the 6ix 2025 / Deloitte Green AI',
+  },
+  {
+    src: '/images/photos/htn.webp',
+    alt: 'Team at Hack the North',
+    caption: 'Hack the North / Waterloo',
+  },
+  {
+    src: '/images/photos/IMG_0922.webp',
+    alt: 'Oscilloscope, power supply and electronics on a workbench',
+    caption: 'Hardware bench / scope, solder, serial',
   },
 ]
 
 const honours = [
-  { year: '2025', item: 'Hack the 6ix — Winner, Deloitte “Best Use of AI for Green”' },
-  { year: '2025', item: 'Hack the North — Top 32 finalist' },
-  { year: '2025', item: 'SourceForge Rising Star Award — Flow Arch OS' },
-  { year: '2025', item: 'Microsoft Sustainability Challenge — Top 5 of 172 teams' },
-  { year: '2025', item: 'AP Computer Science A — 5/5' },
-  { year: '2024', item: 'TKS Global Hackathon — Top 4 winner' },
-  { year: '2024', item: 'Canada-Wide Science Fair — Bronze medalist, GreenGuardian' },
+  {
+    year: '2026',
+    item: 'Hack the North 2026 — 1st Place, Dominion Dynamics Track (Shadow Stalker)',
+  },
+  {
+    year: '2026',
+    item: 'Sheridan Datathon 2026 — 3rd Place (PANCAKESS)',
+  },
+  {
+    year: '2026',
+    item: 'SourceForge Rising Star Award — Flow Arch OS',
+  },
+  {
+    year: '2025',
+    item: 'Hack the North 2025 — Finalist, Top 32 of 250+ teams',
+  },
+  {
+    year: '2025',
+    item: 'Hack the 6ix — Winner, Deloitte “Best Use of AI for Green” (Basil Home AI)',
+  },
+  {
+    year: '2024',
+    item: 'Canada-Wide Science Fair — Bronze Medalist (GreenGuardian)',
+  },
 ]
 
 export default function About() {
@@ -54,13 +100,20 @@ export default function About() {
     <>
       <Container>
         <header className="max-w-[62ch] py-14 sm:py-20">
-          <h1 className="display-wide font-display text-4xl font-bold sm:text-5xl">
-            How I got here.
+          <p className="mb-4 text-xs text-mute">
+            <span className="text-accent">$</span> cat about.txt
+          </p>
+          <h1 className="mt-3">
+            <TtyText
+              text={'HOW I\nGOT HERE.'}
+              className="w-full max-w-[13rem] text-ink sm:max-w-[15rem]"
+            />
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-mute">
             A short version of a long story: robots, a Linux distribution, two
-            internships, and a habit of building the thing I needed instead of
-            waiting for it to exist.
+            internships, a startup that failed honestly, an AI search product
+            serving 2,000+ monthly users, and a habit of building the thing I
+            needed instead of waiting for it to exist.
           </p>
         </header>
       </Container>
@@ -76,7 +129,7 @@ export default function About() {
                 <h2 className="mt-2 font-display text-2xl font-semibold leading-tight sm:text-3xl">
                   {chapter.heading}
                 </h2>
-                <p className="mt-3 max-w-[62ch] text-base leading-relaxed text-mute">
+                <p className="mt-3 max-w-[62ch] text-lg leading-relaxed text-mute">
                   {chapter.body}
                 </p>
               </section>
@@ -85,24 +138,26 @@ export default function About() {
 
           <aside>
             <div className="lg:sticky lg:top-28">
-              <div className="plate overflow-hidden rounded border border-rule bg-panel">
-                <Image
-                  src="/images/portrait.jpg"
-                  alt="Malek holding GreenGuardian, a plywood rover with an orange spray arm and exposed wiring, at the Canada-Wide Science Fair"
-                  width={2573}
-                  height={3071}
-                  sizes="(min-width: 1024px) 20rem, 100vw"
-                  className="aspect-[4/5] h-auto w-full object-cover"
+              <div className="plate overflow-hidden rounded border border-rule bg-panel p-1.5">
+                <MaterializeMedia
+                  kind="image"
+                  src="/images/portrait.webp"
+                  alt="Headshot portrait of Malek Hammoud"
+                  width={1080}
+                  height={1080}
+                  wrapperClassName="w-full"
+                  className="block aspect-[4/5] h-auto w-full object-cover"
                 />
               </div>
               <p className="mt-3 font-mono text-xs text-mute">
-                GreenGuardian — Canada-Wide Science Fair, 2024
+                Malek Hammoud — Product Systems Engineer
               </p>
 
               <dl className="mt-8 space-y-4 border-t border-rule pt-5 text-sm">
                 {[
+                  ['Role', 'Product Systems Engineer'],
                   ['Now', 'First-year CS @ McMaster'],
-                  ['Seeking', 'Internship, Summer 2027'],
+                  ['Open to', 'Client projects, Summer 2027'],
                   ['Located', siteConfig.location],
                   ['Email', siteConfig.email],
                 ].map(([label, value]) => (
@@ -120,9 +175,53 @@ export default function About() {
       </Container>
 
       <Container>
+        <section className="border-t border-rule py-14 sm:py-20">
+          <div className="mb-6">
+            <p className="mb-3 text-xs text-mute">
+              <span className="text-accent">$</span> ls photos/
+            </p>
+            <h2 className="mt-3">
+              <TtyText
+                text={'FIELD\nNOTES.'}
+                className="w-full max-w-[8.5rem] text-ink sm:max-w-[10rem]"
+              />
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {fieldNotes.map((photo) => (
+              <figure
+                key={photo.src}
+                className="plate group rounded border border-rule bg-panel p-1.5"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-rule/70 bg-deep">
+                  <div className="h-full w-full transition duration-700 group-hover:scale-[1.03]">
+                    <MaterializeMedia
+                      key={photo.src}
+                      kind="image"
+                      src={photo.src}
+                      alt={photo.alt}
+                      loading="lazy"
+                      wrapperClassName="h-full w-full align-top"
+                      className="block h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+                <figcaption className="mt-2 px-1 pb-1 font-mono text-[10px] leading-relaxed text-mute">
+                  {photo.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      </Container>
+
+      <Container>
         <div className="border-t border-rule py-14 sm:py-20">
-          <h2 className="display-wide font-display text-3xl font-bold sm:text-4xl">
-            Honours &amp; results
+          <h2 className="mt-1">
+            <TtyText
+              text={'HONOURS &\nRESULTS.'}
+              className="w-full max-w-[14rem] text-ink sm:max-w-[16rem]"
+            />
           </h2>
           <div className="mt-6 border-t border-rule">
             {honours.map((row) => (
@@ -140,27 +239,64 @@ export default function About() {
         </div>
       </Container>
 
+      <Container>
+        <section className="border-t border-rule py-12 sm:py-16">
+          <div className="max-w-[64ch]">
+            <p className="font-mono text-[11px] text-mute">
+              <span className="text-accent">$</span> cat mark.txt
+            </p>
+            <h2 className="mt-4">
+              <TtyText
+                text={'COMPLEX SYSTEMS,\nMADE LEGIBLE.'}
+                className="w-full max-w-[19rem] text-ink sm:max-w-[22rem]"
+              />
+            </h2>
+            <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink">
+              The mark is an M lifted from the Linux console 8×16 bitmap font:
+              square blocks that read the same on a terminal screen, a PCB pad
+              and this page. No curves, no gradients — pixels placed on a grid.
+              That is the work: take a complex system and project it down until
+              you can read it.
+            </p>
+            <p className="mt-4 font-mono text-xs text-accent">
+              TTY M / 8×16 bitmap / block by block
+            </p>
+          </div>
+        </section>
+      </Container>
+
       <section id="contact" className="field-panel text-surface">
         <Container className="grid gap-10 py-16 sm:py-24 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 className="display-wide font-display text-4xl font-bold sm:text-5xl">
-              Get in touch.
+            <h2 className="mt-1">
+              <TtyText
+                text={'GET IN\nTOUCH.'}
+                className="w-full max-w-[11rem] text-surface sm:max-w-[13rem]"
+              />
             </h2>
-            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-surface/75">
-              I read email and answer every reasonable note — a co-op
-              opportunity, a question about Flow Arch, or just a hello.
+            <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-surface/80">
+              I’m open to select client projects — GEO systems, product
+              engineering, data and autonomous systems — and to Summer 2027
+              roles. Tell me what you’re building and I’ll tell you honestly
+              whether I’m the right person.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="mt-8 inline-block font-display text-2xl font-semibold text-surface underline decoration-surface/30 underline-offset-8 transition hover:decoration-surface sm:text-3xl"
+              className="undraw mt-8 inline-block font-display text-2xl font-semibold text-surface underline decoration-surface/30 underline-offset-8 transition hover:decoration-surface sm:text-3xl"
             >
               {siteConfig.email}
             </a>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 lg:flex-col lg:items-end lg:gap-2">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-end">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded bg-surface px-5 py-3 font-display text-sm font-semibold text-ink transition hover:bg-field-lift"
+            >
+              Send a note
+            </Link>
             {contactLinks
-              .filter((link) => link.label !== 'Email')
+              .filter((link) => link.label !== 'Email' && link.label !== 'Contact')
               .map((link) => (
                 <a
                   key={link.label}
@@ -169,14 +305,14 @@ export default function About() {
                   rel="noopener noreferrer"
                   className="undraw font-display text-sm font-semibold text-surface"
                 >
-                  {link.label} ↗
+                  {link.label} [^]
                 </a>
               ))}
             <Link
               href="/resume"
               className="undraw font-display text-sm font-semibold text-field-lift"
             >
-              Resume
+              Résumé
             </Link>
           </div>
         </Container>

@@ -6,7 +6,7 @@ import clsx from 'clsx'
 import { trackBooking } from '@/components/Analytics'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded font-display text-sm font-medium leading-none transition disabled:opacity-50'
+  'pixel-shadow inline-flex items-center justify-center gap-2 rounded font-display text-sm font-medium leading-none'
 
 const variants = {
   primary: 'bg-ink px-5 py-3 text-surface hover:bg-accent',

@@ -2,6 +2,8 @@
 
 import clsx from 'clsx'
 
+import { MaterializeMedia } from '@/components/MaterializeMedia'
+
 /**
  * A muted, looping demo on the dark stage used for code blocks. Motion only
  * where motion is the point — everything else gets a MediaFrame still.
@@ -15,19 +17,14 @@ export function InlineVideo({ sources, caption, ratio = 'aspect-[16/9]', classNa
           ratio,
         )}
       >
-        <video
+        <MaterializeMedia
+          key={(sources || []).map((source) => source.src).join('|')}
+          kind="video"
+          wrapperClassName="h-full w-full"
           className="h-full w-full object-contain"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+          sources={sources}
           {...props}
-        >
-          {sources.map((source) => (
-            <source key={source.src} src={source.src} type={source.type} />
-          ))}
-        </video>
+        />
       </div>
       {caption ? (
         <figcaption className="mt-2 font-mono text-xs text-mute">{caption}</figcaption>

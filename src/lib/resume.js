@@ -1,5 +1,5 @@
 export const profile =
-  'Software-side systems engineer. I build the integration layer that makes sensors, models, and services behave as one working system, then ship it end to end: autonomy and embedded stacks, data pipelines, and production web platforms. Three hackathon podiums, a Canada-Wide Science Fair medal, two internships, and a Linux distribution with 700+ downloads.'
+  'Product Systems Engineer. I build the integration layer that makes sensors, models, and services behave as one working system, then ship it end to end: autonomy and embedded stacks, data pipelines, and production web platforms. Three hackathon podiums, a Canada-Wide Science Fair medal, two internships, and a Linux distribution with 1,300+ downloads.'
 
 export const links = [
   { label: 'malekhammoud.com', href: 'https://malekhammoud.com', primary: true },
@@ -194,7 +194,7 @@ export const projects = [
     href: 'https://flowarch-os.github.io/',
     hrefLabel: 'flowarch-os.github.io',
     notes: [
-      'Engineered a custom Arch Linux distribution with 700+ downloads, built with Arch ISO tooling and the Calamares installer and designed around enforced focus at the compositor level rather than an app-level timer.',
+      'Engineered a custom Arch Linux distribution with 1,300+ downloads, built with Arch ISO tooling and the Calamares installer and designed around enforced focus at the compositor level rather than an app-level timer.',
       'Awarded the SourceForge Rising Star Award for rapid open-source community adoption and distribution stability.',
     ],
   },

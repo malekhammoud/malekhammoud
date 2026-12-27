@@ -6,26 +6,27 @@ import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
-import { Mark } from '@/components/Mark'
+import { Wordmark } from '@/components/Wordmark'
 
 const nav = [
   { href: '/projects', label: 'Projects' },
   { href: '/logs', label: 'Logs' },
   { href: '/about', label: 'About' },
-  { href: '/resume', label: 'Resume' },
+  { href: '/resume', label: 'Résumé' },
+  { href: '/contact', label: 'Contact' },
 ]
 
-function Brand() {
+function Brand({ pathname }) {
   return (
     <Link
       href="/"
       aria-label="Malek Hammoud — Home"
-      className="flex items-center gap-2.5"
+      className="flex items-center"
     >
-      <Mark size={24} />
-      <span className="font-display text-[0.95rem] font-semibold tracking-tight">
-        Malek Hammoud
-      </span>
+      <Wordmark
+        key={pathname}
+        className="font-display text-xl font-semibold tracking-tight text-ink"
+      />
     </Link>
   )
 }
@@ -41,7 +42,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-rule/80 bg-surface/90 backdrop-blur-sm">
       <Container>
         <div className="flex h-[72px] items-center justify-between gap-6">
-          <Brand />
+          <Brand pathname={pathname} />
 
           <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
             {nav.map((item) => (
@@ -65,7 +66,7 @@ export function Header() {
             type="button"
             aria-expanded={open}
             aria-controls="mobile-nav"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen((value) => !value)}
             className="-mr-2 flex items-center gap-2 p-2 font-mono text-xs md:hidden"
           >
             {open ? 'Close' : 'Menu'}

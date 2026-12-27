@@ -1,11 +1,11 @@
 /*
   Syntax highlighting for code blocks, which sit on --deep.
-  One hue (the accent, lifted), grays for the rest — a code sample never
-  out-shouts the page.
+  The palette is the same monochrome as the page: one sample never
+  out-shouts the document.
 */
 
 pre[class*='language-'] {
-  color: #d5d9d7;
+  color: #d5d5d5;
 }
 
 .token.tag,
@@ -15,7 +15,7 @@ pre[class*='language-'] {
 .token.selector.class,
 .token.function,
 .token.module {
-  color: #8fbbaa; /* accent, lifted for contrast on --deep */
+  color: #ffffff;
 }
 
 .token.attr-name,
@@ -23,7 +23,7 @@ pre[class*='language-'] {
 .token.rule,
 .token.pseudo-class,
 .token.important {
-  color: #f0ece2;
+  color: #ededed;
   font-weight: 500;
 }
 
@@ -31,22 +31,22 @@ pre[class*='language-'] {
 .token.class,
 .token.string,
 .token.property {
-  color: #b9c9a8;
+  color: #bdbdbd;
 }
 
 .token.punctuation,
 .token.attr-equals,
 .token.operator,
 .token.combinator {
-  color: #8c9298;
+  color: #888888;
 }
 
 .token.unit,
 .language-css .token.function {
-  color: #8fbbaa;
+  color: #e0e0e0;
 }
 
 .token.comment {
-  color: #767d86;
+  color: #707070;
   font-style: italic;
 }

@@ -8,7 +8,7 @@ description: >-
   The real mechanics behind Flow Arch: a Hyprland session manager that blocks
   distracting windows by title, an HSV screen-scrape "visual guard", hyprlock
   Pomodoro lockouts, per-goal hosts blocklists, and optional shutdown on
-  deadline. 700+ downloads and a SourceForge Rising Star Award.
+  deadline. 1,300+ downloads and a SourceForge Rising Star Award.
 tags:
   - Arch Linux
   - Hyprland
@@ -114,6 +114,6 @@ Every session writes to `~/session_logs.jsonl` — login, pomodoro segments, fee
 
 ## Shipping it
 
-The whole tree ships as an **archiso** build with a custom Calamares `shellprocess.conf`: on first boot it nudges `sddm`, NetworkManager, Bluetooth, and power profiles and copies the SDDM theme into place. `SDDM` boots; an ISO builds. 700+ downloads and a SourceForge Rising Star Award later, the same code that caught me slacking on the window guards was caught by others — and the user, for once, was the thing standing between yourself. The 380 MB idle footprint means the focus daemon is the lightest part of the desktop.
+The whole tree ships as an **archiso** build with a custom Calamares `shellprocess.conf`: on first boot it nudges `sddm`, NetworkManager, Bluetooth, and power profiles and copies the SDDM theme into place. `SDDM` boots; an ISO builds. 1,300+ downloads and a SourceForge Rising Star Award later, the same code that caught me slacking on the window guards was caught by others — and the user, for once, was the thing standing between yourself. The 380 MB idle footprint means the focus daemon is the lightest part of the desktop.
 
 The whole posture is: enforcement lives below the thing being enforced. The tabs will keep running Code, and the *OS* will keep your attention on it.
