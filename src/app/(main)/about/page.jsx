@@ -8,7 +8,7 @@ import { contactLinks, siteConfig } from '@/lib/site'
 export const metadata = {
   title: 'About',
   description:
-    'Malek Hammoud is a product systems engineer in Hamilton, ON. Robots, a Linux distribution, two internships, a failed startup, an AI search product, and GEO systems for clients.',
+    'Malek Hammoud is a product systems engineer in Hamilton, ON: robots, a Linux distribution, two internships, a startup that didn\'t work, a travel-safety product, and GEO work for clients.',
   alternates: { canonical: '/about' },
 }
 
@@ -16,32 +16,32 @@ const chapters = [
   {
     year: 'First computer',
     heading: 'The Chromebook detour.',
-    body: 'My first computer was a Chromebook, and it would not let me install Python. So I went looking for a way around it, found Crostini, and ended up with a Debian container doing the work my laptop was supposed to refuse. That was the bridge into Linux: a locked-down machine taught me how to build anyway. These days I live in the terminal. Flow Arch is my daily driver on the laptop, Ubuntu runs my servers because stable matters, and pacman is the package manager I judge everything else against.',
+    body: 'My first computer was a Chromebook, and it wouldn’t let me install Python. I found Crostini, got a Debian container running, and did the work the laptop was built to refuse. That was my way into Linux. Today I live in the terminal: Flow Arch on my laptop, Ubuntu on my servers because stable matters, and pacman as the package manager I judge every other one against.',
   },
   {
     year: '2023',
     heading: 'The beginning was robots and games.',
-    body: 'My first serious builds were in high school. A maze-solving robot car proved a breadth-first search on a Raspberry Pi Pico and won an award at TVSEF 2023. Then came Java games — a two-player physics platformer and a tile-based arcade with enemies that genuinely pathfind. I learned more about loops and collision response from aircraft falling out of the sky in my own code than from any tutorial.',
+    body: 'My first serious builds were in high school. A maze-solving robot car, with its breadth-first search proven in a simulation first, won an award at TVSEF 2023. Then came Java games: a two-player physics platformer and a tile-based arcade game whose enemies actually pathfind. Planes falling out of the sky in my own code taught me more about game loops and collisions than any tutorial.',
   },
   {
     year: '2023–2024',
     heading: 'Then hardware.',
-    body: 'GreenGuardian was an autonomous robot that drove through fields, found invasive weeds with an on-device TensorFlow Lite model, and used colour to aim a spray at only the weed. It hit 94% detection precision, cut sprayed herbicide by roughly 90%, and brought home bronze from the Canada-Wide Science Fair. Around it I built a drone that finds litter, GPS-tags it, and files it to a live map.',
+    body: 'GreenGuardian was a robot that drove through fields, found invasive weeds with an on-device TensorFlow Lite model, and used colour to aim a spray at only the weed. It reached 94% detection precision, cut herbicide use by about 90%, and won bronze at the Canada-Wide Science Fair. Alongside it I built a drone that finds litter, GPS-tags it, and puts it on a live map.',
   },
   {
-    year: '2025',
+    year: '2025–2026',
     heading: 'The OS detour.',
-    body: 'I got tired of fighting my own computer, so I shipped my own. Flow Arch is an Arch Linux distribution with compositor-level focus enforcement — the OS version of do not disturb. It blocks distracting windows by title, screen-samples what you’re actually looking at, and can even switch your computer off at a deadline. It passed 1,300 downloads, picked up the SourceForge Rising Star Award, and has been my daily driver since.',
+    body: 'I got tired of fighting my own computer, so I shipped my own. Flow Arch is an Arch Linux distribution that enforces focus at the compositor level: do not disturb for the whole OS. It closes distracting windows by title, checks what’s actually on screen, and can shut the computer off at a deadline. It passed 1,300 downloads, won a SourceForge Rising Star Award, and has been my daily driver since.',
   },
   {
     year: '2025–2026',
     heading: 'Making software people run.',
-    body: 'Two full-stack internships before university, then a co-founder run at Outley.ai — an autonomous go-to-market agent we shut down in September 2026 with no customers. At Hack the 6ix, Basil Home AI — a smart fridge running QNX RTOS on a Raspberry Pi — won Deloitte’s Best Use of AI for Green. Hack the North put us in the top 32 of 250+ teams in 2025, and first place in the Dominion Dynamics track in 2026. From there the work shifted to things meant to stay running: IsMyTripSafe, a travel-safety platform now serving over two thousand monthly users (as of Oct 2026), and a fleet of 22 autonomous scrapers on Apify.',
+    body: 'Two full-stack internships before university, then a run as technical co-founder of Outley.ai, an autonomous go-to-market agent. We shut it down in September 2026 with no customers. At Hack the 6ix, Basil Home AI, a smart fridge running QNX on a Raspberry Pi, won Deloitte’s Best Use of AI for Green. At Hack the North we made the top 32 of 250+ teams in 2025 and won the Dominion Dynamics track in 2026. Since then I’ve focused on things built to keep running: IsMyTripSafe, a travel-safety site with over 2,000 monthly users (Oct 2026), and 22 automated scrapers on Apify.',
   },
   {
     year: 'Now',
     heading: 'Currently.',
-    body: 'I’m in first-year computer science at McMaster. Most weeks I’m keeping Flow Arch alive, building GEO systems for clients, tuning self-hosted LLMs with MLX so data never leaves the machine, and writing up the hard parts on the notes page. I’m open to select client projects and to Summer 2027 roles.',
+    body: 'I’m in first-year computer science at McMaster. Most weeks I’m maintaining Flow Arch, building GEO systems for clients, running LLMs locally with MLX so data never leaves the machine, and writing up the hard parts on the notes page. I’m open to select client projects and Summer 2027 roles.',
   },
 ]
 
@@ -69,27 +69,27 @@ const fieldNotes = [
 const honours = [
   {
     year: '2026',
-    item: 'Hack the North 2026 — 1st Place, Dominion Dynamics Track (Shadow Stalker)',
+    item: 'Hack the North 2026, 1st Place, Dominion Dynamics Track (Shadow Stalker)',
   },
   {
     year: '2026',
-    item: 'Sheridan Datathon 2026 — 3rd Place (PANCAKESS)',
+    item: 'Sheridan Datathon 2026, 3rd Place (PANCAKESS)',
   },
   {
     year: '2026',
-    item: 'SourceForge Rising Star Award — Flow Arch OS',
+    item: 'SourceForge Rising Star Award, Flow Arch OS',
   },
   {
     year: '2025',
-    item: 'Hack the North 2025 — Finalist, Top 32 of 250+ teams',
+    item: 'Hack the North 2025, Finalist, Top 32 of 250+ teams',
   },
   {
     year: '2025',
-    item: 'Hack the 6ix — Winner, Deloitte “Best Use of AI for Green” (Basil Home AI)',
+    item: 'Hack the 6ix, Winner, Deloitte “Best Use of AI for Green” (Basil Home AI)',
   },
   {
     year: '2024',
-    item: 'Canada-Wide Science Fair — Bronze Medalist (GreenGuardian)',
+    item: 'Canada-Wide Science Fair, Bronze Medalist (GreenGuardian)',
   },
 ]
 
@@ -108,10 +108,9 @@ export default function About() {
             />
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-mute">
-            A short version of a long story: robots, a Linux distribution, two
-            internships, a startup that failed honestly, an AI search product
-            serving 2,000+ monthly users, and a habit of building the thing I
-            needed instead of waiting for it to exist.
+            The short version: robots, a Linux distribution, two internships, a
+            startup that failed, a travel-safety site with 2,000+ monthly users,
+            and a habit of building the thing I need instead of waiting for it.
           </p>
         </header>
       </Container>
@@ -148,7 +147,7 @@ export default function About() {
                 />
               </div>
               <p className="mt-3 font-mono text-xs text-mute">
-                Malek Hammoud — Product Systems Engineer
+                Malek Hammoud / Product Systems Engineer
               </p>
 
               <dl className="mt-8 space-y-4 border-t border-rule pt-5 text-sm">
@@ -283,10 +282,10 @@ export default function About() {
               />
             </h2>
             <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-surface/80">
-              I’m open to select client projects — GEO systems, product
-              engineering, data and autonomous systems — and to Summer 2027
-              roles. Tell me what you’re building and I’ll tell you honestly
-              whether I’m the right person.
+              I take on select client projects (GEO systems, product
+              engineering, data and autonomous systems) and I’m looking for
+              Summer 2027 roles. Tell me what you’re building and I’ll tell you
+              straight whether I’m the right person.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}

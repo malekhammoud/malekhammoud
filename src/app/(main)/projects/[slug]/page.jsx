@@ -20,7 +20,7 @@ export async function generateMetadata(props) {
   const project = getProjectBySlug(params.slug)
   if (!project) return {}
 
-  const title = `${project.title} — Case Study`
+  const title = `${project.title} | Case Study`
 
   return {
     title,

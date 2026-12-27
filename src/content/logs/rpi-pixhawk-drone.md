@@ -1,4 +1,5 @@
 ---
+# TODO(confirm): confirm the Pixhawk model, then name it once.
 slug: rpi-pixhawk-drone
 title: Building an Autonomous Drone with Raspberry Pi & Pixhawk
 date: '2024-10-13'
@@ -6,7 +7,7 @@ readTime: 5 min read
 category: Hardware / Robotics
 description: >-
   Bridging companion-computer autonomy with Pixhawk flight control over a
-  hardware UART using DroneKit Python, and what the load and GPS tests actually
+  hardware UART using DroneKit Python, and what the load and GPS tests
   measured.
 tags:
   - DroneKit
@@ -23,7 +24,7 @@ media:
     width: 720
     height: 720
     alt: Pixhawk flight controller diagram
-    caption: UART serial communication between Raspberry Pi 4B and Pixhawk 4.
+    caption: UART link between the Raspberry Pi 4B and the Pixhawk.
   - type: image
     src: /images/logs/gps.webp
     width: 720
@@ -35,18 +36,19 @@ thumb:
   src: /images/projects/drone.gif
   alt: Autonomous Drone with Pixhawk
 ---
+
 ## Dividing the work
 
-An autonomous drone is really two computers that must not fight each other:
+An autonomous drone is two computers that must not fight each other:
 
-1. **Hard real-time stabilization** — 400 Hz-IMU attitude corrections, PID loops, ESC commanding. This belongs to the **Pixhawk** running ArduPilot. Glitches here mean a crash.
-2. **High-level autonomy** — computer vision, waypoint generation, sensor recording. This belongs to a **Raspberry Pi 4B** companion computer, where a Linux environment is worth more than milliseconds.
+1. **Hard real-time stabilization**: 400 Hz IMU attitude corrections, PID loops, ESC commanding. This belongs to the **Pixhawk** running ArduPilot. Glitches here mean a crash.
+2. **High-level autonomy**: computer vision, waypoint generation, sensor recording. This belongs to a **Raspberry Pi 4B** companion computer, where a Linux environment is worth more than milliseconds.
 
-Everything else in the build is about keeping those two halves honest with each other.
+Everything else in the build is about keeping those two halves in sync.
 
-## Why a hardware UART — and the wiring
+## Why a hardware UART, and the wiring
 
-USB adapters are the convenient option, and they're fragile: latency under load and connector creep from vibration. The robust option is a **hardware UART** between the Pi's GPIO (TX/RX) and the Pixhawk's **TELEM2** port — no hub, no driver, just a null-modem serial link.
+USB adapters are the convenient option, and they're fragile: latency under load and connector creep from vibration. The robust option is a **hardware UART** between the Pi's GPIO (TX/RX) and the Pixhawk's **TELEM2** port: no hub, no driver, just a null-modem serial link.
 
 ```
 [Raspberry Pi 4B (GPIO 14 TX · GPIO 15 RX)]
@@ -55,7 +57,7 @@ USB adapters are the convenient option, and they're fragile: latency under load 
 [Pixhawk TELEM2 (RX · TX · GND)]
 ```
 
-57600 baud is the sweet spot for MAVLink telemetry here: plenty of bandwidth for waypoint traffic and heartbeat messages, and a modulus that keeps the link deterministic.
+57600 baud is the sweet spot for MAVLink telemetry here: plenty of bandwidth for waypoint traffic and heartbeat messages.
 
 ## DroneKit: waypoints from Python
 
@@ -85,14 +87,14 @@ This is the pattern that makes computer vision missions possible at all: the Pi 
 
 ## Vibration is a sensor problem
 
-Motor vibration shakes more than the frame. On a camera-carrying drone it produces rolling-shutter artifacts and blur that quietly destroy frame-level detection quality. The fix was a custom **3D-printed vibration-isolated mount** that cradles the Pi and its UART wiring — small mechanical detail, large effect on downstream CV accuracy.
+Motor vibration shakes more than the frame. On a camera-carrying drone it produces rolling-shutter artifacts and blur that quietly destroy frame-level detection quality. The fix was a custom **3D-printed vibration-isolated mount** that cradles the Pi and its UART wiring, a small mechanical detail with a large effect on downstream CV accuracy.
 
 ## Measured results
 
-The drone was tested outdoors (indoors first, then the real thing) with instrumented loads:
+The drone was tested indoors first, then outdoors, with instrumented loads:
 
-- **GPS accuracy** — loiter and landing stable to roughly **±1 metre**, enough to tag litter coordinates reliably. Cheap GPS is routinely underestimated; for a 'where is the problem' mission it's genuinely sufficient.
-- **Payload** — carried **500 g** with zero degradation in attitude stability. Testing was stopped *before* the actual limit to protect the motors — a decision worth copying: a spec is a promise, and pushing it in field tests is how you burn hardware.
-- **Platform role** — this same F450/Pixhawk/Pi stack became the aerial half of the *Autonomous Litter Detection and Recovery System* research project.
+- **GPS accuracy**: loiter and landing stable to roughly **±1 metre**, enough to tag litter coordinates reliably. Cheap GPS is routinely underestimated; for a 'where is the problem' mission it's enough.
+- **Payload**: carried **500 g** with zero degradation in attitude stability. Testing was stopped before the limit to protect the motors, a decision worth copying: a spec is a promise, and pushing it in field tests is how you burn hardware.
+- **Platform role**: this same F450/Pixhawk/Pi stack became the aerial half of the *Autonomous Litter Detection and Recovery System* research project.
 
-The recurring theme of the build: nothing about waypoint autonomy is exotic — the minutes go into wiring, mounting, and testing the boring layers, and the exotic part (knowing what to look for) is exactly what the companion computer is for.
+The recurring theme of the build: nothing about waypoint autonomy is exotic. The minutes go into wiring, mounting, and testing the boring layers, and the exotic part (knowing what to look for) is what the companion computer is for.

@@ -4,12 +4,12 @@ const FALLBACK = {
   url: '/og.png',
   width: 1200,
   height: 630,
-  alt: `${siteConfig.name} — ${siteConfig.tagline}`,
+  alt: `${siteConfig.name}, ${siteConfig.tagline}`,
 }
 
 /**
  * The page's hero still for social cards: the first image in its media, then a
- * video poster, then its catalog thumbnail — falling back to the site og.png.
+ * video poster, then its catalog thumbnail, falling back to the site og.png.
  */
 export function heroImage(entry) {
   const media = Array.isArray(entry?.media)

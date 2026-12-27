@@ -6,7 +6,7 @@ import { primaryMedia } from '@/lib/media'
 
 export function ProjectCard({ project, priority = false, className }) {
   const media = primaryMedia(project)
-  const title = (project.title || '').split(' — ')[0]
+  const title = (project.title || '').split(':')[0].trim()
   const summary = project.subtitle || project.summary || ''
   const tag = project.badge?.split(' · ')[0] || project.category || ''
 

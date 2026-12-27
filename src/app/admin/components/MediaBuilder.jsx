@@ -135,7 +135,7 @@ function MediaCard({ item, scope, slug, onUpdate, onRemove, isMarkedDeleted, onT
 
       {isYouTube ? (
         <div className="grid gap-2">
-          <Field label="YouTube URL" hint="Paste any YouTube link — youtu.be, youtube.com/watch, shorts, embed">
+          <Field label="YouTube URL" hint="Paste any YouTube link: youtu.be, youtube.com/watch, shorts, embed">
             <Input
               value={item.youtubeId ? `https://www.youtube.com/watch?v=${item.youtubeId}` : item.src || ''}
               onChange={(e) => {
@@ -255,7 +255,7 @@ export function MediaBuilder({
         dt.items.add(pick.file)
         el.files = dt.files
       } catch {
-        /* DataTransfer not available — file upload will not attach. */
+        /* DataTransfer not available, so file upload will not attach. */
       }
     }
   })
@@ -483,7 +483,7 @@ export function MediaBuilder({
 
       {adding === 'youtube' && (
         <div className="grid gap-2 rounded border border-rule bg-panel/30 p-3">
-          <Field label="YouTube URL" hint="Paste any YouTube link — watch, youtu.be, shorts, embed — or just the 11-char ID" className="!block">
+          <Field label="YouTube URL" hint="Paste any YouTube link (watch, youtu.be, shorts, embed) or just the 11-char ID" className="!block">
             <Input
               value={youtubeDraft.url}
               onChange={(e) => setYoutubeDraft({ ...youtubeDraft, url: e.target.value })}
@@ -499,7 +499,7 @@ export function MediaBuilder({
             />
           </Field>
           {youtubeDraft.url.trim() && !extractYouTubeId(youtubeDraft.url.trim()) && (
-            <p className="font-mono text-[11px] text-red-600">Could not parse — check the link.</p>
+            <p className="font-mono text-[11px] text-red-600">Could not parse. Check the link.</p>
           )}
           <div className="flex gap-2">
             <button type="button" onClick={addYouTube} className="rounded bg-ink px-3 py-1.5 font-mono text-xs text-surface hover:bg-accent">

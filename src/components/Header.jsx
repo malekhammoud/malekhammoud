@@ -20,7 +20,7 @@ function Brand({ pathname }) {
   return (
     <Link
       href="/"
-      aria-label="Malek Hammoud — Home"
+      aria-label="Malek Hammoud, Home"
       className="flex items-center"
     >
       <Wordmark

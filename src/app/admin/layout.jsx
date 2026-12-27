@@ -8,7 +8,7 @@ import { logoutAction } from './actions'
 import '@/styles/tailwind.css'
 
 export const metadata = {
-  title: { default: 'Admin', template: '%s — Malek Hammoud' },
+  title: { default: 'Admin', template: '%s | Malek Hammoud' },
   robots: { index: false, follow: false },
 }
 

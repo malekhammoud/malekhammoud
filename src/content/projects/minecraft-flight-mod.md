@@ -1,17 +1,19 @@
 ---
+# TODO(confirm): confirm the Modrinth vs CurseForge download split.
 slug: minecraft-flight-mod
 title: Aerodynamics Flight Physics Engine
 subtitle: A real-time flight physics engine as a Minecraft Fabric mod.
 summary: >-
   A Minecraft Fabric mod that makes planes lift off, stall, and glide using a
-  custom server-side PlaneEntity speed model — with throttle/drag, graded
-  landings, and NBT-persisted speed. 1,200+ downloads on Modrinth.
+  custom server-side PlaneEntity speed model with throttle/drag, graded
+  landings, and NBT-persisted speed. 1,200+ downloads across Modrinth and
+  CurseForge.
 category: Games / Physics
 year: '2025'
 status: OPEN SOURCE
 metrics:
   - label: Downloads
-    value: '1,200+ (Modrinth)'
+    value: '1,200+ (Modrinth + CurseForge)'
   - label: Physics Model
     value: Speed-Based Lift & Stall
   - label: Engine
@@ -53,7 +55,7 @@ caseStudyText:
     Minecraft has no aerodynamics: entities either fall or float, so nothing
     flies because of its speed or geometry. Building an aircraft that takes
     off, stalls, and lands means writing flight simulation inside the game's
-    own simulation — a server-side entity, ticked 20 times per second.
+    own simulation: a server-side entity, ticked 20 times per second.
   constraint: >-
     Physics runs inside Minecraft's fixed 20-tps server tick, so there's no
     60 FPS loop to borrow. Multiplayer adds a second trouble: the client
@@ -70,7 +72,7 @@ caseStudyText:
     + Resistance while mounted to kill phantom fall damage. Speed persists to
     NBT across saves.
   outcome: >-
-    1,200+ downloads across Modrinth and CurseForge of a genuinely flyable
-    plane — the same lift/stall/throttle physics flight mods trade on, running
+    1,200+ downloads across Modrinth and CurseForge for a flyable plane built
+    on the same lift, stall, and throttle physics flight mods rely on, running
     entirely inside Minecraft's server simulation.
 ---

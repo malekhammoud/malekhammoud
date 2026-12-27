@@ -1,7 +1,7 @@
 """Penrose P3 rhomb tiling generator and SVG builders.
 
 The tiling is built with Robinson triangles (acute T and obtuse K halves) and
-substitution. The result is the familiar aperiodic five-fold quasicrystal — a
+substitution. The result is the familiar aperiodic five-fold quasicrystal: a
 cut-and-project slice of a five-dimensional lattice, flattened into two.
 
 Colours are intentionally monochrome silver / ink so the mark slots into the

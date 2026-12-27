@@ -1,9 +1,9 @@
 ---
 slug: flow-arch
-title: Flow Arch — Operating System Distribution
+title: 'Flow Arch: A Focus-First Linux Distribution'
 subtitle: >-
-  An Arch Linux distribution built around enforced focus — compositor-level
-  control, not another browser extension.
+  An Arch Linux distribution that enforces focus at the compositor, where a
+  blocker can't be closed with a hotkey.
 summary: >-
   Shipped an Arch Linux distribution driven by the Hyprland Wayland compositor
   with enforced Pomodoro breaks, intention prompts before starting work, a
@@ -61,12 +61,11 @@ caseStudyText:
     protecting you from. A browser extension or menu-bar blocker is one hotkey
     or pkill away from being disabled, because it lives at the same permission
     level as the distractions. Real enforcement belongs in the compositor and
-    session manager — where the window manager has already locked the screen
-    before an application gets a say.
+    session manager, which control the screen before any app gets a say.
   constraint: >-
     Strangers install an OS on hardware I've never seen. It has to boot cleanly
     on Intel, AMD, and NVIDIA, survive Arch's rolling release, and be
-    reproducible enough to build in CI — while the focus machinery itself has
+    reproducible enough to build in CI, while the focus machinery itself has
     to be config-driven (goals, blocklists, themes in one settings JSON), not
     hard-coded.
   whatIBuilt: >-

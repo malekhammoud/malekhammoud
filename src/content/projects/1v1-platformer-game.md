@@ -3,9 +3,9 @@ slug: 1v1-platformer-game
 title: 1v1 Physics Platformer Game
 subtitle: Competitive two-player collision-physics game built in pure Java.
 summary: >-
-  A from-scratch Java platformer: a Swing Timer driving a 60 FPS-style loop,
-  per-axis platform collision, gravity with momentum, and a stomp-your-opponent
-  versus mode with a player-vs-AI toggle. Built as a culminating CS project.
+  A from-scratch Java platformer: a Swing Timer ticking every 10 ms, per-axis
+  platform collision, gravity with momentum, and a stomp-your-opponent versus
+  mode with a player-vs-AI toggle. Built as a culminating CS project.
 category: Games / Physics
 year: '2024'
 status: OPEN SOURCE
@@ -47,8 +47,8 @@ caseStudyText:
     animating and platforms colliding, in plain Java with no game engine. A
     single-player-AI opponent should be able to join the same fight.
   constraint: >-
-    Swing's event listeners only fire on discrete events — they can't sample two
-    players' *simultaneous, continuous* key-holds reliably. That rules out the
+    Swing's event listeners only fire on discrete events. They can't sample two
+    players' simultaneous, continuous key-holds reliably. That rules out the
     naive listener approach and forces a frame-driven loop that polls held keys
     directly.
   whatIBuilt: >-
@@ -60,7 +60,7 @@ caseStudyText:
     resets both players and costs a life (3 hearts each). Random platform rows
     plus an easy/medium/hard level selector keep every match fresh.
   outcome: >-
-    A responsive arcade platformer holding a consistent frame rate with two
-    simultaneous inputs, animated sprites, sound, and an optional AI opponent —
-    built entirely in Java GUI primitives.
+    A responsive arcade platformer with two simultaneous players, animated
+    sprites, sound, and an optional AI opponent, built entirely on Java's GUI
+    primitives.
 ---

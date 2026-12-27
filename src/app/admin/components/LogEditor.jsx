@@ -90,7 +90,7 @@ export function LogEditor({ initial, mode }) {
             </Field>
           </div>
 
-          <Field label="Related project" hint="slug only — links a case study">
+          <Field label="Related project" hint="slug only, links a case study">
             <Input value={relatedProject} onChange={(e) => setRelatedProject(e.target.value)} placeholder="flow-arch" />
           </Field>
 
@@ -111,7 +111,7 @@ export function LogEditor({ initial, mode }) {
         <section className="space-y-4">
           <SectionTitle>Body</SectionTitle>
           <p className="font-mono text-xs text-mute">
-            Markdown supported. Tip: paste a YouTube link on its own line to embed it — e.g.{' '}
+            Markdown supported. Tip: paste a YouTube link on its own line to embed it, e.g.{' '}
             <code className="rounded bg-panel/60 px-1 py-0.5">https://www.youtube.com/watch?v=...</code> or{' '}
             <code className="rounded bg-panel/60 px-1 py-0.5">https://youtu.be/...</code>
           </p>

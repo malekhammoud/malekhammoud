@@ -1,6 +1,7 @@
 ---
+# TODO(confirm): confirm how non-flowering classes (crabgrass, clover) were aimed, and replace this sentence with the real answer if there is one.
 slug: greenguardian
-title: GreenGuardian — Autonomous Weed-Spotting Rover
+title: 'GreenGuardian: Autonomous Weed-Spotting Rover'
 subtitle: >-
   A Raspberry Pi 4 + TensorFlow Lite rover that drives a field, finds weeds by
   vision, and spot-sprays only them. Bronze medal, Canada-Wide Science Fair
@@ -66,24 +67,26 @@ caseStudyText:
   problem: >-
     Broadcast herbicide is cheap to deploy and ecologically brutal: over 90% of
     what a boom sprays lands on soil and healthy crop instead of on the weed,
-    poisoning groundwater and accelerating herbicide resistance. The affordable
-    anti-answer — mechanical weeding rigs — runs into the hundreds of thousands
-    of dollars.
+    poisoning groundwater and accelerating herbicide resistance. The
+    alternative, commercial precision sprayers and weeding rigs, costs hundreds
+    of thousands of dollars.
   constraint: >-
-    Everything had to fit on a hobby budget and survive a real field: outdoor
+    Everything had to fit on a hobby budget and survive a field: outdoor
     light that swings between harsh sun and shadow, rough uneven soil, and a
     compute budget of one Raspberry Pi 4 (running an int8 TensorFlow Lite model)
     plus a Raspberry Pi Pico for the real-time actuator loop. Precise spray
-    *position* had to come from cheap hardware, not a RTK receiver.
+    position had to come from cheap hardware, not an RTK GPS receiver.
   whatIBuilt: >-
     Three drive iterations ended on two independent high-torque rear motors with
     skid steering (zero-radius turns) driven by a Pico over 2 Mb/s serial. The
     sensing stack is deliberately two-stage. Stage one: a custom TFLite
     classifier trained on weed classes (dandelion, crabgrass, blowballs, clover,
-    plantain) runs at 0.25 confidence on a wide 2304×700 strip. Stage two — the
-    part that makes spray land on the weed — an HSV threshold finds the yellow
-    flower's bounding box and normalizes it to image coordinates, so the
-    actuator knows (x,y) precisely, not just "a weed". A magnetometer (HMC5883L)
+    plantain) runs at 0.25 confidence on a wide 2304×700 strip. Stage two, which
+    makes the spray land on the weed: an HSV threshold finds the yellow flower's
+    bounding box and normalizes it to image coordinates, so the actuator knows
+    (x,y) precisely, not just "a weed". The colour stage aims at yellow blooms,
+    so it works best on flowering weeds like dandelions.   A
+    magnetometer (HMC5883L)
     keeps heading so the rover turns 180° at row ends and drives the next row.
     The Pico firmware pulses the 12 V solenoid for ~0.15 s only when the spray
     point is centered under the weed.

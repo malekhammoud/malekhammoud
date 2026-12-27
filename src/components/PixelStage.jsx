@@ -278,7 +278,7 @@ export function PixelStage() {
             aria-label={`Pixel mosaic showing ${source.label}`}
             className="block h-auto w-full"
           />
-          <div className="pointer-events-none absolute left-2 top-2 rounded-sm border border-deep-rule bg-deep/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-silver">
+          <div aria-hidden="true" className="pointer-events-none absolute left-2 top-2 rounded-sm border border-deep-rule bg-deep/85 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-silver">
             {source.label}
           </div>
         </div>

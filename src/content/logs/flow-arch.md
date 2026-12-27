@@ -1,11 +1,12 @@
 ---
+# TODO(confirm): confirm break behaviour.
 slug: flow-arch
-title: Flow Arch — Engineering a Productivity-First Operating System
+title: 'Flow Arch: Engineering a Productivity-First Operating System'
 date: '2026-01-10'
 readTime: 7 min read
 category: Systems / OS
 description: >-
-  The real mechanics behind Flow Arch: a Hyprland session manager that blocks
+  The mechanics behind Flow Arch: a Hyprland session manager that blocks
   distracting windows by title, an HSV screen-scrape "visual guard", hyprlock
   Pomodoro lockouts, per-goal hosts blocklists, and optional shutdown on
   deadline. 1,300+ downloads and a SourceForge Rising Star Award.
@@ -42,9 +43,9 @@ thumb:
 ---
 ## Why another Linux distribution?
 
-Desktop OSes are engineered to keep you engaged — notifications, taskbar badges, background hooks. And every "focus tool" that lives inside an app (site blockers, Pomodoro timers, menu-bar widgets) can be dismissed with the same privilege it uses to nag you: a hotkey, an incognito window, or `pkill`. Real enforcement has to sit one layer down: in the compositor and session manager, below the applications.
+Desktop OSes are engineered to keep you engaged: notifications, taskbar badges, background hooks. And every "focus tool" that lives inside an app (site blockers, Pomodoro timers, menu-bar widgets) can be dismissed with the same privilege it uses to nag you: a hotkey, an incognito window, or `pkill`. Enforcement has to sit one layer down: in the compositor and session manager, below the applications.
 
-Flow Arch is that layer, built on **Hyprland**. Its philosophy is simple and harsh: focus rules live where the window manager already controls the desktop — so bypassing them means fighting the compositor, not an app.
+Flow Arch is that layer, built on **Hyprland**. Its philosophy is simple and harsh: focus rules live where the window manager already controls the desktop, so bypassing them means fighting the compositor, not an app.
 
 ## The architecture
 
@@ -68,11 +69,11 @@ Flow Arch is that layer, built on **Hyprland**. Its philosophy is simple and har
 
 ## 1. Intentions before the desktop
 
-A session starts in a locked-down state. The SDDM flow writes a session file (`/tmp/sddm_session.json`), then `session_manager.py` runs. It reads your goal, intention, and duration — and in "normal mode" (duration 0) applies only your goal's *theme*, then returns.
+A session starts in a locked-down state. The SDDM flow writes a session file (`/tmp/sddm_session.json`), then `session_manager.py` runs. It reads your goal, intention, and duration, and in "normal mode" (duration 0) applies only your goal's theme, then returns.
 
 Everything worth blocking is config, not code: the manager loads a settings file (`~/.config/hypr/settings.json`) whose `focus.goals`, `filters.goal_filters`, `keyword_blacklist`, and `goal_themes` dicts drive what happens during a session. Add a goal, attach a blocklist and a theme, and the whole focus suite knows about it.
 
-## 2. Enforced Pomodoro that actually locks the screen
+## 2. Enforced Pomodoro that locks the screen
 
 The Pomodoro loop is the heart. It runs the work phase while a background loop checks windows; when the timer ends it moves into a **lock loop** that keeps launching `hyprlock` against a dedicated break config:
 
@@ -86,7 +87,7 @@ The Pomodoro loop is the heart. It runs the work phase while a background loop c
 [After break: CheckIn overlay asks for the next intention]
 ```
 
-The lock is *re-locking*: if you unlock during the break, the loop sleeps 0.5 s, sees the remaining time is still positive, and re-launches the lock — "Break Not Over, Screen re-locking…". The one escape is the honest one: wait out the break. That's the entire point.
+The lock is re-locking: if you unlock during the break, the loop sleeps 0.5 s, sees the remaining time is still positive, and re-launches the lock with "Break Not Over, Screen re-locking…". The one escape is to wait out the break. That's the entire point.
 
 ## 3. Blocking by window title, at the compositor
 
@@ -98,22 +99,24 @@ subprocess.run(["hyprctl", "dispatch", "sendshortcut",
 notify("Focus Guard", f"Closed Tab: {title} (Keyword: {kw})", "critical")
 ```
 
-Worse, the activewindow title is checked on every `windowtitle` event from Hyprland's socket for a "zero-latency" block — so switching to a banned window is caught the frame it happens, not on the poll. A 5-s cooldown prevents the same window from being re-hit, and importantly it kills the *tab* (`CTRL+W`), never the whole window.
+On top of that, the active window's title is checked on every `windowtitle` event from Hyprland's socket for a "zero-latency" block, so switching to a banned window is caught the frame it happens, not on the poll. A 5-s cooldown prevents the same window from being re-hit, and it kills the tab (`CTRL+W`), never the whole window.
 
 ## 4. OS-level adblock and per-goal filters
 
-Distraction filtering happens at the system boundary, not the browser: a `hosts_manager.py` writes /etc/hosts to block ad/tracker domains system-wide, and the session applies a *goal-specific* blocklist on top. For even harder cases a media-blackout mode adds known video CDNs (googlevideo.com, ytimg.com, tiktokv.com…) at the source-level. All of it configured per goal. During "code" you get the code blocklist; during "espresso break" you don't get the block, only the page hosts keep you honest.
+Distraction filtering happens at the system boundary, not the browser: a `hosts_manager.py` writes /etc/hosts to block ad/tracker domains system-wide, and the session applies a *goal-specific* blocklist on top. For even harder cases a media-blackout mode adds known video CDNs (googlevideo.com, ytimg.com, tiktokv.com…) at the source-level. All of it configured per goal. During a "code" session you get the code blocklist; during a break, only the system-wide ad and tracker block stays on.
 
-## 5. Deadlines that are actually deadlines
+## 5. Deadlines that are deadlines
 
-`run_standard_timer` counts down, warns at 60 s, then hands the curtain-closer to `shutdown_script.py`. That script runs a SessionFeedback QML/GTK prompt — rate the session, leave a comment, logged into `session_logs.jsonl` as a `"type":"feedback"` entry with goal + intention — and then `systemctl poweroff`. No snooze. You asked for a hard stop; the machine honours it, and you get a log of the reflection too.
+`run_standard_timer` counts down, warns at 60 s, then hands the curtain-closer to `shutdown_script.py`. That script runs a SessionFeedback QML/GTK prompt (rate the session, leave a comment, logged into `session_logs.jsonl` as a `"type":"feedback"` entry with goal + intention) and then `systemctl poweroff`. No snooze. You asked for a hard stop; the machine honours it, and you get a log of the reflection too.
 
 ## 6. Everything logged
 
-Every session writes to `~/session_logs.jsonl` — login, pomodoro segments, feedback — so Flow Arch tells you later what you actually did, which is the productivity metric the desktop has always omitted.
+Every session writes to `~/session_logs.jsonl` (login, pomodoro segments, feedback), so Flow Arch tells you later what you did, which is the productivity metric the desktop has always omitted.
 
 ## Shipping it
 
-The whole tree ships as an **archiso** build with a custom Calamares `shellprocess.conf`: on first boot it nudges `sddm`, NetworkManager, Bluetooth, and power profiles and copies the SDDM theme into place. `SDDM` boots; an ISO builds. 1,300+ downloads and a SourceForge Rising Star Award later, the same code that caught me slacking on the window guards was caught by others — and the user, for once, was the thing standing between yourself. The 380 MB idle footprint means the focus daemon is the lightest part of the desktop.
+The whole tree ships as an **archiso** build with a custom Calamares `shellprocess.conf`: on first boot it nudges `sddm`, NetworkManager, Bluetooth, and power profiles and copies the SDDM theme into place.
 
-The whole posture is: enforcement lives below the thing being enforced. The tabs will keep running Code, and the *OS* will keep your attention on it.
+1,300+ downloads and a SourceForge Rising Star Award later, the same guards that catch me slacking are catching other people. The 380 MB idle footprint means the focus daemon is the lightest part of the desktop.
+
+The rule behind all of it: enforcement lives below the thing being enforced.

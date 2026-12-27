@@ -8,7 +8,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        // Analytics proxy, form endpoint, and the password-protected admin —
+        // Analytics proxy, form endpoint, and the password-protected admin:
         // nothing to index.
         disallow: ['/ingest/', '/api/', '/admin/'],
       },

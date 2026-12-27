@@ -1,12 +1,12 @@
 ---
+# TODO(confirm): confirm whether the event or the app launch was cancelled.
 slug: ontario-deca
 title: Ontario DECA Mobile Application
 subtitle: A full-stack Expo companion for provincial DECA competition delegates.
 summary: >-
   A feature-complete React Native / Expo app for Ontario DECA: Clerk auth,
   live schedules, venue maps, QR scanner, resources, notifications, and a
-  profile hub — built for Provincials and archived before launch. A reference
-  full-stack Expo showpiece for large events.
+  profile hub, built for Provincials and archived before launch.
 category: Full-Stack / Mobile
 year: '2025'
 status: ARCHIVED
@@ -55,8 +55,8 @@ caseStudyText:
     stack 3 apps for QR check-ins, resources, and notifications. The event had
     no official companion.
   constraint: >-
-    Convention-centre cellular is notoriously unreliable, so the core —
-    schedules and venue maps — had to stay usable offline. And delegate
+    Convention-centre cellular is notoriously unreliable, so the core
+    (schedules and venue maps) had to stay usable offline. And delegate
     friction is the killer: if an account isn't one-tap, or the map needs a
     signal, the app gets deleted. Every feature also had to live behind Expo
     Router's file-based tabs so the team could ship without a build config.
@@ -71,8 +71,7 @@ caseStudyText:
     so the core survives no-signal zones, and a dev Node server + a
     PostgreSQL-backed version let the team develop against the event API.
   outcome: >-
-    A feature-complete companion app for Ontario DECA Provincials — and an
-    honest lesson in scope: the event cancelled before launch and it was
-    archived, but it remains the reference for a large-event Expo build, from
-    tab routing to offline-first scheduling.
+    A feature-complete companion app for Ontario DECA Provincials. The launch
+    was cancelled and the app archived, but it holds up as a reference for
+    large-event Expo builds, from tab routing to offline-first schedules.
 ---

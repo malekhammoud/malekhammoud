@@ -1,15 +1,16 @@
 ---
+# TODO(confirm): confirm the Pixhawk model, then name it once.
 slug: litter-detection
 title: Drone Litter Mapping System
 subtitle: >-
-  An F450 drone that finds litter from the air, GPS-tags it, posts it to a
-  mapping backend — while a separate walking robot handles the recovery.
+  An F450 drone that finds litter from the air, GPS-tags it, and puts it on a
+  live map. A walking robot was designed to pick it up.
 summary: >-
   A full-stack outdoor robotics project: an ArduPilot F450 with a Raspberry-Pi
   companion flies GPS waypoint surveys, detects litter with YOLOv5 (90%
   accuracy), syncs camera frames to telemetry, and files every hit into a
-  PostGIS-backed litter map. A ROS2 walking robot built for recovery rounds out
-  the system, documented in a paper.
+  PostGIS-backed litter map. A ROS2 walking robot was designed for recovery and
+  is documented in a paper.
 category: Hardware / Robotics
 year: '2025'
 status: RESEARCH
@@ -59,8 +60,8 @@ links:
     href: /logs/rpi-pixhawk-drone
 caseStudyText:
   problem: >-
-    Nobody has an accurate map of where litter actually accumulates. Cleanup
-    crews get allocated by intuition — park X must be bad — and by the time
+    Nobody has an accurate map of where litter accumulates. Cleanup
+    crews get allocated by intuition (park X must be bad), and by the time
     anyone walks it, points a GPS at the piles, and gets back to the office to
     make a list, the effort has cost more hours than the cleanup. And on the
     collection side, a drone can't safely land next to litter: rotor wash
@@ -69,23 +70,22 @@ caseStudyText:
     Two very different problems. From the air, a soda can at 10–15 m is a few
     pixels among grass, gravel, and shadows, and a detection is useless without
     an accurate real-world coordinate to attach to it. On the ground, the
-    recovery hardware had to walk (not roll) and stay stable — the walking
+    recovery hardware had to walk (not roll) and stay stable. The walking
     robot's paper-measured speed was ~3 cm/s, which is safe but slow, and a bad
     gait resets a battery-hungry platform.
   whatIBuilt: >-
-    An F450 quadcopter: Pixhawk 2.4.8 with ArduPilot runs 400 Hz-class PID
-    stabilization while a Raspberry Pi 4 companion computer connects over a
-    hardware UART (57600 baud, via /dev/ttyS0). On the Pi, DroneKit/PyMAVLink
-    scripts download and fly GPS waypoint missions, arm/takeoff in GUIDED mode,
-    log coordinates, and run detection on camera frames. YOLOv5 — trained 4 h on
-    DJI-captured litter photos — scored 90% field accuracy, with a cheap
-    HSV+contour fallback catching litter in stream for real-time frames.
-    Detected coordinates get posted into a Postgres-backed `/api/litter`
-    (lat/lng, status active → picked_up) which an Expo React Native app renders
-    onto a live map. Recovery is delegated to the ROS2 walking robot (see the
-    Walking Robot project).
+    An F450 quadcopter: Pixhawk 2.4.8 with ArduPilot runs stabilization at
+    400 Hz while a Raspberry Pi 4 companion computer connects over a hardware
+    UART (57600 baud, via /dev/ttyS0).   On the Pi, DroneKit/PyMAVLink scripts download
+    and fly GPS waypoint missions, arm/takeoff in GUIDED mode, log coordinates,
+    and run detection on camera frames. YOLOv5, trained 4 h on DJI-captured
+    litter photos, scored 90% field accuracy, with a cheap colour-and-contour
+    fallback for live frames. Detected coordinates get posted into a
+    Postgres-backed `/api/litter` (lat/lng, status active → picked_up) which an
+    Expo React Native app renders onto a live map. Recovery was meant for the
+    ROS2 walking robot (see the Walking Robot project).
   outcome: >-
     90% detection accuracy in outdoor tests, ~1 m loiter/landing accuracy, 500 g
-    carried with no attitude degradation. Drone survey, detection and mapping
-    working. Recovery robot is a walking prototype I didn't end up finishing.
+    carried with no attitude degradation. Survey, detection, and mapping work.
+    The walking recovery robot stayed a prototype and was never integrated.
 ---

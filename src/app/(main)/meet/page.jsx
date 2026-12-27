@@ -33,7 +33,7 @@ export default function Meet() {
             <dl className="mt-8 space-y-4 border-t border-rule pt-5 text-sm">
               {[
                 ['Length', '15 minutes'],
-                ['Where', 'Google Meet — link sent after booking'],
+                ['Where', 'Google Meet (link sent after booking)'],
                 ['Time zone', 'Eastern Time (Hamilton, ON)'],
               ].map(([label, value]) => (
                 <div key={label} className="grid grid-cols-[5.5rem_1fr] gap-3">

@@ -60,7 +60,7 @@ function friendlyError(method, status, text) {
   }
   if (status === 422) {
     return new GithubError(
-      'GitHub rejected the update (422) — the live branch may have moved since this page loaded, or the file was already deleted. Reload and try again.',
+      'GitHub rejected the update (422). The live branch may have moved since this page loaded, or the file was already deleted. Reload and try again.',
       status,
     )
   }
@@ -164,7 +164,7 @@ export async function moveDirectory({ oldDir, newDir, message }) {
  * Commit a set of file changes in ONE commit.
  *
  * filesToWrite: [{ path, content: string } | { path, base64: string }]
- * filesToDelete: [path, ...] — resolved to blob shas and removed in the same tree.
+ * filesToDelete: [path, ...], resolved to blob shas and removed in the same tree.
  */
 export async function commitChanges({ message, filesToWrite = [], filesToDelete = [] }) {
   const { commitSha, branch } = await getBranchHead()

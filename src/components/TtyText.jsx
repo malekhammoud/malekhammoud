@@ -16,7 +16,7 @@ function buildLayout(text) {
     .toUpperCase()
     .replace(/[’‘]/g, "'")
     .replace(/[“”]/g, '"')
-    .replace(/[—–]/g, '-')
+    .replace(/[\u2014\u2013]/g, '-')
     .split('\n')
   const grids = lines.map((line) => {
     const cols = Math.max(1, line.length * CHAR_ADVANCE - 1)

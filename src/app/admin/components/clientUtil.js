@@ -42,6 +42,6 @@ export function suggestedPublicPath(file, slug, scope = 'logs') {
   if (!dir) throw new Error(`Unknown upload scope "${scope}".`)
   // The server writes uploads under the slugified (lowercase) slug dir. Match
   // it exactly here so the path the editor wires into media refs always equals
-  // the path committed to the repo — a mismatched case creates a dead link.
+  // the path committed to the repo; a mismatched case creates a dead link.
   return `${dir}/${clientSlugify(slug)}/${Date.now()}-${sanitizeBase(file.name)}${clientFileExt(file.name)}`
 }

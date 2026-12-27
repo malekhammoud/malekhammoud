@@ -5,10 +5,9 @@ date: '2025-06-10'
 readTime: 6 min read
 category: Games / Physics
 description: >-
-  Real flight physics as a Fabric mod: a server-side PlaneEntity whose throttle,
-  drag, lift, and stall model runs inside Minecraft's fixed 20-tick simulation —
-  with per-tick pedal speed, graded landings, and NBT-persisted speed. 1,200+
-  downloads.
+  Flight physics as a Fabric mod: a server-side PlaneEntity whose throttle,
+  drag, lift, and stall model runs inside Minecraft's fixed 20-tick simulation,
+  with graded landings and NBT-persisted speed. 1,200+ downloads.
 tags:
   - Java
   - Physics
@@ -29,13 +28,13 @@ thumb:
 ---
 ## Physics in a voxel world
 
-Minecraft has no aerodynamics — entities either fall or float, and nothing flies because of its speed. Flight mods usually fake it by toggling vanilla gravity. PlaneCraft was my attempt at *real* flight physics as a Fabric mod: a plane whose behavior falls out of a small set of constants rather than a canned "is flying" flag.
+Minecraft has no aerodynamics: entities either fall or float, and nothing flies because of its speed. Flight mods usually fake it by toggling vanilla gravity. PlaneCraft was my attempt at flight physics as a Fabric mod: a plane whose behavior falls out of a small set of constants rather than a canned "is flying" flag.
 
 It shipped for Minecraft 1.20.2 on Fabric and picked up 1,200+ downloads across Modrinth and CurseForge.
 
 ## The constraint nobody tells you about
 
-Minecraft simulates the world in fixed **20 ticks per second** — not 60. The physics must fit inside a single tick of ~50 ms while leaving room for the rest of world simulation around it. That budget silently forbids a full aerodynamic solver and rewards one scalar you can integrate by hand.
+Minecraft simulates the world in fixed **20 ticks per second**, not 60. The physics must fit inside a single tick of ~50 ms while leaving room for the rest of world simulation around it. That budget silently forbids a full aerodynamic solver and rewards one scalar you can integrate by hand.
 
 ## The model: one scalar, two thresholds
 
@@ -52,17 +51,17 @@ LIFT_COEFFICIENT  0.035  → lift per unit of speed over threshold
 GRAVITY_PULL      0.045  → the plane's own gravity
 ```
 
-Lift isn't a full aero force — in Minecraft air density and wing area are constants, so the survivable variable is **speed relative to a threshold**: below takeoff speed, nothing; above it, `(speed − TAKEOFF) × LIFT`. Stalling is the mirror image: below stall speed a descent term grows as speed drops, so slow planes sink hard. Two constants capture behavior users feel, with nothing left over to mis-tune.
+Lift isn't a full aero force: in Minecraft air density and wing area are constants, so the one variable that matters is **speed relative to a threshold**: below takeoff speed, nothing; above it, `(speed − TAKEOFF) × LIFT`. Stalling is the mirror image: below stall speed a descent term grows as speed drops, so slow planes sink hard. Two constants capture behavior users feel, with nothing left over to mis-tune.
 
-The same trick powers ground handling: acceleration is validated against the *plane's actual displacement* along its yaw (a dot product) — so rolling into a wall never "builds speed" into the brick, which is what keeps it fair online, where the client predicts and the server asserts.
+The same trick powers ground handling: acceleration is validated against the plane's displacement along its yaw (a dot product), so rolling into a wall never "builds speed" into the brick, which is what keeps it fair online, where the client predicts and the server asserts.
 
 ## Input, issued in the seat
 
 - **W/S** drive throttle/brake into the speed state.
-- **A/D** yaw at 2.8°/tick — direct enough to steer, calm enough to hold a line.
-- **Mouse** sets a target pitch the plane follows by 0.1/tick (clamped ±45°) — the interpolation is what makes the nose feel heavy.
+- **A/D** yaw at 2.8°/tick, direct enough to steer, calm enough to hold a line.
+- **Mouse** sets a target pitch the plane follows by 0.1/tick (clamped ±45°); the interpolation is what makes the nose feel heavy.
 
-`PlaneItem` is the honest hack: right-click throws a velocity boost with a 20-tick cooldown and 250 durability, while `useOnBlock` spawns the entity and consumes the item in survival — a useful F5 spring between physics.
+`PlaneItem` is the honest hack: right-click throws a velocity boost with a 20-tick cooldown and 250 durability, while `useOnBlock` spawns the entity and consumes the item in survival.
 
 
 ## Landing: graded by impact
@@ -78,8 +77,8 @@ Fall damage is the mode-ruining bug in any vehicle mod. The entity resets passen
 
 ## Speed that survives save-and-load
 
-`currentSpeed` is persisted to NBT per entity, so a plane you parked still has its speed when you come back — the small touch that makes it feel like a vehicle instead of a spawn property.
+`currentSpeed` is persisted to NBT per entity, so a plane you parked still has its speed when you come back: the small touch that makes it feel like a vehicle instead of a spawn property.
 
 ## What's worth stealing
 
-Plane craft's lesson: **pick state that makes the physics legible.** A general aero solver would've been more impressive and less playable. One scalar plus two thresholds made the plane learnable in seconds, debuggable in minutes, and portable across every client the mod shipped to — and it earned its 1,200 downloaders the same way.
+PlaneCraft's lesson: **pick state that makes the physics legible.** A general aero solver would've been more impressive and less playable. One scalar plus two thresholds made the plane learnable in seconds, debuggable in minutes, and portable across every client the mod shipped to, and it earned its 1,200+ downloads the same way.

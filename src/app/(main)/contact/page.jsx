@@ -6,7 +6,7 @@ import { siteConfig } from '@/lib/site'
 export const metadata = {
   title: 'Contact',
   description:
-    'Get in touch with Malek Hammoud — a project, a role, or a question about something he built.',
+    'Get in touch with Malek Hammoud about a project, a role, or something he built.',
   alternates: { canonical: '/contact' },
 }
 
@@ -25,8 +25,8 @@ export default function Contact() {
             />
           </h1>
           <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-ink">
-            A project, a role, a question about something I built — tell me a
-            bit and I’ll get back to you within a working day.
+            A project, a role, or a question about something I built. Tell me a
+            bit and I’ll reply within a working day.
           </p>
         </header>
 
@@ -44,12 +44,11 @@ export default function Contact() {
               {siteConfig.email}
             </a>
             <p className="mt-4 max-w-[28ch] text-base leading-relaxed text-mute">
-              Based in {siteConfig.location}, Eastern Time. I read every note
-              and reply within one working day.
+              Based in {siteConfig.location} (Eastern Time). I read every note.
             </p>
             <p className="mt-5 max-w-[28ch] text-base leading-relaxed text-mute">
-              Client projects, Summer 2027 roles, or a question about the work
-              — it all lands in the same inbox.
+              Client projects, Summer 2027 roles, or questions about the work all
+              land in the same inbox.
             </p>
           </aside>
         </div>

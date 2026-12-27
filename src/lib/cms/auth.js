@@ -12,7 +12,7 @@ const SESSION_SECRET = process.env.ADMIN_SESSION_SECRET
 const LOGIN_MAX_ATTEMPTS = Number(process.env.ADMIN_LOGIN_MAX_ATTEMPTS || 5)
 const LOGIN_WINDOW_MS = Number(process.env.ADMIN_LOGIN_WINDOW_MS || 10 * 60 * 1000)
 
-// Best-effort in-memory rate limiting. Not a hard security boundary — it only
+// Best-effort in-memory rate limiting. Not a hard security boundary; it only
 // slows brute force on a single warm instance without adding infrastructure.
 const attemptsByIp = new Map()
 

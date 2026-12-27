@@ -41,7 +41,7 @@ export default async function AdminDashboard({ searchParams }) {
 
       {justSaved && (
         <div className="rounded border border-accent/30 bg-accent/5 px-4 py-3 font-mono text-xs text-accent">
-          Saved. <span className="text-mute">Changes were pushed to GitHub — the site redeploys in ~1–2 minutes.</span>
+          Saved. <span className="text-mute">Changes were pushed to GitHub. The site redeploys in ~1–2 minutes.</span>
         </div>
       )}
       {justDeleted && (
@@ -51,7 +51,7 @@ export default async function AdminDashboard({ searchParams }) {
       )}
       {!configured && (
         <div className="rounded border border-amber-300 bg-amber-50 px-4 py-3 font-mono text-xs text-amber-800">
-          GitHub is not configured yet — set the <span className="font-semibold">ADMIN_GITHUB_TOKEN / _OWNER / _REPO</span>{' '}
+          GitHub is not configured yet. Set the <span className="font-semibold">ADMIN_GITHUB_TOKEN / _OWNER / _REPO</span>{' '}
           environment variables before saving. Edits are read-only until then.
         </div>
       )}

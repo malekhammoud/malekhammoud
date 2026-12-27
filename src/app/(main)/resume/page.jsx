@@ -18,14 +18,14 @@ import {
 export const metadata = {
   title: 'Resume',
   description:
-    'Malek Hammoud — Honours CS at McMaster. Experience, technical projects, security research, leadership, skills, honours, and a printable résumé.',
+    'Malek Hammoud, Honours CS (Co-op) at McMaster. Experience, projects, security research, skills, and a downloadable résumé.',
   alternates: { canonical: '/resume' },
 }
 
 const stats = [
   { value: 2000, suffix: '+', label: 'Monthly users on IsMyTripSafe' },
   { value: 1300, suffix: '+', label: 'Downloads of Flow Arch OS' },
-  { value: 3, suffix: '', label: 'Hackathon podiums' },
+  { value: 3, suffix: '', label: 'Hackathon awards' },
   { value: 1, suffix: 'st', label: 'Hack the North 2026, Dominion Dynamics track' },
 ]
 

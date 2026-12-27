@@ -60,7 +60,7 @@ export async function loginAction(prevState, formData) {
 
   if (await isLoginRateLimited()) {
     return {
-      error: 'Too many failed attempts — try again in a few minutes.',
+      error: 'Too many failed attempts. Try again in a few minutes.',
     }
   }
 
@@ -83,7 +83,7 @@ export async function saveLogAction(prevState, formData) {
   await ensureAuthed()
 
   if (!(await githubConfigConfigured())) {
-    return { error: 'GitHub is not configured — set the ADMIN_GITHUB_* vars to enable saving.' }
+    return { error: 'GitHub is not configured. Set the ADMIN_GITHUB_* vars to enable saving.' }
   }
 
   const originalSlug = sanitizeSlug(String(formData.get('originalSlug') || ''))
@@ -185,7 +185,7 @@ export async function deleteLogAction(formData) {
   await ensureAuthed()
 
   if (!(await githubConfigConfigured())) {
-    return { error: 'GitHub is not configured — set the ADMIN_GITHUB_* vars to enable deleting.' }
+    return { error: 'GitHub is not configured. Set the ADMIN_GITHUB_* vars to enable deleting.' }
   }
 
   const slug = sanitizeSlug(String(formData.get('slug') || ''))
@@ -224,7 +224,7 @@ export async function saveProjectAction(prevState, formData) {
   await ensureAuthed()
 
   if (!(await githubConfigConfigured())) {
-    return { error: 'GitHub is not configured — set the ADMIN_GITHUB_* vars to enable saving.' }
+    return { error: 'GitHub is not configured. Set the ADMIN_GITHUB_* vars to enable saving.' }
   }
 
   const originalSlug = sanitizeSlug(String(formData.get('originalSlug') || ''))
@@ -245,7 +245,7 @@ export async function saveProjectAction(prevState, formData) {
     return { error: 'The slug is fixed after a project is created. Create a new project instead.' }
   }
 
-  // Same case-insensitive resolution as logs — prevents writing a new
+  // Same case-insensitive resolution as logs, which prevents writing a new
   // lowercase file next to an existing mixed-case project file.
   let contentPath = `src/content/projects/${slug}.md`
   try {
@@ -332,7 +332,7 @@ export async function deleteProjectAction(formData) {
   await ensureAuthed()
 
   if (!(await githubConfigConfigured())) {
-    return { error: 'GitHub is not configured — set the ADMIN_GITHUB_* vars to enable deleting.' }
+    return { error: 'GitHub is not configured. Set the ADMIN_GITHUB_* vars to enable deleting.' }
   }
 
   const slug = sanitizeSlug(String(formData.get('slug') || ''))

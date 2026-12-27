@@ -254,7 +254,7 @@ export function MaterializeMedia({
         }
       }
 
-      // One slow, soft band of light crossing the frame — no hard scanline.
+      // One slow, soft band of light crossing the frame, no hard scanline.
       const scanY = progress * (cssH + 90) - 45
       const scanGradient = ctx.createLinearGradient(0, scanY - 45, 0, scanY + 45)
       scanGradient.addColorStop(0, 'rgba(237,237,237,0)')

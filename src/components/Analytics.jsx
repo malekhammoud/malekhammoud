@@ -10,7 +10,7 @@ const KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY
 /**
  * PostHog, and nothing else. Requests go through /ingest (a Next rewrite) so
  * they survive ad blockers and so the site carries no third-party host in the
- * markup — which matters, since this is moving to self-hosting.
+ * markup, which matters since this is moving to self-hosting.
  */
 function PageViews() {
   const pathname = usePathname()

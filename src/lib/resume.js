@@ -1,5 +1,6 @@
+// TODO(confirm): confirm "Three hackathon awards" wording (vs "Three hackathon wins").
 export const profile =
-  'Product Systems Engineer. I build the integration layer that makes sensors, models, and services behave as one working system, then ship it end to end: autonomy and embedded stacks, data pipelines, and production web platforms. Three hackathon podiums, a Canada-Wide Science Fair medal, two internships, and a Linux distribution with 1,300+ downloads.'
+  'Product Systems Engineer. I make sensors, models, and services work as one system, and ship them end to end: autonomy and embedded stacks, data pipelines, and production web platforms. Three hackathon awards, a Canada-Wide Science Fair medal, two internships, and a Linux distribution with 1,300+ downloads.'
 
 export const links = [
   { label: 'malekhammoud.com', href: 'https://malekhammoud.com', primary: true },
@@ -71,14 +72,14 @@ export const skills = [
 
 export const experience = [
   {
-    company: 'Outley.ai — failed startup',
+    company: 'Outley.ai',
     location: 'Remote',
     title: 'Technical Co-founder & Lead Engineer',
     dates: 'Ended Sep 2026',
     notes: [
       'Owned architecture, infrastructure, and the production pipeline for an autonomous go-to-market agent (buyer identification, outreach, video-ad creative, meeting booking), including a self-hosted LLM inference stack (MLX-LM behind a custom Python router with auth, model management, and crash recovery).',
       'Built the outbound layer: multi-tenant Smartlead integration, self-hosted SMTP verification (Reacher) across multi-IP hosting, and DKIM-authenticated mailbox provisioning.',
-      'Outcome: shut down in Sep 2026 with no customers. The product promised to market for you but could not market itself: emails delivered and were read, conversion never came. Lessons: autonomous sales and marketing fail without a human in the loop, and distribution must be validated before building.',
+      "Shut down in Sep 2026 with no customers. The product promised to do your marketing but couldn't market itself: emails were delivered and read, but nobody converted. Lessons: autonomous sales needs a human in the loop, and distribution has to be proven before you build.",
     ],
   },
   {
@@ -127,7 +128,8 @@ export const projects = [
   {
     group: 'Autonomous & Embedded Systems',
     name: 'Drone Litter Mapping & Recovery System',
-    accolade: 'Published Research Paper',
+    // TODO(confirm): confirm whether the litter paper was published anywhere and name the venue.
+    accolade: 'Research Paper',
     role: 'Creator & Lead Developer',
     stack: 'ArduPilot, Pixhawk, YOLOv5, Postgres, React Native, ROS2',
     start: '2025',
@@ -136,7 +138,7 @@ export const projects = [
     hrefLabel: 'Case study',
     notes: [
       'Built a full-stack autonomy pipeline: an ArduPilot/Pixhawk F450 quadcopter flying GPS waypoint surveys, a YOLOv5 detector reaching 90% field accuracy, and a Postgres API rendering GPS-tagged litter on a React Native map.',
-      'Achieved ~1m loiter/landing accuracy at a 500g stable payload, handed detections to a separate ROS2 walking robot for recovery, and published the system as a peer-reviewable research paper.',
+      'Held ~1 m loiter and landing accuracy with a 500 g payload, and designed a separate ROS2 walking robot for recovery (prototype, not integrated).',
     ],
   },
   {
@@ -179,8 +181,8 @@ export const projects = [
     href: 'https://ismytripsafe.com',
     hrefLabel: 'ismytripsafe.com',
     notes: [
-      'Architected an autonomous destination safety intelligence platform serving 2,000+ monthly users, scoring 1,000+ cities on a 0–100 scale from government advisories and live web research.',
-      'Engineered automated scraping pipelines against international government datasets and travel advisory APIs, feeding dynamic report generation and a programmatic SEO layer that drives autonomous traffic growth.',
+      'Built a destination-safety platform serving 2,000+ monthly users that scores 1,000+ cities from 0 to 100 using government advisories and live web research.',
+      'Built automated pipelines that pull government datasets and travel advisories, generate each city report with a single model call, and feed a programmatic SEO layer that drives organic traffic.',
     ],
   },
   {
@@ -201,6 +203,7 @@ export const projects = [
   {
     group: 'Software Platforms & Data',
     name: 'PANCAKESS',
+    // TODO(confirm): add one sentence naming Malek's specific part on PANCAKESS (team of 4).
     accolade: '3rd Place, Sheridan Datathon 2026',
     role: 'Co-Creator, team of 4',
     stack: 'Python, scikit-learn, IBM Granite, FastAPI, React',

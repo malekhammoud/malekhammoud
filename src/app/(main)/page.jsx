@@ -12,7 +12,7 @@ import { getAllProjects, getFeaturedProjects } from '@/lib/projects'
 import { siteConfig } from '@/lib/site'
 
 export const metadata = {
-  title: { absolute: `${siteConfig.name} — Product Systems Engineer` },
+  title: { absolute: `${siteConfig.name}, Product Systems Engineer` },
   description: siteConfig.description,
   alternates: { canonical: '/' },
 }
@@ -94,7 +94,7 @@ export default function Home() {
             <h1
               className="intro mt-4"
               style={{ animationDelay: '40ms' }}
-              aria-label="Malek Hammoud — Product Systems Engineer"
+              aria-label="Malek Hammoud, Product Systems Engineer"
             >
               <TtyText
                 text={'MALEK\nHAMMOUD'}
@@ -108,10 +108,10 @@ export default function Home() {
               I build software that has to work.
             </p>
             <p className="intro mt-5 max-w-[48ch] text-lg leading-relaxed text-ink">
-              An operating system that enforces focus. A rover that finds weeds
-              and sprays only those. A travel-safety product that helps 2,000
-              people a month decide where it&apos;s safe to go. I make models,
-              data, interfaces and hardware behave like one system.
+              A Linux distribution that enforces focus. A rover that finds weeds
+              and sprays only those. A travel-safety site 2,000 people use each
+              month to decide where to go. I make models, data, interfaces and
+              hardware work as one system.
             </p>
             <p className="intro mt-5 flex max-w-[48ch] items-start gap-2.5 text-[15px] leading-relaxed text-mute">
               <span
@@ -216,7 +216,7 @@ export default function Home() {
               />
             </div>
             <figcaption className="px-1 pb-1 pt-2 font-mono text-[10px] text-mute">
-              Malek Hammoud — Product Systems Engineer
+              Malek Hammoud / Product Systems Engineer
             </figcaption>
           </figure>
           <div className="min-w-0">
@@ -230,12 +230,12 @@ export default function Home() {
               />
             </h2>
             <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-ink">
-              I&apos;m Malek — first-year computer science at McMaster, keeping
-              Flow Arch alive, building GEO systems for clients, tuning
-              self-hosted LLMs so data never leaves the machine, and writing
-              down the hard parts. My first computer was a Chromebook that
-              wouldn&apos;t let me install Python; that detour ended in Linux
-              and a habit of building the thing I needed.
+              I&apos;m Malek, a first-year computer science student at McMaster. Right
+              now I&apos;m maintaining Flow Arch, building GEO systems for
+              clients, running LLMs on my own hardware so data stays local, and
+              writing up the hard parts. My first computer was a Chromebook
+              that wouldn&apos;t let me install Python. Getting around that led
+              me to Linux, and to a habit of building the thing I need.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-display text-sm font-semibold">
               <Link href="/about" className="undraw text-accent">
@@ -291,8 +291,8 @@ export default function Home() {
               />
             </h2>
             <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-surface/80">
-              A project, a role, or a question about something I built — tell
-              me a bit and I&apos;ll get back to you within a working day.
+              A project, a role, or a question about something I built. Tell me a
+              bit and I&apos;ll reply within a working day.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}

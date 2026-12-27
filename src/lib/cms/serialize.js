@@ -93,7 +93,7 @@ function normalizeMediaItem(item) {
       caption: item.caption ? String(item.caption) : null,
     })
   }
-  // Auto-detect: if an "image" item's src is actually a YouTube URL, treat as youtube
+  // Auto-detect: if an "image" item's src is a YouTube URL, treat as youtube
   if (item.type !== 'video') {
     const rawMaybe = String(item.src || item.youtubeId || item.url || '').trim()
     if (rawMaybe && /youtu\.?be/.test(rawMaybe)) {

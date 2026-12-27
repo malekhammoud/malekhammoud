@@ -42,9 +42,9 @@ function sanitizeBaseName(name) {
  * Optional `uploadName_<index>` fields carry a client-chosen filename so the
  * committed path matches what the editor already wired into media refs.
  * Returns one record per real upload with:
- *   - `publicPath`  — the URL the site serves it at (e.g. /images/logs/slug/x.webp)
- *   - `gitPath`     — the path to commit inside the repo (public/…)
- *   - `base64`      — the blob content for the GitHub tree API
+ *   - `publicPath`: the URL the site serves it at (e.g. /images/logs/slug/x.webp)
+ *   - `gitPath`: the path to commit inside the repo (public/…)
+ *   - `base64`: the blob content for the GitHub tree API
  */
 export async function collectUploads(formData, slug, scope = 'logs') {
   const baseDir = scopeUrlPath(scope, slug)

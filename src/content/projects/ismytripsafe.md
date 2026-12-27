@@ -1,15 +1,15 @@
 ---
 slug: ismytripsafe
-title: IsMyTripSafe — Autonomous Destination Safety Intelligence
+title: 'IsMyTripSafe: Destination Safety Scores'
 subtitle: >-
-  An agent-driven safety score for 1,000+ cities, built on government sources
-  plus live web research.
+  A 0–100 safety score for 1,000+ cities, built from government sources and
+  live web research.
 summary: >-
   A serverless destination-safety platform. ~22 indicators from government
   advisories, crime, governance, health, and disaster feeds combine through a
-  non-compensatory scoring engine into one 0–100 score and a written verdict —
-  with live web research (Google News + DuckDuckGo + article crawl) grounding
-  it. Serving 2,000+ monthly active users (as of Oct 2026) with zero human research.
+  non-compensatory scoring engine into one 0–100 score and a written verdict,
+  grounded in live web research (Google News, DuckDuckGo, and article crawls).
+  Serving 2,000+ monthly users (Oct 2026), with no manual research.
 category: Full-Stack / Systems
 year: '2026'
 status: PRODUCTION
@@ -19,10 +19,10 @@ metrics:
   - label: Cities
     value: '1,000+ Destinations'
   - label: Research
-    value: Agentic + Live Web
+    value: Automated + Live Web
   - label: Scoring
     value: Non-Compensatory
-badge: '2,000+ Monthly Users (as of Oct 2026) · Autonomous Pipeline'
+badge: '2,000+ Monthly Users (as of Oct 2026) · Automated Pipeline'
 featured: true
 media:
   - type: image
@@ -46,16 +46,16 @@ links:
 caseStudyText:
   problem: >-
     A traveller checking a destination faces fragmentary, inconsistent sources:
-    the US, UK, and Canada each grade a country on their *own* risk scale, at
-    their *own* cadence, in their *own* wording — and none of it says what the
-    risk is like for someone actually walking around a specific city. "Is it
-    safe to go there?" needs one answer with the reasons underneath.
+    the US, UK, and Canada each grade a country on their own risk scale, at
+    their own cadence, in their own wording. None of it says what the risk is
+    like for someone walking around a specific city. "Is it safe to go there?"
+    needs one answer with the reasons underneath.
   constraint: >-
     Research had to stay almost free. Reports run on OpenRouter's free-model
-    tier, so each city must cost exactly ONE model call — every search and crawl
+    tier, so each city must cost exactly ONE model call. Every search and crawl
     happens in plain code (no model tool-loops), and results are cached with
     stale-while-revalidate so a returning visitor never refires the quota. And
-    scoring had to be *non-compensatory*: a clean-air figure must never average
+    scoring had to be non-compensatory: a clean-air figure must never average
     away a "Do Not Travel" advisory.
   whatIBuilt: >-
     A Next.js 16 pipeline where POST /api/research streams a report in ~10 s:
@@ -64,14 +64,13 @@ caseStudyText:
     alerts) → ingest US/UK/Canada advisory feeds → run a keyless web-research
     pass (Google News RSS + DuckDuckGo HTML + article extracts, one-per-domain)
     → one free model writes the verdict grounded in that dossier. The scoring
-    engine is the differentiator: signals banded to 0–100, averaged *within*
+    engine is the differentiator: signals banded to 0–100, averaged within
     crime/conflict/advisory/institutions pillars, then combined across pillars
     with a severity-emphasizing power mean and non-compensatory hard caps (a
     level-4 advisory caps the score at 20). Big-metro inputs (Numbeo, FBI, city
     scale) let two cities in one country really differ.
   outcome: >-
-    A free, always-current score + breakdown for 1,000+ cities that grew to
-    2,000+ monthly active users (as of Oct 2026) with zero human research after launch — the
-    traffic story of the site, and the reason the whole scoring engine had to be
-    correct enough to ship cold.
+    A free, always-current score and breakdown for 1,000+ cities, grown to
+    2,000+ monthly users (Oct 2026) with no manual research after launch. Because
+    nobody checks each report, the scoring engine had to be right on its own.
 ---

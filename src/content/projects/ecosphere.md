@@ -1,6 +1,7 @@
 ---
+# TODO(confirm): name the API used for species/occurrence data, and add what Malek built on this team of four.
 slug: ecosphere
-title: EcoSphere — Wildlife Conservation Platform
+title: 'EcoSphere: Wildlife Conservation Platform'
 subtitle: Species ID, real-time team chat, and forest analytics in one dashboard.
 summary: >-
   A Vite + React conservation mission-control that unifies three tools
@@ -48,20 +49,20 @@ links:
     href: 'https://devpost.com/software/ecosphere-your-environmental-intelligence-buddy'
 caseStudyText:
   problem: >-
-    Conservation and field teams juggle fragmented tools — one app for species
-    ID, another for chat, another for satellite/forest data — so the people
-    doing the fieldwork lose time stitching context together. EcoSphere exists
-    to merge all three into one screen.
+    Conservation and field teams juggle fragmented tools: one app for species
+    ID, another for chat, another for satellite/forest data. The people doing
+    the fieldwork lose time stitching context together. EcoSphere exists to
+    merge all three into one screen.
   constraint: >-
     Built in a single hackathon by a four-person team against several live
     third-party APIs (Gemini, NASA, NOAA, eBird, IUCN, SendBird) with no time
     for a hand-rolled backend. Both the species-vision and the real-time
-    messaging had to come from *someone else's* platform, wired in product-depth
-    rather than as toy calls.
+    messaging had to come from someone else's platform.
   whatIBuilt: >-
     A Vite + React dashboard. Species identification goes through Google Gemini
     on photo upload, with conservation/status context from GBIF/eBird-style
-    endpoints. A SendBird chat (channel create/list, member add/remove, message
+    endpoints.   A SendBird chat
+    (channel create/list, member add/remove, message
     search) drives real-time team coordination. A forest monitor streams
     coverage/loss/gain from forest APIs, a climate-alerts panel pulls
     weather/NOAA data, and an interactive Leaflet map plus Recharts area charts
@@ -69,6 +70,5 @@ caseStudyText:
   outcome: >-
     A working all-in-one conservation platform submitted at SolutionHacks 2025
     (June 2025): one screen for species ID, live chat, and forest/climate
-    analytics — the exact "mission control" pitch, built on third-party APIs in
-    a weekend.
+    analytics, built on third-party APIs in a weekend.
 ---

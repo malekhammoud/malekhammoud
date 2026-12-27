@@ -6,7 +6,7 @@ export const siteConfig = {
     '',
   ),
   description:
-    'Malek Hammoud is a product systems engineer in Hamilton, ON. He builds GEO systems that get companies cited and recommended in AI search — and the data, product and autonomous systems behind them.',
+    'Malek Hammoud builds software that has to work: a focus-enforcing Linux distribution, autonomous robots, and a travel-safety site used by 2,000+ people a month. First-year CS at McMaster in Hamilton, ON.',
   email: 'malek@malekhammoud.com',
   location: 'Hamilton, ON',
   seeking: 'OPEN FOR SELECT CLIENT PROJECTS',
@@ -17,19 +17,18 @@ export const siteConfig = {
     github: 'https://github.com/malekhammoud',
     linkedin: 'https://www.linkedin.com/in/malekhammoud/',
     devpost: 'https://devpost.com/malekhammoud',
-    twitter: 'https://x.com/malekhammoud',
   },
 }
 
 /*
-  The build log — the site's spine. Every entry is one thing that shipped,
+  The build log: the site's spine. Every entry is one thing that shipped,
   newest first, with a footnote pointing at where the claim can be checked.
 */
 export const buildLog = [
   {
     year: '2026',
     title: 'IsMyTripSafe',
-    subtitle: 'A destination-safety platform that turns government advisories plus live web research into a single 0–100 score for 1,000+ cities. Now at 2,000+ monthly users (as of Oct 2026).',
+    subtitle: 'Turns government advisories and live web research into one 0–100 safety score for 1,000+ cities. 2,000+ monthly users (Oct 2026).',
     href: '/projects/ismytripsafe',
     source: 'Live at ismytripsafe.com.',
     image: {
@@ -40,9 +39,9 @@ export const buildLog = [
   {
     year: '2026',
     title: 'Shadow Stalker',
-    subtitle: 'A drone-fleet search system that finds a moving boat in a Gazebo + ArduPilot Arctic simulation — vision, pixel-to-GPS geolocation, and a fixed-wing-to-quad handoff that cut median localization error from 79 m to 12.4 m.',
+    subtitle: 'A drone fleet that finds a moving boat in a Gazebo and ArduPilot Arctic simulation. A fixed-wing spots it, a quadcopter closes in, and the median position error drops from 79 m to 12.4 m.',
     href: '/logs/shadow-stalker',
-    source: 'Hack the North 2026 — 1st place, Dominion Dynamics sponsor track; Top 32 of 250+ teams.',
+    source: 'Hack the North 2026, 1st place in the Dominion Dynamics sponsor track.',
     image: {
       src: '/images/logs/shadow-stalker/wing-refined-fix.jpg',
       alt: 'Fixed-wing camera view with the target vessel geolocated',
@@ -51,9 +50,9 @@ export const buildLog = [
   {
     year: '2026',
     title: 'Flow Arch',
-    subtitle: 'An Arch Linux distribution built around enforced focus — compositor-level control, not another Pomodoro app. 1,300+ downloads.',
+    subtitle: 'An Arch Linux distribution that enforces focus at the compositor, where a blocker can\'t be closed with a hotkey. 1,300+ downloads.',
     href: '/projects/flow-arch',
-    source: 'SourceForge — 1,300+ downloads, Rising Star Award.',
+    source: 'SourceForge: 1,300+ downloads, Rising Star Award.',
     image: {
       src: '/videos/flowarch.poster.jpg',
       video: '/videos/flowarch',
@@ -63,24 +62,13 @@ export const buildLog = [
   {
     year: '2025',
     title: 'Basil Home AI',
-    subtitle: 'A smart-fridge engine running QNX RTOS on a Raspberry Pi with on-device grocery detection and expiry-ranked recipes.',
+    subtitle: 'A smart-fridge prototype on QNX and a Raspberry Pi that spots groceries and suggests recipes for whatever expires first.',
     href: '/projects/basil-home-ai',
-    source: 'Hack the 6ix 2025 — winner, Deloitte "Best Use of AI for Green".',
+    source: 'Hack the 6ix 2025: winner, Deloitte "Best Use of AI for Green".',
     image: {
       src: '/videos/basil.poster.jpg',
       video: '/videos/basil',
       alt: 'Basil Home AI detecting groceries in a fridge',
-    },
-  },
-  {
-    year: '2024',
-    title: 'GreenGuardian',
-    subtitle: 'An autonomous robot that finds invasive weeds with TensorFlow Lite vision and spot-sprays only the weed. Bronze at the Canada-Wide Science Fair.',
-    href: '/projects/greenguardian',
-    source: 'Canada-Wide Science Fair 2024 — bronze medalist.',
-    image: {
-      src: '/images/projects/green.webp',
-      alt: 'GreenGuardian weed-spraying rover prototype',
     },
   },
   {
@@ -93,6 +81,17 @@ export const buildLog = [
       src: '/videos/drone.poster.jpg',
       video: '/videos/drone',
       alt: 'F450 litter-mapping drone in flight',
+    },
+  },
+  {
+    year: '2024',
+    title: 'GreenGuardian',
+    subtitle: 'An autonomous robot that finds invasive weeds with TensorFlow Lite vision and spot-sprays only the weed. Bronze at the Canada-Wide Science Fair.',
+    href: '/projects/greenguardian',
+    source: 'Canada-Wide Science Fair 2024: bronze medalist.',
+    image: {
+      src: '/images/projects/green.webp',
+      alt: 'GreenGuardian weed-spraying rover prototype',
     },
   },
 ]

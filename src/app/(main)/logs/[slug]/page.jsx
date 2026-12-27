@@ -28,7 +28,7 @@ export async function generateMetadata(props) {
   if (!log) return {}
 
   return {
-    title: `${log.title} — Malek Hammoud`,
+    title: `${log.title} | Malek Hammoud`,
     description: log.description,
     alternates: { canonical: `/logs/${log.slug}` },
     ...socialMetadata({

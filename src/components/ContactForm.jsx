@@ -38,7 +38,7 @@ export function ContactForm() {
       const body = [
         data.message || '',
         '',
-        `— ${data.name || ''}`,
+        data.name || '',
         data.email || '',
       ].join('\n')
       setFallback(
@@ -54,10 +54,10 @@ export function ContactForm() {
       <div role="status" className="border-t border-rule pt-6">
         <p className="font-mono text-xs font-medium text-accent">Sent</p>
         <p className="mt-3 font-body text-2xl leading-snug text-ink">
-          Thanks — I got your note.
+          Thanks, I got your note.
         </p>
         <p className="mt-2 max-w-[44ch] text-base leading-relaxed text-mute">
-          I read everything and usually reply within one working day.
+          I’ll reply soon.
         </p>
       </div>
     )
@@ -94,7 +94,7 @@ export function ContactForm() {
           name="message"
           rows={6}
           required
-          placeholder="A project, a role, a question about something I built — anything."
+          placeholder="A project, a role, or a question about something I built."
           className={fieldClass}
         />
       </label>
@@ -136,7 +136,7 @@ export function ContactForm() {
             The form couldn’t send from here.
           </p>
           <p className="mt-1 text-mute">
-            Your note is still here — open it as an email instead, or send it
+            Your note is still here. Open it as an email instead, or send it
             directly to {siteConfig.email}.
           </p>
           {fallback && (

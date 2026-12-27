@@ -10,7 +10,7 @@ export const displayFont = Archivo({
   variable: '--font-display',
 })
 
-// Serif body — reads as documentation, not marketing. Both cuts are loaded:
+// Serif body: reads as documentation, not marketing. Both cuts are loaded:
 // the hero and log pull-quotes use the italic, and a synthesised oblique is
 // not the same thing.
 export const bodyFont = Newsreader({

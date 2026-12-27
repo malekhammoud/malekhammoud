@@ -6,7 +6,7 @@ import { MaterializeMedia } from '@/components/MaterializeMedia'
 
 /**
  * A muted, looping demo on the dark stage used for code blocks. Motion only
- * where motion is the point — everything else gets a MediaFrame still.
+ * where motion is the point; everything else gets a MediaFrame still.
  */
 export function InlineVideo({ sources, caption, ratio = 'aspect-[16/9]', className, ...props }) {
   return (

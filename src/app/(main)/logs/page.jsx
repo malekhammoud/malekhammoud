@@ -9,7 +9,7 @@ import { startHereLogs } from '@/lib/site'
 export const metadata = {
   title: 'Logs',
   description:
-    'Written notes by Malek Hammoud on local AI, robotics, and the systems underneath them.',
+    'Notes by Malek Hammoud on robotics, drones, Linux, and running AI locally.',
   alternates: { canonical: '/logs' },
 }
 
@@ -36,9 +36,8 @@ export default function LogsCatalog() {
           />
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-mute">
-          Technical deep-dives, hardware post-mortems, and system write-ups I
-          wrote so the next person — usually me — doesn’t make the same mistake
-          twice.
+          Deep dives, hardware post-mortems, and system write-ups, written so the
+          next person (usually me) doesn’t make the same mistake twice.
         </p>
         <p className="mt-5 font-mono text-xs text-mute">
           {logs.length} write-ups

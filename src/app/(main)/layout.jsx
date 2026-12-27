@@ -8,8 +8,8 @@ import '@/styles/tailwind.css'
 export const metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    template: `%s — ${siteConfig.name}`,
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
+    default: `${siteConfig.name}, ${siteConfig.tagline}`,
   },
   description: siteConfig.description,
   alternates: {
@@ -20,20 +20,20 @@ export const metadata = {
     locale: 'en_CA',
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name}, ${siteConfig.tagline}`,
     description: siteConfig.description,
     images: [
       {
         url: `${siteConfig.url}/og.png`,
         width: 1200,
         height: 630,
-        alt: 'Malek Hammoud — Product Systems Engineer',
+        alt: 'Malek Hammoud, Product Systems Engineer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name}, ${siteConfig.tagline}`,
     description: siteConfig.description,
     images: [`${siteConfig.url}/og.png`],
   },

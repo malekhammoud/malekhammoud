@@ -1,4 +1,5 @@
 ---
+# TODO(confirm): confirm whether the model is an object detector or an image classifier, then update this sentence and the Stage 1 wording.
 slug: greenguardian
 title: 'GreenGuardian: Vision-on-the-Move Weed Spot Spraying'
 date: '2024-05-23'
@@ -6,7 +7,7 @@ readTime: 6 min read
 category: Hardware / Robotics
 description: >-
   How a Raspberry Pi 4, a TensorFlow Lite weed classifier, and an HSV
-  yellow-bloom stage became a rover that spot-sprays weeds — 90% less herbicide,
+  yellow-bloom stage became a rover that spot-sprays weeds: 90% less herbicide,
   94% precision, Bronze at CWSF 2024.
 tags:
   - Computer Vision
@@ -36,9 +37,9 @@ thumb:
 ---
 ## The problem with broadcast spraying
 
-Broadcast herbicide is the default because it's simple: blanket the field and accept that well over 90% of the chemical never touches a weed. The costs show up in years — groundwater contamination, degraded soil, and herbicide-resistant weeds that need ever-harsher cocktails. Precision sprayers are the obvious fix, but commercial rigs cost hundreds of thousands of dollars. Small farms are stuck choosing between economics and ecology.
+Broadcast herbicide is the default because it's simple: blanket the field and accept that well over 90% of the chemical never touches a weed. The costs show up in years: groundwater contamination, degraded soil, and herbicide-resistant weeds that need ever-harsher cocktails. Precision sprayers are the obvious fix, but commercial rigs cost hundreds of thousands of dollars. Small farms are stuck choosing between economics and ecology.
 
-GreenGuardian was built as the budget middle path: an autonomous rover that detects a weed from a downward camera, drives directly above it, and pulses a nozzle for about 0.15 s — only when centered.
+GreenGuardian was built as the budget middle path: an autonomous rover that detects a weed from a downward camera, drives directly above it, and pulses a nozzle for about 0.15 s, only when centered.
 
 ## Three chassis iterations
 
@@ -55,11 +56,11 @@ Iteration 3: Dual independent high-torque rear motors + skid steering
   → Zero-radius 360° turns on two motors, climbs bumps, survives.
 ```
 
-The final chassis pairs a Raspberry Pi 4 (vision) with a Raspberry Pi Pico (motion + nozzle) over a high-speed serial line — splitting the always-real-time actuator loop from the computer-vision process.
+The final chassis pairs a Raspberry Pi 4 (vision) with a Raspberry Pi Pico (motion + nozzle) over a high-speed serial line, splitting the always-real-time actuator loop from the computer-vision process.
 
 ## The two-stage vision pipeline
 
-A single neural net can't both *classify* a weed and *aim* the spray. GreenGuardian splits those jobs:
+A single neural net can't both classify a weed and aim the spray.   GreenGuardian splits those jobs:
 
 ```
 [Wide downward strip camera 2304×700]
@@ -76,7 +77,7 @@ A single neural net can't both *classify* a weed and *aim* the spray. GreenGuard
 
 ### Stage 1: classify with TensorFlow Lite
 
-The model is an int8-quantized **TensorFlow Lite** object detector (the same architecture family as the classic Pi-object-detection tutorial line) trained on a labeled weed dataset. It runs at 0.25 confidence on the Pi 4's CPU. Quantization is the whole reason this works at all: full-precision weights tear through a single-board CPU's frame budget, while int8 keeps detection responsive with a negligible precision hit.
+The model is an int8-quantized **TensorFlow Lite** object detector trained on a labeled weed dataset. It runs at 0.25 confidence on the Pi 4's CPU. Quantization is the whole reason this works at all: full-precision weights tear through a single-board CPU's frame budget, while int8 keeps detection responsive with a negligible precision hit.
 
 ### Stage 2: aim with HSV
 
@@ -89,16 +90,16 @@ x, y, w, h = cv2.boundingRect(mask)
 # → [x/w, y/h, (x+w)/w, (y+h)/h] for the actuator mapper
 ```
 
-And a cheap sanity gate runs first: if the frame's average color isn't green-dominant, the rover has left the crop (or the camera is blocked) and the whole loop skips spraying — one line of code that stops a lot of dumb spraying.
+And a cheap sanity gate runs first: if the frame's average color isn't green-dominant, the rover has left the crop (or the camera is blocked) and the whole loop skips spraying. One line of code stops a lot of dumb spraying.
 
 ## The control half
 
-The Pi serializes commands to the Pico over `/dev/ttyACM0` at 2 Mb/s. The Pico firmware drives dual motors (differential for turns) and the spray solenoid, while an **HMC5883L magnetometer** on the Pi gives absolute heading — so at a row's end the rover reads its heading, turns a computed 180°, and drives the next row on the same compass line instead of dead-reckoning its way crooked.
+The Pi serializes commands to the Pico over `/dev/ttyACM0` at 2 Mb/s. The Pico firmware drives dual motors (differential for turns) and the spray solenoid, while an **HMC5883L magnetometer** on the Pi gives absolute heading, so at a row's end the rover reads its heading, turns a computed 180°, and drives the next row on the same compass line instead of dead-reckoning its way crooked.
 
 ## What the field trials said
 
-- **94% weed detection precision** across dandelions, thistle, and broadleafs in changing light.
-- **~90% reduction in sprayed volume** vs. broadcast — the whole premise, now measured.
+- **94% weed detection precision** in changing outdoor light.
+- **~90% reduction in sprayed volume** vs. broadcast: the core claim, measured.
 - **Bronze Medal**, Canada-Wide Science Fair 2024, Ottawa.
 
 The insight that carried the project: cheap precision agriculture is a *software* problem. When detection and aiming can run on a $35 computer and a $5 microcontroller, the hardware argument for spot spraying disappears.

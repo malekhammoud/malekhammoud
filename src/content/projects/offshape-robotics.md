@@ -1,11 +1,11 @@
 ---
 slug: offshape-robotics
 title: OffShape Competitive Robotics Website
-subtitle: Editor-driven SvelteKit show for the OffShape high school robotics team.
+subtitle: The website for the OffShape high school robotics team, built in SvelteKit.
 summary: >-
   Co-created the OffShape team site in SvelteKit: pre-rendered pages for
-  history, about, sponsors, and contact, with a custom design and a content
-  structure the team could actually edit. Served as the team's professional
+  history, about, sponsors, and contact, with a custom design and a page
+  structure future team members can update. Served as the team's professional
   web presence through the season.
 category: Full-Stack / Web
 year: '2024'
@@ -46,21 +46,21 @@ links:
 caseStudyText:
   problem: >-
     A high school robotics team needs a professional web presence to attract
-    corporate sponsors and present robot CAD and match history — but most
-    team sites are hand-HTMled folders nobody can maintain, which die the
-    season after they're built.
+    corporate sponsors and present robot CAD and match history, but most team
+    sites are hand-HTMled folders nobody can maintain, which die the season
+    after they're built.
   constraint: >-
     The money-relevant pages (who we are, competition history, sponsors,
     contact) had to be fast to load in a sponsor call and trivially editable
-    so a future leadership team — not the original dev — could keep it alive.
+    so a future leadership team, not the original dev, could keep it alive.
   whatIBuilt: >-
     A SvelteKit site with a custom responsive design, structured routes for
     About, History, Sponsors, and Contact, and a Tailwind/Flowbite component
     layer. Because SvelteKit pre-renders pages as static HTML, the site loads
-    instantly at a venue and survives a weak connection; the route-per-page
+    quickly at a venue and survives a weak connection; the route-per-page
     structure means updating the team season is editing a .svelte file, not
     rebuilding a template. Deployed continuously to Vercel.
   outcome: >-
-    Served as the official web presence for the OffShape robotics team through
-    the competition season — a fast, editable machine for sponsors and builds.
+    The team's official website through the competition season: fast to load,
+    easy to update.
 ---
