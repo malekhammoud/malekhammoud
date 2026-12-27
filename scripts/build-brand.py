@@ -132,18 +132,20 @@ def main():
     (PUBLIC / 'penrose-bg.svg').write_text(backdrop, encoding='utf-8')
     print('wrote public/penrose-bg.svg')
 
+    # Same tiling geometry as penrose-bg.svg (same size, seed, fill probability)
+    # so the dark bands show the exact same fixed pattern, just printed in reverse.
     dark_field = field_svg(
         width=1600,
-        height=1000,
+        height=1200,
         background=None,
         ink='#F4F2EA',
         fill='#F4F2EA',
-        fill_opacity=0.035,
-        stroke=1.1,
-        line_opacity=0.1,
-        fill_prob=0.04,
+        fill_opacity=0.04,
+        stroke=1.15,
+        line_opacity=0.11,
+        fill_prob=0.05,
         center_cluster=False,
-        seed=7,
+        seed=11,
     )
     (PUBLIC / 'penrose-field-light.svg').write_text(dark_field, encoding='utf-8')
     print('wrote public/penrose-field-light.svg')

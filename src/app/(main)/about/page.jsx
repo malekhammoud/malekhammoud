@@ -289,7 +289,7 @@ export default function About() {
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="undraw mt-8 inline-block font-display text-2xl font-semibold text-surface underline decoration-surface/30 underline-offset-8 transition hover:decoration-surface sm:text-3xl"
+              className="undraw mt-8 inline-block max-w-full break-words font-display text-xl font-semibold leading-snug text-surface underline decoration-surface/30 underline-offset-8 transition hover:decoration-surface sm:text-3xl"
             >
               {siteConfig.email}
             </a>

@@ -296,7 +296,7 @@ export default function Home() {
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="undraw mt-6 inline-block font-display text-2xl font-semibold text-surface sm:text-3xl"
+              className="undraw mt-6 inline-block max-w-full break-words font-display text-xl font-semibold leading-snug text-surface sm:text-3xl"
             >
               {siteConfig.email}
             </a>

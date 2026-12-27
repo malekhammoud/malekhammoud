@@ -192,13 +192,15 @@ body::before {
   transform-origin: 0 50%;
 }
 
-/* A dark field for whole-surface bands: the same pad, printed in reverse. */
+/* A dark field for whole-surface bands: the same fixed Penrose tiling,
+   printed in reverse so its lines stay aligned with the page background. */
 .field-panel {
   background-color: var(--field);
   background-image: url('/penrose-field-light.svg');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+  background-attachment: fixed;
 }
 
 .field-panel :focus-visible {
