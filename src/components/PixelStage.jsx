@@ -141,6 +141,7 @@ export function PixelStage() {
   const [index, setIndex] = useState(0)
   const [shownIndex, setShownIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [stopped, setStopped] = useState(false)
   const canvasRef = useRef(null)
   const imgRef = useRef(null)
   const imagesRef = useRef(new Map())
@@ -161,12 +162,16 @@ export function PixelStage() {
   }, [])
 
   useEffect(() => {
-    if (paused) return undefined
+    if (paused || stopped) return undefined
+    // Reduced-motion visitors get a still image instead of a slideshow.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined
+    }
     const timer = window.setInterval(() => {
       setIndex((value) => (value + 1) % SOURCES.length)
     }, CYCLE_MS)
     return () => window.clearInterval(timer)
-  }, [paused])
+  }, [paused, stopped])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -387,8 +392,18 @@ export function PixelStage() {
 
   return (
     <div className="w-full">
-      <div className="mb-3 font-mono text-[11px] text-mute">
-        <span className="text-accent">$</span> pixel deck
+      <div className="mb-3 flex items-baseline justify-between gap-4 font-mono text-[11px] text-mute">
+        <span>
+          <span className="text-accent">$</span> pixel deck
+        </span>
+        <button
+          type="button"
+          onClick={() => setStopped((value) => !value)}
+          aria-label={stopped ? 'Play slideshow' : 'Pause slideshow'}
+          className="undraw text-mute transition hover:text-ink motion-reduce:hidden"
+        >
+          {stopped ? 'play' : 'pause'}
+        </button>
       </div>
 
       <div

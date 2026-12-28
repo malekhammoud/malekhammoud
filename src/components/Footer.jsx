@@ -15,7 +15,7 @@ export function Footer() {
               className="display-wide font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
             />
             <p className="mt-3 max-w-sm text-base leading-relaxed text-mute">
-              Software that has to work, built in Hamilton, ON. Open to select
+              First-year CS at McMaster in {siteConfig.location}. Open to select
               client projects and a Summer 2027 internship.
             </p>
           </div>

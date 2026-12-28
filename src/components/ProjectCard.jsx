@@ -8,7 +8,7 @@ export function ProjectCard({ project, priority = false, className }) {
   const media = primaryMedia(project)
   const title = (project.title || '').split(':')[0].trim()
   const summary = project.subtitle || project.summary || ''
-  const tag = project.badge?.split(' · ')[0] || project.category || ''
+  const tag = project.badge?.split(' · ')[0] || ''
 
   return (
     <Link
@@ -59,7 +59,7 @@ export function ProjectCard({ project, priority = false, className }) {
         <div className="mt-auto flex items-center justify-between gap-2 pt-4 font-mono text-[10px] text-mute">
           <span className="line-clamp-1">{tag}</span>
           <span className="shrink-0 font-display text-sm font-semibold text-accent transition group-hover:translate-x-0.5">
-            view -&gt;
+            View project <span aria-hidden="true">-&gt;</span>
           </span>
         </div>
       </div>
