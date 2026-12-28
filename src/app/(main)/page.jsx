@@ -19,9 +19,9 @@ export const metadata = {
 
 const stats = [
   { value: '1,300+', label: 'Flow Arch downloads' },
-  { value: '2,000+', label: 'Monthly IsMyTripSafe users' },
-  { value: '1st', label: 'Hack the North 2026, Dominion track' },
-  { value: 'Bronze', label: 'Canada-Wide Science Fair' },
+  { value: '2,000+', label: 'IsMyTripSafe users a month' },
+  { value: '1st', label: 'Hack the North 2026, Dominion Dynamics track' },
+  { value: 'Bronze', label: 'Canada-Wide Science Fair 2024' },
 ]
 
 function NoteCard({ log }) {
@@ -66,7 +66,7 @@ function NoteCard({ log }) {
           {log.title}
         </h3>
         <p className="mt-auto pt-4 font-display text-sm font-semibold text-accent transition group-hover:translate-x-0.5">
-          read write-up -&gt;
+          Read the write-up <span aria-hidden="true">-&gt;</span>
         </p>
       </div>
     </Link>
@@ -74,10 +74,9 @@ function NoteCard({ log }) {
 }
 
 export default function Home() {
-  const projects = [...getFeaturedProjects()].sort((a, b) => {
-    const diff = parseInt(b.year, 10) - parseInt(a.year, 10)
-    return diff !== 0 ? diff : 0
-  })
+  const projects = [...getFeaturedProjects()].sort(
+    (a, b) => parseInt(b.year, 10) - parseInt(a.year, 10),
+  )
   const allProjectCount = getAllProjects().length
   const logs = getAllLogs()
     .filter((log) => primaryMedia(log))
@@ -94,7 +93,7 @@ export default function Home() {
             <h1
               className="intro mt-4"
               style={{ animationDelay: '40ms' }}
-              aria-label="Malek Hammoud, Product Systems Engineer"
+              aria-label="Malek Hammoud"
             >
               <TtyText
                 text={'MALEK\nHAMMOUD'}
@@ -102,15 +101,15 @@ export default function Home() {
               />
             </h1>
             <p className="mt-4 font-mono text-xs text-mute">
-              Product Systems Engineer / Hamilton, Ontario
+              {siteConfig.tagline} / {siteConfig.location}
             </p>
             <p className="intro display-wide mt-4 max-w-[16ch] font-display text-[clamp(2.4rem,4.2vw,3.75rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
               I build software that has to work.
             </p>
             <p className="intro mt-5 max-w-[48ch] text-lg leading-relaxed text-ink">
               A Linux distribution that enforces focus. A rover that finds weeds
-              and sprays only those. A travel-safety site 2,000 people use each
-              month to decide where to go. I make models, data, interfaces and
+              and sprays only those. A travel-safety site 2,000+ people use each
+              month to decide where to go. I make models, data, interfaces, and
               hardware work as one system.
             </p>
             <p className="intro mt-5 flex max-w-[48ch] items-start gap-2.5 text-[15px] leading-relaxed text-mute">
@@ -129,7 +128,9 @@ export default function Home() {
               </span>
             </p>
             <div className="intro mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <Button href="#work">See the work ↓</Button>
+              <Button href="#work">
+                See the work <span aria-hidden="true">↓</span>
+              </Button>
               <a
                 href={siteConfig.resumeUrl}
                 target="_blank"
@@ -154,18 +155,15 @@ export default function Home() {
       </Container>
 
       <Container>
-        <section aria-label="Proof" className="border-y border-rule py-7 sm:py-8">
+        <section aria-label="Highlights" className="border-y border-rule py-7 sm:py-8">
           <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label} className="min-w-0">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="display-wide block font-display text-3xl font-bold leading-none tracking-tight text-ink sm:text-4xl">
-                    {stat.value}
-                  </span>
-                  <span className="mt-2 block font-mono text-[11px] leading-relaxed text-mute">
-                    {stat.label}
-                  </span>
+              <div key={stat.label} className="flex min-w-0 flex-col-reverse">
+                <dt className="mt-2 font-mono text-[11px] leading-relaxed text-mute">
+                  {stat.label}
+                </dt>
+                <dd className="display-wide font-display text-3xl font-bold leading-none tracking-tight text-ink sm:text-4xl">
+                  {stat.value}
                 </dd>
               </div>
             ))}
@@ -191,7 +189,8 @@ export default function Home() {
               href="/projects"
               className="undraw shrink-0 font-display text-sm font-semibold text-accent"
             >
-              All {allProjectCount} projects -&gt;
+              All {allProjectCount} projects{' '}
+              <span aria-hidden="true">-&gt;</span>
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -213,14 +212,14 @@ export default function Home() {
               <MaterializeMedia
                 kind="image"
                 src="/images/portrait.webp"
-                alt="Headshot portrait of Malek Hammoud"
+                alt="Portrait of Malek Hammoud"
                 loading="lazy"
                 wrapperClassName="h-full w-full align-top"
                 className="block h-full w-full object-cover"
               />
             </div>
             <figcaption className="px-1 pb-1 pt-2 font-mono text-[10px] text-mute">
-              Malek Hammoud / Product Systems Engineer
+              {siteConfig.name} / {siteConfig.location}
             </figcaption>
           </figure>
           <div className="min-w-0">
@@ -229,24 +228,25 @@ export default function Home() {
             </p>
             <h2 className="mt-3">
               <TtyText
-                text={'COMPLEX SYSTEMS,\nMADE LEGIBLE.'}
-                className="w-full max-w-[20rem] text-ink sm:max-w-[24rem]"
+                text={'ABOUT\nME.'}
+                className="w-full max-w-[9.5rem] text-ink sm:max-w-[11rem]"
               />
             </h2>
             <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-ink">
               I&apos;m Malek, a first-year computer science student at McMaster. Right
-              now I&apos;m maintaining Flow Arch, building GEO systems for
-              clients, running LLMs on my own hardware so data stays local, and
-              writing up the hard parts. My first computer was a Chromebook
+              now I&apos;m maintaining Flow Arch, building{' '}
+              <Link href="/geo" className="undraw">
+                GEO
+              </Link>{' '}
+              (generative engine optimization) systems for clients, running LLMs
+              on my own hardware so data stays local, and writing up the hard
+              parts. My first computer was a Chromebook
               that wouldn&apos;t let me install Python. Getting around that led
               me to Linux, and to a habit of building the thing I need.
             </p>
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-display text-sm font-semibold">
               <Link href="/about" className="undraw text-accent">
-                More about me -&gt;
-              </Link>
-              <Link href="/resume" className="undraw text-ink">
-                Résumé -&gt;
+                More about me <span aria-hidden="true">-&gt;</span>
               </Link>
             </div>
           </div>
@@ -271,7 +271,7 @@ export default function Home() {
               href="/logs"
               className="undraw shrink-0 font-display text-sm font-semibold text-accent"
             >
-              All notes -&gt;
+              All notes <span aria-hidden="true">-&gt;</span>
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -290,13 +290,13 @@ export default function Home() {
             </p>
             <h2 className="mt-3">
               <TtyText
-                text={'HAVE SOMETHING\nTHAT HAS TO WORK?'}
-                className="w-full max-w-[20rem] text-surface sm:max-w-[24rem]"
+                text={'GET IN\nTOUCH.'}
+                className="w-full max-w-[11rem] text-surface sm:max-w-[13rem]"
               />
             </h2>
             <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-surface/80">
-              A project, a role, or a question about something I built. Tell me a
-              bit and I&apos;ll reply within a working day.
+              A project, a role, or a question about something I built. Tell me
+              a bit and I&apos;ll reply within a working day.
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
