@@ -59,11 +59,12 @@ export default function Meet() {
           </aside>
 
           <section aria-label="Booking calendar">
-            <div className="plate overflow-hidden rounded border border-deep-rule bg-deep">
+            <div className="overflow-hidden rounded border border-rule bg-white">
               <iframe
                 src={siteConfig.bookingUrl}
                 title="Book a 15-minute call with Malek Hammoud"
-                className="block h-[720px] w-full border-0 sm:h-[780px]"
+                className="block h-[720px] w-full border-0 bg-white sm:h-[780px]"
+                style={{ colorScheme: 'light' }}
                 loading="lazy"
               />
             </div>
