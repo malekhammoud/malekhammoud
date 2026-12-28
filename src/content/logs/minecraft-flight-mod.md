@@ -18,17 +18,22 @@ tags:
 featured: false
 relatedProject: minecraft-flight-mod
 media:
-  - type: image
-    src: /images/projects/plane.gif
-    width: 800
-    height: 450
+  - type: video
+    poster: /videos/plane.poster.jpg
+    sources:
+      - src: /videos/plane.mp4
+        type: video/mp4
+    ratio: 'aspect-[16/9]'
     alt: PlaneCraft gameplay, crafting the plane and then flying it with a HUD showing speed, takeoff, and stall values
     caption: >-
       Crafting the plane, then flying it. The HUD shows speed against the 0.75
       takeoff and 0.60 stall thresholds.
 thumb:
-  type: image
-  src: /images/projects/plane.gif
+  type: video
+  poster: /videos/plane.poster.jpg
+  sources:
+    - src: /videos/plane.mp4
+      type: video/mp4
   alt: PlaneCraft gameplay in Minecraft
 ---
 ## Physics in a voxel world

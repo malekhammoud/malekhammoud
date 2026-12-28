@@ -33,8 +33,13 @@ media:
     alt: Diagram of three satellites whose ranges intersect at one location on Earth
     caption: GPS position from satellite ranges. On this build it held about 1 metre in loiter.
 thumb:
-  type: image
-  src: /images/projects/drone.gif
+  type: video
+  poster: /videos/drone.poster.jpg
+  sources:
+    - src: /videos/drone.webm
+      type: video/webm
+    - src: /videos/drone.mp4
+      type: video/mp4
   alt: The F450 drone in flight
 ---
 ## Dividing the work

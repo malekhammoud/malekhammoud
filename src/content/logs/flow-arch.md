@@ -31,15 +31,7 @@ media:
       - src: /videos/flowarch.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: >-
-      A Flow Arch session: the Hyprland desktop with the focus overlays
-      running.
-  - type: image
-    src: /images/projects/flowarch.gif
-    width: 800
-    height: 450
-    alt: Animated Flow Arch desktop running a focus session
-    caption: A focus session in progress. The system idles at about 380 MB of RAM.
+    caption: Flow Arch branding video.
 thumb:
   type: image
   src: /videos/flowarch.poster.jpg
