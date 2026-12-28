@@ -9,7 +9,7 @@ import { startHereLogs } from '@/lib/site'
 export const metadata = {
   title: 'Logs',
   description:
-    'Build notes by Malek Hammoud on robotics, drones, computer vision, Linux, and running AI locally.',
+    'Build logs by Malek Hammoud on robotics, drones, computer vision, Linux, and running AI locally.',
   alternates: { canonical: '/logs' },
 }
 
@@ -27,11 +27,11 @@ export default function LogsCatalog() {
     <Container>
       <header className="max-w-[62ch] pb-12 pt-14 sm:pb-16 sm:pt-20">
         <p className="mb-4 text-xs text-mute">
-          <span className="text-accent">$</span> ls notes/
+          <span className="text-accent">$</span> ls logs/
         </p>
         <h1 className="mt-3">
           <TtyText
-            text={'NOTES ON\nTHE HARD PARTS.'}
+            text={'LOGS ON\nTHE HARD PARTS.'}
             className="w-full max-w-[19rem] text-ink sm:max-w-[23rem]"
           />
         </h1>

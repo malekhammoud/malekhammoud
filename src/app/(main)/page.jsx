@@ -258,11 +258,11 @@ export default function Home() {
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] text-mute">
-                <span className="text-accent">$</span> ls notes/
+                <span className="text-accent">$</span> ls logs/
               </p>
               <h2 className="mt-3">
                 <TtyText
-                  text={'NOTES ON\nTHE HARD PARTS.'}
+                  text={'LOGS ON\nTHE HARD PARTS.'}
                   className="w-full max-w-[19rem] text-ink sm:max-w-[22rem]"
                 />
               </h2>
@@ -271,7 +271,7 @@ export default function Home() {
               href="/logs"
               className="undraw shrink-0 font-display text-sm font-semibold text-accent"
             >
-              All notes <span aria-hidden="true">-&gt;</span>
+              All logs <span aria-hidden="true">-&gt;</span>
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

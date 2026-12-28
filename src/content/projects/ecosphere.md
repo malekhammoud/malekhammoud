@@ -1,5 +1,4 @@
 ---
-# TODO(confirm): which part of EcoSphere did Malek build on the team of four?
 # TODO(confirm): which data APIs were used? Stack says NASA/NOAA/USGS/IUCN, older copy also named eBird and GBIF.
 slug: ecosphere
 title: 'EcoSphere: Wildlife Conservation Dashboard'
@@ -60,6 +59,8 @@ caseStudyText:
     for a custom backend. Species recognition and real-time messaging both had
     to come from existing platforms.
   whatIBuilt: >-
+    My part: I was a core developer on the app (my commits are on GitHub).
+
     A Vite and React dashboard. Species identification sends an uploaded photo
     to Google Gemini and adds conservation-status context from public
     biodiversity data. A SendBird chat (create and list channels, add and

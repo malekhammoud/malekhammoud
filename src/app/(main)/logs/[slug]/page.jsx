@@ -89,7 +89,7 @@ export default async function LogDetailPage(props) {
             href="/logs"
             className="font-display text-sm font-semibold text-mute transition hover:text-accent"
           >
-            &lt;- all notes
+            &lt;- all logs
           </Link>
         </nav>
 

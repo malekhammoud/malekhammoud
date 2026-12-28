@@ -1,6 +1,5 @@
 ---
 # TODO(confirm): was the event or only the app launch cancelled?
-# TODO(confirm): the copy mentions "the team". Who built it with Malek, and which part was his?
 slug: ontario-deca
 title: 'Ontario DECA: Delegate Companion App'
 subtitle: An Expo companion app for delegates at the Ontario DECA provincial competition.
@@ -57,7 +56,7 @@ caseStudyText:
     Cell service in a convention centre is unreliable, so schedules and venue
     maps had to work offline. Sign-in had to be quick, and the map couldn't
     depend on a signal, or delegates would delete the app. Every feature also
-    had to fit Expo Router's file-based tabs so the team could ship without
+    had to fit Expo Router's file-based tabs so I could ship without
     custom build config.
   whatIBuilt: >-
     An Expo app split into (auth) and (tabs) route groups. Clerk handles
@@ -70,7 +69,7 @@ caseStudyText:
 
 
     AsyncStorage caches schedule and map data so the core works with no signal.
-    A development Node server and a PostgreSQL-backed version let the team build
+    A development Node server and a PostgreSQL-backed version let me build
     against the event API.
   outcome: >-
     A feature-complete companion app for Ontario DECA Provincials. The launch

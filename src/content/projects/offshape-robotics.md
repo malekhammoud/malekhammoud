@@ -1,5 +1,4 @@
 ---
-# TODO(confirm): Malek co-created this site. Who with, and which part was his?
 # TODO(confirm): which competition season(s) did the site serve?
 slug: offshape-robotics
 title: 'OffShape Robotics: Team Website'
@@ -56,6 +55,8 @@ caseStudyText:
     that a future leadership team, not the original developers, could keep the
     site alive.
   whatIBuilt: >-
+    I built the site for the team.
+
     A SvelteKit site with a custom responsive design, one route each for About,
     History, Sponsors, and Contact, and a Tailwind and Flowbite component layer.
     SvelteKit pre-renders the pages as static HTML, so the site loads quickly on

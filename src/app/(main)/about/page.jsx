@@ -69,7 +69,7 @@ const chapters = [
   {
     year: '2024–2026',
     heading: 'Making software people run.',
-    body: 'Two full-stack internships before university, then a run as technical co-founder of Outley.ai, an autonomous go-to-market agent. We shut it down in September 2026 with no customers. At Hack the 6ix, Basil Home AI, a smart fridge running QNX on a Raspberry Pi, won Deloitte’s Best Use of AI for Green. At Hack the North we made the top 32 of 250+ teams in 2025 and won the Dominion Dynamics track in 2026. Since then I’ve focused on things built to keep running: IsMyTripSafe, a travel-safety site with over 2,000 monthly users (Oct 2026), and 22 automated scrapers on Apify.',
+    body: 'Two full-stack internships before university, then a run as technical co-founder of Outley.ai, an autonomous go-to-market agent. We shut it down in September 2026 with no customers. At Hack the 6ix, Basil Home AI, a smart fridge running QNX on a Raspberry Pi, won Deloitte’s Best Use of AI for Green. At Hack the North we made the top 32 of 250+ teams in 2025 and won the Dominion Dynamics track in 2026. Since then I’ve focused on things built to keep running: IsMyTripSafe, a travel-safety site with over 2,000 monthly users (Oct 2026).',
   },
   {
     year: '2025–2026',

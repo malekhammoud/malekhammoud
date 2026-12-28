@@ -33,7 +33,7 @@ const SOURCES = [
     id: 'flowarch',
     label: 'Flow Arch',
     src: '/videos/flowarch.poster.jpg',
-    alt: 'Flow Arch desktop session',
+    alt: 'Flow Arch branding video still',
   },
   {
     id: 'hackthe6ix',

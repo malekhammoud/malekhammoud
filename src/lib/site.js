@@ -56,7 +56,7 @@ export const buildLog = [
     image: {
       src: '/videos/flowarch.poster.jpg',
       video: '/videos/flowarch',
-      alt: 'Flow Arch Hyprland desktop session',
+      alt: 'Flow Arch branding video still',
     },
   },
   {

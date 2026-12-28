@@ -1,4 +1,3 @@
-// TODO(confirm): confirm "Three hackathon awards" wording (vs "Three hackathon wins").
 export const profile =
   'Product Systems Engineer. I make sensors, models, and services work as one system, and ship them end to end: autonomy and embedded stacks, data pipelines, and production web platforms. Three hackathon awards, a Canada-Wide Science Fair medal, two internships, and a Linux distribution with 1,300+ downloads.'
 
@@ -75,7 +74,7 @@ export const experience = [
     company: 'Outley.ai',
     location: 'Remote',
     title: 'Technical Co-founder & Lead Engineer',
-    dates: 'Ended Sep 2026',
+    dates: 'May 2026 – Sep 2026',
     notes: [
       'Owned architecture, infrastructure, and the production pipeline for an autonomous go-to-market agent (buyer identification, outreach, video-ad creative, meeting booking), including a self-hosted LLM inference stack (MLX-LM behind a custom Python router with auth, model management, and crash recovery).',
       'Built the outbound layer: multi-tenant Smartlead integration, self-hosted SMTP verification (Reacher) across multi-IP hosting, and DKIM-authenticated mailbox provisioning.',

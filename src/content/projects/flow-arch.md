@@ -33,12 +33,11 @@ media:
         type: video/mp4
     ratio: 'aspect-[16/9]'
     caption: >-
-      A Flow Arch session on Hyprland with intention prompts and session
-      management.
+      Flow Arch branding video.
 thumb:
   type: image
   src: /videos/flowarch.poster.jpg
-  alt: Flow Arch desktop
+  alt: Flow Arch branding video still
 stack:
   - Arch Linux / archiso
   - Hyprland (Wayland)
