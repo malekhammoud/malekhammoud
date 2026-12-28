@@ -1,25 +1,27 @@
 ---
+# TODO(confirm): which TVSEF 2023 award (category, placing)?
+# TODO(confirm): solo or team?
 slug: maze-solving-robot
-title: Maze-Solving Autonomous Robot Car
-subtitle: Graph-theory driven autonomous maze navigation on a Raspberry Pi Pico.
+title: 'Maze Robot: Autonomous Maze-Solving Car'
+subtitle: A Raspberry Pi Pico car that maps and solves a maze it has never seen.
 summary: >-
-  An award-winning robot car that solves an unknown maze: a Pygame simulation
-  runs a BFS planner and animates the route, while MicroPython on a Pi Pico
-  drives the real car with a self-calibrating grid model and wall-following
-  control. TVSEF 2023 Award Winner.
+  A robot car that solves an unknown maze. A Pygame simulation proves a
+  breadth-first search planner, and MicroPython on a Raspberry Pi Pico drives
+  the real car with wall-following, self-calibration, and a maze map it builds
+  as it goes. Award at TVSEF 2023.
 category: Hardware / Robotics
 year: '2023'
 status: REGIONAL AWARD
 metrics:
-  - label: Award
-    value: TVSEF 2023 Award
   - label: Algorithm
-    value: BFS + Wall Following
+    value: BFS + wall following
   - label: Microcontroller
     value: Raspberry Pi Pico
   - label: Simulation
     value: Python / Pygame
-badge: TVSEF 2023 Award Winner · Graph Theory
+  - label: Award
+    value: TVSEF 2023
+badge: BFS Maze Solver · TVSEF 2023 Award
 featured: true
 media:
   - type: video
@@ -30,43 +32,44 @@ media:
       - src: /videos/maze.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: >-
-      Autonomous maze navigation testing obstacle avoidance and wall-following
-      algorithms.
+    caption: The car wall-following through a test maze.
 thumb:
   type: image
   src: /videos/maze.poster.jpg
+  alt: Maze-solving robot car
 stack:
   - Raspberry Pi Pico
   - MicroPython
-  - BFS Pathfinding
-  - Ultrasonic / IR Sensors
-  - PWM Motor Control
+  - Python / Pygame
+  - BFS pathfinding
+  - Ultrasonic / IR sensors
+  - PWM motor control
 links:
-  - label: GitHub Repository
+  - label: GitHub
     href: 'https://github.com/malekhammoud/Real-World-Graph-Theory-Simulation'
 caseStudyText:
   problem: >-
-    Navigate a maze you've never seen with no GPS and no LiDAR. The car has to
-    walk the walls, remember every cell it maps, and recover from dead ends,
-    all with cheap binary sensors and a microcontroller.
+    Get through a maze you've never seen with no GPS and no LiDAR. The car has
+    to follow the walls, remember every cell it maps, and recover from dead
+    ends, using cheap sensors and a microcontroller.
   constraint: >-
-    The Pi Pico reads forward/left/right/down from distance sensors that bounce
-    unpredictably off angles. Its motors have no encoders, so the car can't
-    trust odometry: it must calibrate how far it rolls and infer its position
-    cell-by-cell from sensor events, not from wheel counts.
+    The Pi Pico reads forward, left, right, and down distance sensors that
+    bounce unpredictably off angled surfaces. The motors have no encoders, so
+    the car can't trust odometry: it has to calibrate how far it rolls and work
+    out its position cell by cell from sensor events.
   whatIBuilt: >-
-    The project proves the graph algorithm before the hardware. In Pygame, a
-    simulation loads a maze from a text file, runs a breadth-first search from
-    start to goal, and animates the path (stack overlays, visited nodes) over a
-    grid. On the real Pi Pico, MicroPython runs the same idea in three acts: a
-    calibration step measures how long 447 mm of travel takes to derive a
-    block-timing constant, a wall-follow loop drives the maze with the four
-    sensors and a dead-end recovery (buzz and reverse), and a mapping routine
-    builds the collected maze dynamically in memory, growing its grid as the car
-    enters new rows/columns.
+    The algorithm is proven in simulation first. A Pygame program loads a maze
+    from a text file, runs a breadth-first search from start to goal, and
+    animates the path over a grid, with visited nodes and stack overlays.
+
+
+    On the Pi Pico, MicroPython runs the same idea in three parts. A
+    calibration step times 447 mm of travel to get a per-cell timing constant.
+    A wall-following loop drives the maze with the four sensors and recovers
+    from dead ends (buzz, then reverse). A mapping routine builds the maze in
+    memory, growing the grid as the car enters new rows and columns.
   outcome: >-
-    Demonstrated autonomous exploration, dead-end recovery, and solved-maze
-    traversal on physical hardware, backed by a simulation that proved the
-    algorithm, winning a TVSEF 2023 regional science fair award.
+    Autonomous exploration, dead-end recovery, and solved-maze runs on real
+    hardware, backed by a simulation that proved the algorithm first. It won an
+    award at TVSEF 2023.
 ---

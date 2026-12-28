@@ -13,11 +13,16 @@ export const metadata = {
 export const dynamic = 'force-static'
 
 export default function ProjectsCatalog() {
+  // Newest year first; within a year, featured work first, then by title, so
+  // the order never depends on the order files come off the disk.
   const projects = [...getAllProjects()].sort((a, b) => {
-    const yearDiff = parseInt(b.year) - parseInt(a.year)
+    const yearDiff = parseInt(b.year, 10) - parseInt(a.year, 10)
     if (yearDiff !== 0) return yearDiff
-    return 0
+    if (Boolean(a.featured) !== Boolean(b.featured)) return a.featured ? -1 : 1
+    return String(a.title).localeCompare(String(b.title))
   })
+  const newest = projects[0]?.year
+  const oldest = projects[projects.length - 1]?.year
 
   return (
     <Container>
@@ -34,12 +39,14 @@ export default function ProjectsCatalog() {
         <p className="mt-5 text-lg leading-relaxed text-mute">
           The full list, from the maze-solving robot and Java games I started
           with in high school to a weed-spraying robot, a Linux distribution,
-          and a travel-safety platform. Each one has a case study with the
-          trade-offs and the code.
+          and a travel-safety platform. Each one has a short case study: the
+          problem, the constraint, what I built, and how it turned out.
         </p>
-        <p className="mt-5 font-mono text-xs text-mute">
-          {projects.length} projects / {projects[projects.length - 1].year}–{projects[0].year}
-        </p>
+        {projects.length > 0 && (
+          <p className="mt-5 font-mono text-xs text-mute">
+            {projects.length} projects / {oldest}–{newest}
+          </p>
+        )}
       </header>
 
       <div className="grid gap-4 pb-20 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">

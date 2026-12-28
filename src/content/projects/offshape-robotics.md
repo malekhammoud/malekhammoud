@@ -1,24 +1,25 @@
 ---
+# TODO(confirm): Malek co-created this site. Who with, and which part was his?
+# TODO(confirm): which competition season(s) did the site serve?
 slug: offshape-robotics
-title: OffShape Competitive Robotics Website
+title: 'OffShape Robotics: Team Website'
 subtitle: The website for the OffShape high school robotics team, built in SvelteKit.
 summary: >-
-  Co-created the OffShape team site in SvelteKit: pre-rendered pages for
-  history, about, sponsors, and contact, with a custom design and a page
-  structure future team members can update. Served as the team's professional
-  web presence through the season.
+  A SvelteKit site for the OffShape high school robotics team: pre-rendered
+  About, History, Sponsors, and Contact pages, a custom design, and a structure
+  future team members can update. The team's web presence through the season.
 category: Full-Stack / Web
 year: '2024'
 status: PRODUCTION
 metrics:
-  - label: Team
+  - label: Client
     value: OffShape Robotics
-  - label: Framework
-    value: SvelteKit
-  - label: Deploy
-    value: Vercel
   - label: Pages
-    value: History · About · Sponsors
+    value: About · History · Sponsors · Contact
+  - label: Rendering
+    value: Pre-rendered static
+  - label: Hosting
+    value: Vercel
 badge: Robotics Team Website
 featured: false
 media:
@@ -30,37 +31,37 @@ media:
       - src: /videos/offshape.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: OffShape robotics team website showcase.
+    caption: A walkthrough of the OffShape team website.
 thumb:
   type: image
   src: /videos/offshape.poster.jpg
-  alt: OffShape Robotics Website
+  alt: OffShape Robotics website
 stack:
   - SvelteKit
   - JavaScript
-  - Tailwind / Flowbite
+  - Tailwind CSS / Flowbite
   - Vercel
 links:
   - label: Team Website
     href: 'https://offshape.vercel.app/'
 caseStudyText:
   problem: >-
-    A high school robotics team needs a professional web presence to attract
-    corporate sponsors and present robot CAD and match history, but most team
-    sites are hand-HTMled folders nobody can maintain, which die the season
-    after they're built.
+    A high school robotics team needs a credible website to attract sponsors
+    and show its robots and competition history. Most team sites are folders of
+    hand-written HTML that nobody can maintain, and they die the season after
+    they're built.
   constraint: >-
-    The money-relevant pages (who we are, competition history, sponsors,
-    contact) had to be fast to load in a sponsor call and trivially editable
-    so a future leadership team, not the original dev, could keep it alive.
+    The pages sponsors look at (who we are, competition history, sponsors,
+    contact) had to load fast during a sponsor call and be easy enough to edit
+    that a future leadership team, not the original developers, could keep the
+    site alive.
   whatIBuilt: >-
-    A SvelteKit site with a custom responsive design, structured routes for
-    About, History, Sponsors, and Contact, and a Tailwind/Flowbite component
-    layer. Because SvelteKit pre-renders pages as static HTML, the site loads
-    quickly at a venue and survives a weak connection; the route-per-page
-    structure means updating the team season is editing a .svelte file, not
-    rebuilding a template. Deployed continuously to Vercel.
+    A SvelteKit site with a custom responsive design, one route each for About,
+    History, Sponsors, and Contact, and a Tailwind and Flowbite component layer.
+    SvelteKit pre-renders the pages as static HTML, so the site loads quickly on
+    a weak venue connection, and updating a season means editing one .svelte
+    file, not rebuilding a template. Deployed to Vercel on every push.
   outcome: >-
-    The team's official website through the competition season: fast to load,
-    easy to update.
+    The team's official website through the competition season, fast to load
+    and easy to update.
 ---

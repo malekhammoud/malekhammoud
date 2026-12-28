@@ -1,28 +1,28 @@
 ---
+# TODO(confirm): Malek's role at Basil after the hackathon (founder, co-founder, contributor?).
 slug: basil-home-ai
-title: 'Basil Home AI: Smart Refrigerator Inventory Engine'
+title: 'Basil Home AI: Smart Fridge Inventory'
 subtitle: >-
-  QNX RTOS + Raspberry Pi camera, custom YOLOv5 grocery model, FastAPI
-  inventory, Gemini recipes.
+  A Raspberry Pi camera on QNX that spots groceries and suggests recipes for
+  whatever expires first.
 summary: >-
-  Built as FridgeMind at Hack the 6ix 2025 with a team of four: a QNX-RTOS
-  Raspberry Pi fridge node, a custom YOLOv5 grocery detector, a FastAPI
-  inventory backend that ranks food by expiry, and Gemini-generated zero-waste
-  recipes. Won Deloitte's Best Use of AI for Green. Later grew into the Basil
-  kitchen assistant.
-category: Hardware / Robotics
+  Built as FridgeMind by a team of four at Hack the 6ix 2025: a QNX Raspberry Pi
+  camera node, a custom YOLOv5 grocery detector, a FastAPI inventory that ranks
+  food by expiry, and Gemini recipes. Won Deloitte's Best Use of AI for Green.
+  Later grew into Basil.
+category: Hardware / AI
 year: '2025'
 status: HACKATHON WINNER
 metrics:
-  - label: Accolade
-    value: Hack the 6ix Winner
-  - label: Sponsor Award
-    value: Deloitte Green AI
-  - label: OS Kernel
+  - label: Team
+    value: 4 people, ~36 h
+  - label: OS
     value: QNX RTOS
   - label: Vision
     value: Custom YOLOv5
-badge: Hack the 6ix Winner · Deloitte Best Use of AI for Green
+  - label: Award
+    value: Deloitte Best Use of AI for Green
+badge: Hack the 6ix 2025 · Deloitte Best Use of AI for Green
 featured: true
 media:
   - type: video
@@ -33,9 +33,7 @@ media:
       - src: /videos/basil.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: >
-      The Basil Home AI camera pipeline detecting grocery inventory in real
-      time.
+    caption: The fridge camera pipeline detecting groceries in real time.
 thumb:
   type: image
   src: /videos/basil.poster.jpg
@@ -45,42 +43,44 @@ stack:
   - Raspberry Pi
   - Python
   - YOLOv5
-  - Gemini API
   - FastAPI
+  - Gemini API
   - React Native (Expo)
+  - AssemblyAI
 links:
-  - label: Company Website
+  - label: Basil Website
     href: 'https://basilhome.ca/'
-  - label: Devpost Submission
+  - label: Devpost
     href: 'https://devpost.com/software/fridge-mind'
   - label: Technical Log
     href: /logs/basil-home-ai
 caseStudyText:
   problem: >-
-    Household food waste is a visibility problem: groceries get pushed to the
-    back of the fridge, forgotten, and expire before anyone cooks them, and a
-    smart-fridge retrofit usually means a $2,500+ appliance, not a cheap add-on.
-    The people who waste the most (overworked families, seniors) can't justify
-    that upgrade.
+    Household food waste is a visibility problem. Groceries get pushed to the
+    back of the fridge and expire before anyone cooks them. A smart fridge
+    usually means a $2,500+ appliance, and the households that waste the most
+    (overworked families, seniors) can't justify one. Our pitch used national
+    figures: 58% of Canadian food wasted, $1,300+ a year per household.
   constraint: >-
     Capturing images inside a fridge needs an OS that starts fast and runs
     camera work on a predictable schedule; desktop Linux boots slowly and
-    stutters. And the challenge for a team of four with different stacks:
-    camera node, vision model, backend, and a mobile app the group barely knew
-    all had to integrate in roughly 36 hours.
+    stutters. And four people with different stacks had about 36 hours to join a
+    camera node, a vision model, a backend, and a mobile app in a framework most
+    of us barely knew.
   whatIBuilt: >-
-    I configured BlackBerry QNX RTOS on a Raspberry Pi as the fridge brain,
-    standing up networking + a lightweight server so the camera streamed out of
-    the appliance in real time. The team trained a custom YOLOv5 model on 300+
-    hand-curated food images; the CV script (torch.hub, ~0.8 conf) counted
-    grocery classes per frame. A FastAPI backend owned inventory state and
-    tagged how soon each item expires, splitting the fridge into USE-TODAY /
-    THIS-WEEK / LATER buckets. Gemini then drafted recipes from the
-    soonest-expiring items, and an Expo app made the whole
-    thing hands-free with AssemblyAI voice. National data (58% of Canadian food
-    wasted, $1,300+/yr per household) set the stakes in the pitch.
+    My part: I set up BlackBerry QNX RTOS on the Raspberry Pi as the fridge's
+    controller, with networking and a lightweight server so the camera streamed
+    out of the appliance in real time.
+
+
+    The team trained a custom YOLOv5 model on 300+ hand-curated food images, and
+    the vision script (torch.hub, ~0.8 confidence) counted grocery classes per
+    frame. A FastAPI backend held inventory state and tagged how soon each item
+    expires, sorting the fridge into Use Today, This Week, and Later. Gemini
+    drafted recipes from the soonest-expiring items, and an Expo app with
+    AssemblyAI voice made it hands-free.
   outcome: >-
-    Won Deloitte's "Best Use of AI for Green" at Hack the 6ix 2025 with a live
+    Won Deloitte's Best Use of AI for Green at Hack the 6ix 2025 with a live
     demo from fridge camera to inventory to recipes. The same core later became
     Basil's Android app and FastAPI backend.
 ---

@@ -53,10 +53,12 @@ const PIPELINES = {
 const STATUS = {
   PRODUCTION: 'Shipped',
   'HACKATHON WINNER': 'Hackathon winner',
+  'HACKATHON PROJECT': 'Hackathon project',
   'NATIONAL AWARD': 'National award',
   'REGIONAL AWARD': 'Regional award',
   RESEARCH: 'Research / Prototype',
   'OPEN SOURCE': 'Open source',
+  ARCHIVED: 'Archived',
 }
 
 export default async function ProjectDetailPage(props) {
@@ -250,12 +252,14 @@ export default async function ProjectDetailPage(props) {
                       <dd className="mt-0.5 text-ink font-medium">{value}</dd>
                     </div>
                   ))}
-                  <div>
-                    <dt className="text-mute">Stack</dt>
-                    <dd className="mt-1 leading-relaxed text-ink">
-                      {project.stack.join(' / ')}
-                    </dd>
-                  </div>
+                  {project.stack?.length > 0 && (
+                    <div>
+                      <dt className="text-mute">Stack</dt>
+                      <dd className="mt-1 leading-relaxed text-ink">
+                        {project.stack.join(', ')}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </div>
 

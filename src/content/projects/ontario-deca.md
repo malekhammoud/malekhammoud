@@ -1,12 +1,13 @@
 ---
-# TODO(confirm): confirm whether the event or the app launch was cancelled.
+# TODO(confirm): was the event or only the app launch cancelled?
+# TODO(confirm): the copy mentions "the team". Who built it with Malek, and which part was his?
 slug: ontario-deca
-title: Ontario DECA Mobile Application
-subtitle: A full-stack Expo companion for provincial DECA competition delegates.
+title: 'Ontario DECA: Delegate Companion App'
+subtitle: An Expo companion app for delegates at the Ontario DECA provincial competition.
 summary: >-
-  A feature-complete React Native / Expo app for Ontario DECA: Clerk auth,
-  live schedules, venue maps, QR scanner, resources, notifications, and a
-  profile hub, built for Provincials and archived before launch.
+  A React Native (Expo) app for Ontario DECA Provincials with sign-in, event
+  schedules, venue maps, a QR check-in scanner, resources, and notifications.
+  Feature-complete, then archived before launch.
 category: Full-Stack / Mobile
 year: '2025'
 status: ARCHIVED
@@ -16,10 +17,10 @@ metrics:
   - label: Auth
     value: Clerk
   - label: Tabs
-    value: Schedule · Map · Resources · More
-  - label: Extras
-    value: QR + Profile + Offline
-badge: Mobile App · React Native / Expo
+    value: Home · Schedule · Maps · More
+  - label: Offline
+    value: Cached schedules + maps
+badge: Mobile App · Archived Before Launch
 featured: false
 media:
   - type: video
@@ -30,13 +31,11 @@ media:
       - src: /videos/deca.mp4
         type: video/mp4
     ratio: 'aspect-[9/16]'
-    caption: >
-      Ontario DECA mobile application walkthrough showing live schedule and
-      maps.
+    caption: App walkthrough showing the event schedule and venue maps.
 thumb:
   type: image
   src: /videos/deca.poster.jpg
-  alt: Ontario DECA App
+  alt: Ontario DECA app
 stack:
   - React Native
   - Expo / Expo Router
@@ -46,32 +45,34 @@ stack:
   - react-native-maps
   - NativeWind
 links:
-  - label: GitHub Repository
+  - label: GitHub
     href: 'https://github.com/malekhammoud/ontario-deca'
 caseStudyText:
   problem: >-
-    Hundreds of high school delegates at an event the size of Ontario DECA
-    miss schedule changes, can't navigate a huge convention centre, and have to
-    stack 3 apps for QR check-ins, resources, and notifications. The event had
-    no official companion.
+    At an event the size of Ontario DECA, high school delegates miss schedule
+    changes, get lost in a large convention centre, and juggle separate apps for
+    QR check-ins, resources, and notifications. The event had no official
+    companion app.
   constraint: >-
-    Convention-centre cellular is notoriously unreliable, so the core
-    (schedules and venue maps) had to stay usable offline. And delegate
-    friction is the killer: if an account isn't one-tap, or the map needs a
-    signal, the app gets deleted. Every feature also had to live behind Expo
-    Router's file-based tabs so the team could ship without a build config.
+    Cell service in a convention centre is unreliable, so schedules and venue
+    maps had to work offline. Sign-in had to be quick, and the map couldn't
+    depend on a signal, or delegates would delete the app. Every feature also
+    had to fit Expo Router's file-based tabs so the team could ship without
+    custom build config.
   whatIBuilt: >-
-    An Expo (React Native) app structured as (auth) + (tabs). Clerk handles
-    student/adviser signup, sign-in, and password reset. Four tabs drive it:
-    Home (upcoming events, a QR scanner for session check-ins), Schedule
-    (filterable event categories: business, marketing, finance, hospitality),
-    Maps (interactive venue maps via react-native-maps with a web fallback),
-    and More (profile summary, awards schedule, and settings for
-    notifications/appearance/language). AsyncStorage caches schedule/map data
-    so the core survives no-signal zones, and a dev Node server + a
-    PostgreSQL-backed version let the team develop against the event API.
+    An Expo app split into (auth) and (tabs) route groups. Clerk handles
+    student and adviser sign-up, sign-in, and password reset. Four tabs: Home
+    (upcoming events and a QR scanner for session check-ins), Schedule (events
+    filtered by category: business, marketing, finance, hospitality), Maps
+    (interactive venue maps with react-native-maps and a web fallback), and More
+    (profile, awards schedule, and settings for notifications, appearance, and
+    language).
+
+
+    AsyncStorage caches schedule and map data so the core works with no signal.
+    A development Node server and a PostgreSQL-backed version let the team build
+    against the event API.
   outcome: >-
     A feature-complete companion app for Ontario DECA Provincials. The launch
-    was cancelled and the app archived, but it holds up as a reference for
-    large-event Expo builds, from tab routing to offline-first schedules.
+    was cancelled and the app archived before release.
 ---

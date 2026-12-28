@@ -1,38 +1,39 @@
 ---
-# TODO(confirm): name the API used for species/occurrence data, and add what Malek built on this team of four.
+# TODO(confirm): which part of EcoSphere did Malek build on the team of four?
+# TODO(confirm): which data APIs were used? Stack says NASA/NOAA/USGS/IUCN, older copy also named eBird and GBIF.
 slug: ecosphere
-title: 'EcoSphere: Wildlife Conservation Platform'
-subtitle: Species ID, real-time team chat, and forest analytics in one dashboard.
+title: 'EcoSphere: Wildlife Conservation Dashboard'
+subtitle: Species ID, team chat, and forest analytics in one dashboard.
 summary: >-
-  A Vite + React conservation mission-control that unifies three tools
-  conservation teams usually juggle: Gemini-powered species identification,
-  real-time SendBird team chat, and forest/biodiversity analytics over satellite
-  and climate APIs on a Leaflet map. Submitted at SolutionHacks 2025.
+  A React dashboard that puts three tools conservation teams usually juggle on
+  one screen: Gemini species identification from photos, SendBird team chat,
+  and forest and climate analytics on a Leaflet map. Built by a team of four at
+  SolutionHacks 2025.
 category: Full-Stack / AI
 year: '2025'
 status: HACKATHON PROJECT
 metrics:
   - label: Event
     value: SolutionHacks 2025
-  - label: AI Chat
-    value: Gemini Species ID
-  - label: Real-time
-    value: SendBird Channels
-  - label: Maps
+  - label: Species ID
+    value: Gemini (photo upload)
+  - label: Chat
+    value: SendBird
+  - label: Maps / Charts
     value: Leaflet + Recharts
-badge: SolutionHacks 2025 Project
+badge: SolutionHacks 2025 · Conservation Dashboard
 featured: false
 media:
   - type: image
     src: /images/projects/ecosphere.webp
     width: 800
-    height: 450
-    alt: EcoSphere platform interface
-    caption: EcoSphere conservation mission control dashboard.
+    height: 384
+    alt: EcoSphere dashboard with species ID, chat, and forest analytics panels
+    caption: The EcoSphere dashboard.
 thumb:
   type: image
   src: /images/projects/ecosphere.webp
-  alt: EcoSphere platform
+  alt: EcoSphere
 stack:
   - React / Vite
   - TypeScript
@@ -43,32 +44,31 @@ stack:
   - Clerk
   - Tailwind CSS
 links:
-  - label: EcoSphere Website
+  - label: Website
     href: 'https://www.eco-sphere.co/'
   - label: Devpost
     href: 'https://devpost.com/software/ecosphere-your-environmental-intelligence-buddy'
 caseStudyText:
   problem: >-
-    Conservation and field teams juggle fragmented tools: one app for species
-    ID, another for chat, another for satellite/forest data. The people doing
-    the fieldwork lose time stitching context together. EcoSphere exists to
-    merge all three into one screen.
+    Conservation and field teams juggle separate tools: one app for species ID,
+    another for chat, another for satellite and forest data. The people doing
+    fieldwork lose time stitching that context together. EcoSphere puts all
+    three on one screen.
   constraint: >-
-    Built in a single hackathon by a four-person team against several live
-    third-party APIs (Gemini, NASA, NOAA, eBird, IUCN, SendBird) with no time
-    for a hand-rolled backend. Both the species-vision and the real-time
-    messaging had to come from someone else's platform.
+    A four-person team had one hackathon to build against several live
+    third-party APIs (Gemini, NASA, NOAA, eBird, IUCN, SendBird), with no time
+    for a custom backend. Species recognition and real-time messaging both had
+    to come from existing platforms.
   whatIBuilt: >-
-    A Vite + React dashboard. Species identification goes through Google Gemini
-    on photo upload, with conservation/status context from GBIF/eBird-style
-    endpoints.   A SendBird chat
-    (channel create/list, member add/remove, message
-    search) drives real-time team coordination. A forest monitor streams
-    coverage/loss/gain from forest APIs, a climate-alerts panel pulls
-    weather/NOAA data, and an interactive Leaflet map plus Recharts area charts
-    render it all. Clerk handles auth.
+    A Vite and React dashboard. Species identification sends an uploaded photo
+    to Google Gemini and adds conservation-status context from public
+    biodiversity data. A SendBird chat (create and list channels, add and
+    remove members, search messages) handles team coordination. A forest
+    monitor shows coverage, loss, and gain; a climate-alerts panel pulls NOAA
+    weather data; and a Leaflet map with Recharts area charts displays it all.
+    Clerk handles sign-in.
   outcome: >-
-    A working all-in-one conservation platform submitted at SolutionHacks 2025
-    (June 2025): one screen for species ID, live chat, and forest/climate
-    analytics, built on third-party APIs in a weekend.
+    A working conservation dashboard submitted at SolutionHacks 2025 (June
+    2025): species ID, team chat, and forest and climate data on one screen,
+    built in a weekend.
 ---
