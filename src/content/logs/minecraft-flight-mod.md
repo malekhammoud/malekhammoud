@@ -1,47 +1,52 @@
 ---
 slug: minecraft-flight-mod
-title: Engineering a Flight Physics Engine Inside Minecraft
+title: "PlaneCraft: Flight Physics Inside Minecraft's 20-Tick Loop"
 date: '2025-06-10'
-readTime: 6 min read
+readTime: 3 min read
 category: Games / Physics
 description: >-
-  Flight physics as a Fabric mod: a server-side PlaneEntity whose throttle,
-  drag, lift, and stall model runs inside Minecraft's fixed 20-tick simulation,
-  with graded landings and NBT-persisted speed. 1,200+ downloads.
+  A Fabric mod where a plane flies because of its speed, not a flag: throttle,
+  drag, lift, and stall in a few constants that run inside Minecraft's fixed
+  20-tick simulation, plus graded landings and speed that survives a save.
+  1,200+ downloads.
 tags:
   - Java
   - Physics
   - Aerodynamics
   - Minecraft
   - Fabric
+featured: false
 relatedProject: minecraft-flight-mod
 media:
   - type: image
     src: /images/projects/plane.gif
     width: 800
     height: 450
-    alt: Flight mod gameplay
-    caption: Accelerating past takeoff speed to generate sufficient aerodynamic lift.
+    alt: PlaneCraft gameplay, crafting the plane and then flying it with a HUD showing speed, takeoff, and stall values
+    caption: >-
+      Crafting the plane, then flying it. The HUD shows speed against the 0.75
+      takeoff and 0.60 stall thresholds.
 thumb:
   type: image
   src: /images/projects/plane.gif
+  alt: PlaneCraft gameplay in Minecraft
 ---
 ## Physics in a voxel world
 
-Minecraft has no aerodynamics: entities either fall or float, and nothing flies because of its speed. Flight mods usually fake it by toggling vanilla gravity. PlaneCraft was my attempt at flight physics as a Fabric mod: a plane whose behavior falls out of a small set of constants rather than a canned "is flying" flag.
+Minecraft has no aerodynamics: entities fall or float, and nothing flies because of how fast it's going. Flight mods usually fake it by switching vanilla gravity off. PlaneCraft is my attempt at flight physics as a Fabric mod: a plane whose behaviour comes out of a small set of constants instead of a canned "is flying" flag.
 
 It shipped for Minecraft 1.20.2 on Fabric and picked up 1,200+ downloads across Modrinth and CurseForge.
 
-## The constraint nobody tells you about
+## The constraint: 20 ticks per second
 
-Minecraft simulates the world in fixed **20 ticks per second**, not 60. The physics must fit inside a single tick of ~50 ms while leaving room for the rest of world simulation around it. That budget silently forbids a full aerodynamic solver and rewards one scalar you can integrate by hand.
+Minecraft simulates the world at a fixed **20 ticks per second**, not 60. Each tick is a coarse 50 ms step, shared with the rest of the world simulation. That favours a model simple enough to integrate by hand, one tick at a time, over a full aerodynamic solver.
 
 ## The model: one scalar, two thresholds
 
-`PlaneEntity.tick()` runs a speed-state model. Speed is the single source of truth, updated each tick from throttle/drag:
+`PlaneEntity.tick()` runs a speed-state model. Speed is the single source of truth, updated every tick from throttle and drag:
 
-```
-MAX_SPEED         1.8 (units/tick, 20 tps)
+```text
+MAX_SPEED         1.8    (blocks/tick, 20 tps)
 ACCELERATION      0.025  (W)
 BRAKE_FORCE       0.06   (S)
 AIR_DECELERATION  0.008  · GROUND 0.025
@@ -51,34 +56,33 @@ LIFT_COEFFICIENT  0.035  → lift per unit of speed over threshold
 GRAVITY_PULL      0.045  → the plane's own gravity
 ```
 
-Lift isn't a full aero force: in Minecraft air density and wing area are constants, so the one variable that matters is **speed relative to a threshold**: below takeoff speed, nothing; above it, `(speed − TAKEOFF) × LIFT`. Stalling is the mirror image: below stall speed a descent term grows as speed drops, so slow planes sink hard. Two constants capture behavior users feel, with nothing left over to mis-tune.
+Lift isn't a full aerodynamic force. Air density and wing area are constants in Minecraft, so the one variable that matters is **speed relative to a threshold**: below takeoff speed, no lift; above it, `(speed − TAKEOFF) × LIFT`. Stall is the mirror image: below stall speed a descent term grows as speed drops, so slow planes sink hard. Two thresholds capture what players feel, with nothing left over to mis-tune.
 
-The same trick powers ground handling: acceleration is validated against the plane's displacement along its yaw (a dot product), so rolling into a wall never "builds speed" into the brick, which is what keeps it fair online, where the client predicts and the server asserts.
+Ground handling uses a similar check: acceleration is validated against the plane's displacement along its heading (a dot product), so pushing into a wall never builds speed. That also keeps client and server in agreement online, where the client predicts and the server decides.
 
-## Input, issued in the seat
+## Controls
 
-- **W/S** drive throttle/brake into the speed state.
-- **A/D** yaw at 2.8°/tick, direct enough to steer, calm enough to hold a line.
-- **Mouse** sets a target pitch the plane follows by 0.1/tick (clamped ±45°); the interpolation is what makes the nose feel heavy.
+- **W/S** drive throttle and brake.
+- **A/D** yaw at 2.8° per tick: direct enough to steer, calm enough to hold a line.
+- **Mouse** sets a target pitch that the plane eases toward by 0.1 per tick (clamped to ±45°). That easing is what makes the nose feel heavy.
 
-`PlaneItem` is the honest hack: right-click throws a velocity boost with a 20-tick cooldown and 250 durability, while `useOnBlock` spawns the entity and consumes the item in survival.
-
+`PlaneItem` is a deliberate hack: right-click gives a velocity boost with a 20-tick cooldown and 250 durability, while `useOnBlock` spawns the plane and consumes the item in survival.
 
 ## Landing: graded by impact
 
-Fall damage is the mode-ruining bug in any vehicle mod. The entity resets passenger `fallDistance` continuously and mounts players with Slow Falling + Resistance V while airborne, clearing both on dismount and queuing one cancelled-fall entry per player so the transition is never punished. Actual landings are graded by impact Y-velocity:
+Fall damage is the bug that ruins any vehicle mod. The entity resets each passenger's `fallDistance` continuously and gives riders Slow Falling and Resistance V while airborne, clears both on dismount, and queues one cancelled fall per player so getting out is never punished. Landings are graded by vertical impact speed:
 
-```
+```text
 |v_y| < 0.35   → nothing
 0.35–0.55      → soft, no damage
 0.55–1.0       → moderate (×4)
 > 1.0          → hard (extra ×8, cap 10)
 ```
 
-## Speed that survives save-and-load
+## Speed that survives a save
 
-`currentSpeed` is persisted to NBT per entity, so a plane you parked still has its speed when you come back: the small touch that makes it feel like a vehicle instead of a spawn property.
+`currentSpeed` is saved to NBT per entity, so a plane you parked still has its speed when you come back. It's a small touch that makes it feel like a vehicle instead of a spawned prop.
 
 ## What's worth stealing
 
-PlaneCraft's lesson: **pick state that makes the physics legible.** A general aero solver would've been more impressive and less playable. One scalar plus two thresholds made the plane learnable in seconds, debuggable in minutes, and portable across every client the mod shipped to, and it earned its 1,200+ downloads the same way.
+**Pick state that makes the physics legible.** A general aerodynamic solver would have looked more impressive and played worse. One scalar and two thresholds made the plane learnable in seconds and debuggable in minutes.

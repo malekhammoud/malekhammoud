@@ -17,6 +17,29 @@ import { getProjectBySlug } from '@/lib/projects'
 import { logSources } from '@/lib/site'
 import { extractYouTubeId, isYouTubeUrl } from '@/lib/youtube'
 
+/** GitHub-style heading slug so in-article links like `#1-batteries` resolve. */
+function slugify(children) {
+  const text = React.Children.toArray(children)
+    .map((c) => (typeof c === 'string' ? c : c?.props?.children ?? ''))
+    .flat()
+    .join('')
+  return String(text)
+    .toLowerCase()
+    .trim()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .replace(/\s/g, '-')
+}
+
+function heading(Tag) {
+  return function Heading({ children, node, ...props }) {
+    return (
+      <Tag id={slugify(children)} {...props}>
+        {children}
+      </Tag>
+    )
+  }
+}
+
 export async function generateStaticParams() {
   const logs = getAllLogs()
   return logs.map((l) => ({ slug: l.slug }))
@@ -28,7 +51,8 @@ export async function generateMetadata(props) {
   if (!log) return {}
 
   return {
-    title: `${log.title} | Malek Hammoud`,
+    // The (main) layout's title template already appends the site name.
+    title: log.title,
     description: log.description,
     alternates: { canonical: `/logs/${log.slug}` },
     ...socialMetadata({
@@ -160,6 +184,8 @@ export default async function LogDetailPage(props) {
               remarkPlugins={[remarkGfm]}
               rehypePlugins={[rehypeRaw]}
               components={{
+                h2: heading('h2'),
+                h3: heading('h3'),
                 img: ({ src, alt }) => (
                   <MaterializeMedia
                     key={String(src)}

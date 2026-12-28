@@ -4,13 +4,14 @@
 slug: shadow-stalker
 title: 'Shadow Stalker: Finding a Boat in the Arctic With a Drone Fleet'
 date: '2026-09-21'
-readTime: 17 min read
+readTime: 18 min read
 category: Robotics / Autonomy
 description: >-
-  How we reverse-engineered a live Gazebo + ArduPilot Arctic simulation and
-  built a fleet-wide search system (a three-stage vision engine, pixel-to-GPS
-  trigonometry, a pan/tilt tower watch, and a fixed-wing-to-quad handoff) to
-  find a moving vessel without ever touching the simulator's ground truth.
+  At Hack the North, four of us reverse-engineered a live Gazebo and ArduPilot
+  Arctic simulation and built a drone fleet that finds a moving boat without
+  touching the simulator's ground truth: a three-stage vision engine,
+  pixel-to-GPS geometry, a pan/tilt tower watch, and a fixed-wing-to-quad
+  handoff that gets the fix to a 12.4 m median error.
 tags:
   - ArduPilot
   - MAVLink
@@ -29,23 +30,23 @@ media:
 thumb:
   type: image
   src: /images/logs/shadow-stalker/wing-refined-fix.jpg
+  alt: Fixed-wing camera view with a boat detection and a ±13 m error radius
 ---
 > **At a glance.** At Hack the North, we built **Shadow Stalker** for the ArcticSim challenge: a fleet-wide search system that finds a moving vessel in the Bellot Strait, at 72°N. It combines a three-stage vision engine, pixel-to-GPS trigonometry, a pan/tilt tower watch, and a fixed-wing-to-quad handoff. We won the Dominion Dynamics sponsor track.
->
 
 ## The setup
 
 Dominion Dynamics shipped a challenge called **ArcticSim**: drop into a live Arctic simulation at Fort Ross, on the Bellot Strait in Nunavut, and take control of a heterogeneous fleet. A fixed-wing aircraft, a quadcopter, two pan/tilt antenna-tracker masts, a rover, a boat. All running ArduPilot, all speaking MAVLink, all inside Gazebo Classic.
 
->"Your job is to write the shared intelligence that coordinates them: detect, classify, and track a moving target vessel across contested terrain. You're scored live on coverage, collaboration, efficiency, and tracking accuracy."
+> "Your job is to write the shared intelligence that coordinates them: detect, classify, and track a moving target vessel across contested terrain. You're scored live on coverage, collaboration, efficiency, and tracking accuracy."
 
 The team: me on infrastructure and integration, Leonardo Zhou on the vision engine, Ari Khan on trajectory estimation and tactical planning, and Riyan Kassam on the tactical planner with Ari.
 
 ## Recon wins hackathons
 
-The prompt told us to read the README, the `docker-compose.yml`, the `.env.example`, and the source tree. They didn't tell the whole story, so before writing a line of autonomy I cloned the upstream `arctic-sim` repository and measured everything against the running sim. The result was `RECON.md`, and it became the team's source of truth for the rest of the event.
+The prompt told us to read the README, the `docker-compose.yml`, the `.env.example`, and the source tree. Those didn't tell the whole story, so before writing a line of autonomy I cloned the upstream `arctic-sim` repository and measured everything against the running sim. The result was `RECON.md`, and it became the team's source of truth for the rest of the event.
 
-It's tempting to skip this and go straight to the detector. But almost every hour we didn't lose later, we bought in those first few hours.
+It's tempting to skip this and go straight to the detector. But almost every hour we didn't lose later was bought in those first few hours.
 
 **Topology.** A `docker compose` stack on a `10.23.0.0/24` bridge, run locally at `127.0.0.1`. No ROS. Gazebo Classic plus gzweb, plus one ArduPilot SITL instance per vehicle.
 
@@ -56,7 +57,7 @@ It's tempting to skip this and go straight to the detector. But almost every hou
 | tower-1 | `udpout 127.0.0.1:14580` | 4 | `:8630`, 1280×720, 60° HFOV |
 | tower-2 | `udpout 127.0.0.1:14590` | 5 | `:8640`, 1280×720, 60° HFOV |
 
-Two important things to note: The MAVLink endpoints are `udpin` **listeners**; they stay mute until you transmit, so you open `udpout` and send first. And stranger: SITL only steps the simulation while a ground control station is attached. Our connections weren't just reading telemetry, they were what made the physics run. Open a socket and the world moves; close it and it freezes.
+Two things to know. The MAVLink endpoints are `udpin` **listeners**; they stay mute until you transmit, so you open `udpout` and send first. And stranger: SITL only steps the simulation while a ground control station is attached. Our connections weren't just reading telemetry, they were what made the physics run. Open a socket and the world moves; close it and it freezes.
 
 The camera numbers matter too. The slides quoted 640-wide video; the actual sensor SDFs were 960×720 and 1280×720. Field of view is what turns a pixel into a ray, so a 114.6° camera and a 60° camera are very different instruments.
 
@@ -88,7 +89,7 @@ The data contract stayed small and stable (`Pose`, `Frame`, `Detection`, `Batter
 
 ## The pipeline
 
-```
+```text
   tower-1 ──┐  pan/tilt sweep, CV, triangulate
   tower-2 ──┘        │
                      │  tip (lat, lon, sigma)
@@ -108,7 +109,7 @@ A pixel is not a point; it's a direction. To geolocate it you cast a ray from th
 
 From resolution and field of view, the pinhole intrinsics are:
 
-```
+```text
 fx = (width  / 2) / tan(HFOV / 2)
 fy = (height / 2) / tan(VFOV / 2)
 cx = width / 2      cy = height / 2
@@ -116,21 +117,21 @@ cx = width / 2      cy = height / 2
 
 A pixel `(u, v)` becomes a camera-frame direction (x right, y down, z forward), then a fixed axis remap into the body frame, because the optical axis points out the nose:
 
-```
+```text
 d_cam         = [ (u - cx) / fx, (v - cy) / fy, 1 ]
 R_cam_to_body = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]
 ```
 
 Then the fixed mount pitch and the airframe attitude. Body is forward-right-down, NED is north-east-down, and MAVLink's `ATTITUDE` uses exactly the signs we need, so `yaw`, `pitch`, `roll` go straight in:
 
-```
+```text
 d_body = Ry(gimbal_pitch) @ d_cam
 d_ned  = Rz(yaw) @ Ry(pitch) @ Rx(roll) @ d_body
 ```
 
 Intersect with flat ground at height `h` below the camera:
 
-```
+```text
 dz = d_ned.z
 if dz <= 0: no hit (at or above the horizon)
 t = h / dz
@@ -152,11 +153,11 @@ There's a term the simulator never tells you: the camera's fixed downward tilt. 
 
 At shallow depression, that angle is everything. Ground-range sensitivity to depression is:
 
-```
+```text
 dr/dδ = −h / sin²δ
 ```
 
-At 45° down, a degree of error moves the fix by roughly `h`, negligible. At the glider's typical 8°, it moves it by tens of metres. That `sin²δ` denominator is why the entire error budget lives at the bottom of the frame.
+At 45° down, a degree of error moves the fix by only a few percent of `h`. At the glider's typical 8°, it moves it by tens of metres. That `sin²δ` denominator is why the entire error budget lives at the bottom of the frame.
 
 We validated against ground truth over a 300-frame follow-ship run. At the SDF value of −8.021°, the median error was **79 m**. Searching one degree of mount pitch on half the frames and confirming on the other half put the optimum at **−8.50°**, dropping the median to **38 m**. A half-degree correction, probably because the detector locks onto the red hull's centroid, not the model's origin. The error fell off exactly as predicted:
 
@@ -204,7 +205,7 @@ A single frame can lie; a boat that exists is in the same place next frame. Stag
 
 Then we fuse the per-frame geolocated estimates into a single target with an inverse-variance weighted mean:
 
-```
+```text
 w_i   = 1 / error_radius_i²
 mean  = Σ w_i · position_i / Σ w_i
 sigma = 1 / sqrt(Σ w_i)
@@ -214,7 +215,7 @@ A grazing-angle frame with a 190 m radius contributes almost nothing; a clean 45
 
 <figure>
   <img src="/images/logs/shadow-stalker/wing-refined-fix.jpg" alt="Fixed-wing camera showing a closer boat detection with a ±13 m error radius" />
-  <figcaption>The same detector once the glider closes in. Depression is now 13°, and the error radius drops to ±13 m, the `h/sin²δ` relationship doing what it promised.</figcaption>
+  <figcaption>The same detector once the glider closes in. Depression is now 13°, and the error radius drops to ±13 m: the <code>h/sin²δ</code> relationship doing what it promised.</figcaption>
 </figure>
 
 One caveat: the fused radius assumes per-frame errors are independent, so over hundreds of frames it collapses toward a metre even when a systematic bias remains. Use the per-frame ground-truth error to judge absolute accuracy, not the fused radius.
@@ -250,7 +251,7 @@ The detail that makes the glider useful is the **overflight re-attack**. A fixed
 
 The quad doesn't fly directly over the boat. Its camera is fixed 20° down and can't be pointed, so overhead would leave the target out of frame. Instead it holds a standoff:
 
-```
+```text
 standoff = altitude / tan(view_depression)
 ```
 
@@ -263,7 +264,7 @@ At 25 m altitude and 45° depression, that's a 25 m hold point, placed on whiche
 
 Measured end to end: the glider found the vessel and the quad refined the fix to a **12.4 m median error, 2.2 m at best**.
 
-## The boat tracker and the tactical tether
+## The boat tracker, and an LLM that didn't ship
 
 Ari built a causal Kalman filter for the vessel's trajectory: six states (position, velocity, acceleration in x and y), a constant-acceleration transition model, and a white-noise-jerk process model, with the Joseph-form covariance update for numerical stability. It handles sparse GPS and is causal by design: no future samples, because a live system doesn't get any. A causal cubic spline smooths the estimate without look-ahead.
 

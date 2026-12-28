@@ -1,13 +1,14 @@
 ---
+# TODO(confirm): did the YOLOv5 detector run live on the Raspberry Pi in flight, or on recorded footage afterwards? The conclusion is worded to cover both until confirmed.
 slug: Anatomy-Drone
-title: 'The Anatomy of a Drone: Understanding the Key Components'
+title: 'Anatomy of an Autonomous Drone, From Battery to Companion Computer'
 date: '2025-08-10'
-readTime: 6 min read
+readTime: 4 min read
 category: Hardware / Robotics
 description: >-
-  An engineering breakdown of the subsystems that make an autonomous
-  multirotor work, and the key architectural split between a flight controller
-  and a companion computer, with numbers from a litter-mapping build.
+  What each subsystem of a multirotor does, in the order power and data flow
+  through it, and why my litter-mapping drone splits the work between a
+  Pixhawk and a Raspberry Pi.
 tags:
   - Robotics
   - Drones
@@ -21,38 +22,39 @@ media:
     src: /images/logs/flight.webp
     width: 720
     height: 720
-    alt: Flight controller and drone subsystems architecture
+    alt: Four flight controllers side by side, including a Pixhawk and a DJI N3
     caption: >-
-      Core subsystem interconnections: Flight controller, companion computer,
-      ESCs, and sensor array.
+      Flight controllers come in many forms. The Pixhawk (top right) is the
+      one on my build.
   - type: image
     src: /images/logs/propeller.webp
     width: 400
     height: 390
-    alt: Propeller rotation directions and torque counteraction
+    alt: Top-down quadcopter diagram with motors numbered 1 to 4 and arrows showing each propeller's spin direction
     caption: >-
-      Counter-rotating propeller layout: diagonally paired CW and CCW motors
-      counteract angular torque.
+      Diagonal motors spin the same way, so the two pairs cancel each other's
+      yaw torque.
   - type: image
     src: /images/logs/gps.webp
     width: 720
     height: 540
-    alt: GPS trilateration for position hold
+    alt: Diagram of three satellites whose ranges intersect at one location on Earth
     caption: >-
-      GPS trilateration for waypoint navigation and return-to-launch (RTL).
+      GPS finds position from distances to several satellites (trilateration),
+      which is what waypoint missions and return-to-launch rely on.
 thumb:
   type: image
   src: /images/logs/flight.webp
-  alt: Drone Anatomy
+  alt: Four flight controllers side by side, including a Pixhawk
 ---
 ## Introduction
 
-A multirotor is a fundamentally unstable system. There is no geometry or material that keeps it level; it stays in the air purely because a microcontroller reads an inertial sensor and adjusts four motor speeds hundreds of times per second. Understanding drones means understanding this feedback loop and every subsystem feeding it.
+A multirotor is unstable by design. Nothing in its shape keeps it level; it stays in the air because a microcontroller reads an inertial sensor and adjusts four motor speeds hundreds of times per second. Understanding a drone means understanding that feedback loop and every subsystem feeding it.
 
 Here is the breakdown, roughly in the order power and data flow:
 
 1. [Batteries](#1-batteries)
-2. [Propellers & Newton's Third Law](#2-propellers)
+2. [Propellers](#2-propellers)
 3. [Electronic Speed Controllers (ESCs)](#3-electronic-speed-controllers-escs)
 4. [Power Distribution (PDB)](#4-power-distribution-pdb)
 5. [Flight Controller](#5-flight-controller)
@@ -65,64 +67,68 @@ Here is the breakdown, roughly in the order power and data flow:
 
 ### 1. Batteries
 
-The modern drone exists because of **Lithium Polymer** chemistry: high energy density with high discharge rates.
+Multirotors run on **lithium polymer (LiPo)** packs: high energy density and high discharge rates.
 
 - **Capacity (mAh)**: total charge stored.
-- **C-Rating**: the safe continuous discharge multiple. A **1000 mAh @ 30C** pack can deliver **30 A** before the pack sags.
+- **C-rating**: the safe continuous discharge multiple. A **1000 mAh, 30C** pack can deliver **30 A** continuously.
 
-$$\text{Max Current} = 1.0\ \text{Ah} \times 30 = 30\ \text{A}$$
+```text
+max current = capacity (Ah) × C-rating
+            = 1.0 Ah × 30
+            = 30 A
+```
 
-That burst capacity is what lets a motor spin up fast enough to arrest a gust mid-swing. Sag under load is the silent killer of flight times: measured volts under load, not resting volts.
+That burst current is what lets a motor spin up fast enough to catch a gust. Voltage sag under load is what quietly shortens flight times, so plan around voltage under load, not resting voltage.
 
 ---
 
 ### 2. Propellers
 
-A propeller moves air. Lift comes from the pressure differential created by the moving blade, and a common misconception is that all four rotors spin the same way. They don't: diagonally paired motors counter-rotate (**Motor 1 & 3** one way, **Motor 2 & 4** the other). By Newton's Third Law every spinning prop exerts reaction torque on the frame; pairing directions cancels net yaw torque in hover. Differential motor speed then produces controlled yaw without changing altitude.
+A propeller moves air, and lift comes from the pressure difference across the spinning blade. The four rotors don't all spin the same way: diagonal pairs counter-rotate (in the diagram above, **motors 1 and 3** one way, **2 and 4** the other; ArduPilot numbers its motors differently). By Newton's third law every spinning prop pushes a reaction torque back into the frame, and pairing directions cancels the net yaw torque in a hover. Speeding up one pair and slowing the other then yaws the drone without changing altitude.
 
 ---
 
 ### 3. Electronic Speed Controllers (ESCs)
 
-The ESC is the power bridge between logic and muscle. It takes DC battery voltage and chops it into three-phase AC pulses for a brushless motor, switching MOSFETs at high frequency according to **PWM or DShot** commands from the flight controller. On a research build, motor commands loop at hundreds of hertz; everything downstream (ESC, prop, frame) responds within a few milliseconds or the attitude loop destabilizes.
+The ESC sits between logic and muscle. It takes DC battery voltage and switches it into three-phase pulses for a brushless motor, driving MOSFETs at high frequency according to **PWM or DShot** commands from the flight controller. Motor commands arrive hundreds of times per second, so the ESC, prop, and frame all have to respond within a few milliseconds or the attitude loop goes unstable.
 
 ---
 
 ### 4. Power Distribution (PDB)
 
-The PDB splits main battery voltage to each ESC and steps regulated 5V/12V down to the flight computer, cameras, and add-ons. On a DIY build, filtered power rails matter: motor current transients can inject enough noise to reset a precision device sitting on the same bus.
+The PDB splits battery voltage to each ESC and feeds regulated 5 V or 12 V rails to the flight computer, cameras, and add-ons. On a DIY build, filtered rails matter: motor current spikes can inject enough noise to reset a sensitive device on the same bus.
 
 ---
 
 ### 5. Flight Controller
 
-The flight controller is the computational brain. It samples the IMU at **400 Hz–1 kHz** and runs a PID control law on roll, pitch, and yaw, commanding motor speeds hundreds of times per second. Research-standard examples are the **Pixhawk** series running open-source **ArduPilot** or **PX4**, which layer waypoint navigation, failsafe return-to-launch, and sensor fusion on top of that stabilization core.
+The flight controller is the brain. It samples the IMU at **400 Hz to 1 kHz** and runs PID control on roll, pitch, and yaw, updating motor speeds hundreds of times per second. The standard open option is the **Pixhawk** series running **ArduPilot** or **PX4**, which layer waypoint navigation, failsafe return-to-launch, and sensor fusion on top of that stabilization core.
 
 ---
 
 ### 6. The Companion Computer Split
 
-The most important design decision on our litter-mapping drone was **not** letting the flight controller do everything. Two very different types of computation are required:
+The most important design decision on my litter-mapping drone was **not** letting the flight controller do everything. The drone needs two very different kinds of computation:
 
 1. **Hard real-time** attitude stabilization at 400 Hz: the Pixhawk's job.
-2. **High-level autonomy**: computer vision, GPS waypoint grids, and camera-to-telemetry synchronization, which needs a full Linux environment.
+2. **High-level autonomy**: computer vision, GPS waypoint grids, and syncing camera frames to telemetry, which needs a full Linux environment.
 
-So a **Raspberry Pi 4B** joined the build as a companion computer, linked to the Pixhawk over a **hardware UART** with DroneKit/PyMAVLink. The same pattern (FC + companion) is how Pixhawk-based research drones, hobby autonomy kits, and even some commercial platforms are structured. The serial link does not need speed; it needs determinism, which is why we chose a wired UART over a USB adapter.
+So a **Raspberry Pi 4B** joined the build as a companion computer, linked to the Pixhawk over a **hardware UART** and driven with DroneKit and PyMAVLink. The same flight controller plus companion pattern shows up across Pixhawk research drones, hobby autonomy kits, and some commercial platforms. The serial link doesn't need speed; it needs to be dependable, which is why I used a wired UART instead of a USB adapter.
 
 ### 7. GPS
 
-GPS gives 3D position (latitude, longitude, altitude) by timing signals from at least four satellites, enabling waypoint grids, geofencing, and position-hold. It is not precise enough to fly close to things; a consumer module on our build held roughly **±1 metre** in loiter. The practical lesson: GPS is for *where*, not for *how close*.
+GPS gives 3D position (latitude, longitude, altitude) by timing signals from at least four satellites, which enables waypoint grids, geofencing, and position hold. It isn't precise enough to fly close to things: the consumer module on my build held about **±1 metre** in loiter. GPS tells you where you are, not how close you are to something.
 
 ### 8. IMU & Magnetometer
 
-The IMU pairs a gyroscope (rotational velocity, °/s) with an accelerometer (linear acceleration, m/s²). Fusion filters (Extended Kalman, Madgwick) merge these complementary streams into a single roll/pitch/yaw attitude estimate. A **magnetometer** adds an absolute compass heading, which fixes the gyro's cumulative yaw drift, essential when waypoint missions depend on heading.
+The IMU pairs a gyroscope (rotation rate, °/s) with an accelerometer (linear acceleration, m/s²). Fusion filters (extended Kalman, Madgwick) merge the two into one roll, pitch, and yaw estimate. A **magnetometer** adds an absolute compass heading, which corrects the gyro's yaw drift. Waypoint missions depend on that heading.
 
 ### 9. Radio Link & Telemetry
 
-The RC link is the pilot's safety tether, but on an autonomous system the downlink carries telemetry and mission data. Modern 2.4 GHz frequency-hopping links and long-range **ELRS/Crossfire (915 MHz)** offer sub-10 ms control latency, while MAVLink-based telemetry streams let a ground station watch the mission live and take over in an emergency.
+The RC link is the pilot's safety tether, but on an autonomous system the downlink also carries telemetry and mission data. 2.4 GHz frequency-hopping links and long-range **ELRS or Crossfire (915 MHz)** offer control latency under 10 ms, and MAVLink telemetry lets a ground station watch the mission live and take over in an emergency.
 
 ---
 
 ## Conclusion
 
-Every subsystem above is only a means to one end: a stable platform for something the flight controller can't do on its own. On the **Autonomous Litter Detection and Recovery System**, the companion computer ran a YOLOv5 detector that classified litter in drone footage at **90% accuracy** while the Pixhawk held position, and the mission data was logged with GPS tags for cleanup crews. Understanding the FC/companion split (not any single component) is what made that possible.
+Every subsystem above exists to give one thing a stable platform: the work the flight controller can't do on its own. On my **Autonomous Litter Detection and Recovery System**, that work was a YOLOv5 detector that found litter in drone footage at **90% accuracy**, with each detection GPS-tagged onto a map for cleanup crews. The flight controller and companion split, more than any single component, is what made that possible.
