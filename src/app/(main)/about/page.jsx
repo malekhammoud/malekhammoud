@@ -3,13 +3,51 @@ import Link from 'next/link'
 import { Container } from '@/components/Container'
 import { MaterializeMedia } from '@/components/MaterializeMedia'
 import { TtyText } from '@/components/TtyText'
+import { pageMetadata } from '@/lib/og'
 import { contactLinks, siteConfig } from '@/lib/site'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'About',
   description:
-    'Malek Hammoud is a product systems engineer in Hamilton, ON: robots, a Linux distribution, two internships, a startup that didn\'t work, a travel-safety product, and GEO work for clients.',
-  alternates: { canonical: '/about' },
+    'Malek Hammoud, a first-year McMaster CS student in Hamilton, ON: robots, a Linux distribution, two internships, a failed startup, a travel-safety site, and GEO work for clients.',
+  path: '/about',
+  type: 'profile',
+})
+
+function PersonJsonLd() {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: `${siteConfig.url}/about`,
+    mainEntity: {
+      '@type': 'Person',
+      name: siteConfig.name,
+      url: siteConfig.url,
+      image: `${siteConfig.url}/images/portrait.webp`,
+      jobTitle: siteConfig.tagline,
+      email: `mailto:${siteConfig.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Hamilton',
+        addressRegion: 'ON',
+        addressCountry: 'CA',
+      },
+      affiliation: {
+        '@type': 'CollegeOrUniversity',
+        name: 'McMaster University',
+        url: 'https://www.mcmaster.ca',
+      },
+      sameAs: Object.values(siteConfig.socials),
+    },
+  }
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+      }}
+    />
+  )
 }
 
 const chapters = [
@@ -21,7 +59,7 @@ const chapters = [
   {
     year: '2023',
     heading: 'The beginning was robots and games.',
-    body: 'My first serious builds were in high school. A maze-solving robot car, with its breadth-first search proven in a simulation first, won an award at TVSEF 2023. Then came Java games: a two-player physics platformer and a tile-based arcade game whose enemies actually pathfind. Planes falling out of the sky in my own code taught me more about game loops and collisions than any tutorial.',
+    body: 'My first serious builds were in high school. A maze-solving robot car, with its breadth-first search proven in a simulation first, won an award at TVSEF 2023. Then came Java games: a two-player physics platformer and a tile-based arcade game whose enemies pathfind. Planes falling out of the sky in my own code taught me more about game loops and collisions than any tutorial.',
   },
   {
     year: '2023–2024',
@@ -29,19 +67,19 @@ const chapters = [
     body: 'GreenGuardian was a robot that drove through fields, found invasive weeds with an on-device TensorFlow Lite model, and used colour to aim a spray at only the weed. It reached 94% detection precision, cut herbicide use by about 90%, and won bronze at the Canada-Wide Science Fair. Alongside it I built a drone that finds litter, GPS-tags it, and puts it on a live map.',
   },
   {
-    year: '2025–2026',
-    heading: 'The OS detour.',
-    body: 'I got tired of fighting my own computer, so I shipped my own. Flow Arch is an Arch Linux distribution that enforces focus at the compositor level: do not disturb for the whole OS. It closes distracting windows by title, checks what’s actually on screen, and can shut the computer off at a deadline. It passed 1,300 downloads, won a SourceForge Rising Star Award, and has been my daily driver since.',
-  },
-  {
-    year: '2025–2026',
+    year: '2024–2026',
     heading: 'Making software people run.',
     body: 'Two full-stack internships before university, then a run as technical co-founder of Outley.ai, an autonomous go-to-market agent. We shut it down in September 2026 with no customers. At Hack the 6ix, Basil Home AI, a smart fridge running QNX on a Raspberry Pi, won Deloitte’s Best Use of AI for Green. At Hack the North we made the top 32 of 250+ teams in 2025 and won the Dominion Dynamics track in 2026. Since then I’ve focused on things built to keep running: IsMyTripSafe, a travel-safety site with over 2,000 monthly users (Oct 2026), and 22 automated scrapers on Apify.',
   },
   {
+    year: '2025–2026',
+    heading: 'The OS detour.',
+    body: 'I got tired of fighting my own computer, so I shipped my own. Flow Arch is an Arch Linux distribution that enforces focus at the compositor level: do not disturb for the whole OS. It closes distracting windows by title, checks what is on screen, and can shut the computer off at a deadline. It passed 1,300 downloads, won a SourceForge Rising Star Award, and has been my daily driver since.',
+  },
+  {
     year: 'Now',
     heading: 'Currently.',
-    body: 'I’m in first-year computer science at McMaster. Most weeks I’m maintaining Flow Arch, building GEO systems for clients, running LLMs locally with MLX so data never leaves the machine, and writing up the hard parts on the notes page. I’m open to select client projects and Summer 2027 roles.',
+    body: 'I’m in first-year computer science at McMaster. Most weeks I’m maintaining Flow Arch, building GEO systems for clients, running LLMs locally with MLX so data never leaves the machine, and writing up the hard parts in the logs. I’m open to select client projects and Summer 2027 roles.',
   },
 ]
 
@@ -60,7 +98,7 @@ const fieldNotes = [
   },
   {
     src: '/images/photos/htn.webp',
-    alt: 'Team at Hack the North',
+    alt: 'The Shadow Stalker team at Hack the North 2026',
     caption: 'Hack the North 2026 / Shadow Stalker',
     href: '/logs/shadow-stalker',
   },
@@ -77,7 +115,7 @@ const honours = [
   },
   {
     year: '2026',
-    item: 'SourceForge Rising Star Award, Flow Arch OS',
+    item: 'SourceForge Rising Star Award (Flow Arch)',
   },
   {
     year: '2025',
@@ -85,17 +123,18 @@ const honours = [
   },
   {
     year: '2025',
-    item: 'Hack the 6ix, Winner, Deloitte “Best Use of AI for Green” (Basil Home AI)',
+    item: 'Hack the 6ix 2025, Winner, Deloitte “Best Use of AI for Green” (Basil Home AI)',
   },
   {
     year: '2024',
-    item: 'Canada-Wide Science Fair, Bronze Medalist (GreenGuardian)',
+    item: 'Canada-Wide Science Fair 2024, Bronze Medal (GreenGuardian)',
   },
 ]
 
 export default function About() {
   return (
     <>
+      <PersonJsonLd />
       <Container>
         <header className="max-w-[62ch] py-14 sm:py-20">
           <p className="mb-4 text-xs text-mute">
@@ -139,7 +178,7 @@ export default function About() {
                 <MaterializeMedia
                   kind="image"
                   src="/images/portrait.webp"
-                  alt="Headshot portrait of Malek Hammoud"
+                  alt="Portrait of Malek Hammoud"
                   width={1080}
                   height={1080}
                   wrapperClassName="w-full"
@@ -152,11 +191,19 @@ export default function About() {
 
               <dl className="mt-8 space-y-4 border-t border-rule pt-5 text-sm">
                 {[
-                  ['Role', 'Product Systems Engineer'],
-                  ['Now', 'First-year CS @ McMaster'],
-                  ['Open to', 'Client projects, Summer 2027'],
-                  ['Located', siteConfig.location],
-                  ['Email', siteConfig.email],
+                  ['Now', 'First-year CS (Co-op) at McMaster'],
+                  ['Open to', 'Client projects, Summer 2027 roles'],
+                  ['Based in', siteConfig.location],
+                  [
+                    'Email',
+                    <a
+                      key="email"
+                      href={`mailto:${siteConfig.email}`}
+                      className="undraw break-words"
+                    >
+                      {siteConfig.email}
+                    </a>,
+                  ],
                 ].map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[5.5rem_1fr] gap-3">
                     <dt className="font-display text-sm font-semibold text-field">
@@ -255,13 +302,13 @@ export default function About() {
               />
             </h2>
             <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-ink">
-              The M comes from the Linux console font: an 8x16 grid of square
+              The M comes from the Linux console font: an 8×16 grid of square
               pixels. No curves, no gradients. It looks the same in a terminal
               as it does here.
             </p>
             <p className="mt-4 max-w-[58ch] text-lg leading-relaxed text-mute">
-              The pattern behind it is a Penrose tiling, made by flattening a
-              five-dimensional grid onto a flat surface. It never repeats, yet
+              The pattern behind it is a Penrose tiling, made by projecting a
+              five-dimensional grid onto a plane. It never repeats, yet
               every piece fits. That’s how I like to build: take something too
               complex to hold in your head, flatten it, and make it make sense.
             </p>
@@ -312,7 +359,7 @@ export default function About() {
                   rel="noopener noreferrer"
                   className="undraw font-display text-sm font-semibold text-surface"
                 >
-                  {link.label} [^]
+                  {link.label} <span aria-hidden="true">[^]</span>
                 </a>
               ))}
             <Link

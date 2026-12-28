@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { TtyText } from '@/components/TtyText'
+import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
 
 /*
@@ -24,13 +25,13 @@ const proof = [
   { value: '2,000+', label: 'Monthly users, Oct 2026' },
   { value: '1,000+', label: 'City pages, each answering one question' },
   { value: '0', label: 'Paid ads or manual research' },
-  { value: '4', label: 'Search engines sending real visitors' },
+  { value: '4', label: 'Search engines sending visitors' },
 ]
 
 const built = [
   {
     title: 'One page per question',
-    body: 'Every city gets its own page that answers "is it safe to go there?" in the first lines, with the score and the reasons underneath. AI engines quote pages that answer cleanly.',
+    body: 'Every city gets its own page that answers “is it safe to go there?” in the first lines, with the score and the reasons underneath. AI engines quote pages that answer cleanly.',
   },
   {
     title: 'Named sources on every claim',
@@ -50,7 +51,7 @@ const steps = [
   {
     n: '01',
     title: 'Audit',
-    body: 'I write the 20 to 30 questions your customers actually ask, then run them through ChatGPT, Perplexity, Gemini and Google AI Overviews. You see who gets named instead of you, and which sources they lean on.',
+    body: 'We agree on the 20 to 30 questions your customers ask, then I run them through ChatGPT, Perplexity, Gemini and Google AI Overviews. You see who gets named instead of you, and which sources they lean on.',
   },
   {
     n: '02',
@@ -99,16 +100,11 @@ const faqs = [
 const description =
   'Get your business named when customers ask ChatGPT, Perplexity, Gemini and Google AI. GEO by Malek Hammoud, with the method and the measurements in the open.'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'GEO: get named in AI answers',
   description,
-  alternates: { canonical: '/geo' },
-  openGraph: {
-    title: 'GEO: get named in AI answers',
-    description,
-    url: `${siteConfig.url}/geo`,
-  },
-}
+  path: '/geo',
+})
 
 function JsonLd() {
   const data = [
@@ -119,7 +115,10 @@ function JsonLd() {
       serviceType: 'Generative engine optimization',
       description,
       url: `${siteConfig.url}/geo`,
-      areaServed: ['CA', 'US'],
+      areaServed: [
+        { '@type': 'Country', name: 'Canada' },
+        { '@type': 'Country', name: 'United States' },
+      ],
       provider: {
         '@type': 'Person',
         name: siteConfig.name,
@@ -140,7 +139,9 @@ function JsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, '\\u003c'),
+      }}
     />
   )
 }
@@ -175,7 +176,7 @@ export default function Geo() {
           </h1>
           <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink">
             People ask AI assistants which clinic, which tool, which place to
-            go. I make sure your business is in the answer, and I show you the
+            go. I work to get your business into that answer, and I show you the
             numbers every month so you can check.
           </p>
           <p className="mt-5 flex max-w-[54ch] items-start gap-2.5 text-[15px] leading-relaxed text-mute">
@@ -201,7 +202,7 @@ export default function Geo() {
               href="#proof"
               className="undraw font-display text-sm font-semibold text-ink"
             >
-              See the proof ↓
+              See the proof <span aria-hidden="true">↓</span>
             </a>
           </div>
         </section>
@@ -263,7 +264,7 @@ export default function Geo() {
               href="/projects/ismytripsafe"
               className="undraw mt-5 inline-block font-display text-sm font-semibold text-accent"
             >
-              How it is built -&gt;
+              How it is built <span aria-hidden="true">-&gt;</span>
             </Link>
           </div>
 
@@ -327,8 +328,8 @@ export default function Geo() {
             </h2>
             <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-ink">
               A November 2026 review of 152 GEO agencies found only 2 that
-              publish their tool, their method and a named client result. Most
-              never say how they measure. Here is exactly how I do.
+              publish their tool, their method and a named client result. 63
+              do not say how they measure at all. Here is how I measure.
             </p>
           </div>
           <dl className="plate self-start rounded border border-deep-rule bg-deep p-5 font-mono text-[13px] sm:p-6">
@@ -405,9 +406,25 @@ export default function Geo() {
             ))}
           </dl>
           <p className="mt-8 font-mono text-[10px] text-mute">
-            Sources: AccuRanker, AI Search Traffic in Numbers, Dec 15 2026.
-            Verdicting, GEO agency review, Nov 30 2026. IsMyTripSafe figures
-            from its own analytics, Oct 2026.
+            Sources:{' '}
+            <a
+              href="https://www.accuranker.com/blog/state-of-ai-search-traffic-2026"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="undraw"
+            >
+              AccuRanker, AI Search Traffic in Numbers, Dec 15, 2026
+            </a>
+            .{' '}
+            <a
+              href="https://verdicting.com/blog/ai-search-agency-proof-study"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="undraw"
+            >
+              Verdicting, GEO agency study, Nov 30, 2026
+            </a>
+            . IsMyTripSafe figures from its own analytics, Oct 2026.
           </p>
         </section>
       </Container>

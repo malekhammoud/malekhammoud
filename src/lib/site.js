@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'Malek Hammoud',
   tagline: 'Product Systems Engineer',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://malekhammoud.com').replace(
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.malekhammoud.com').replace(
     /\/$/,
     '',
   ),

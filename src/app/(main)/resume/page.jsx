@@ -2,6 +2,7 @@ import clsx from 'clsx'
 
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
 import {
   awards,
@@ -15,16 +16,16 @@ import {
   teams,
 } from '@/lib/resume'
 
-export const metadata = {
-  title: 'Resume',
+export const metadata = pageMetadata({
+  title: 'Résumé',
   description:
-    'Malek Hammoud, Honours CS (Co-op) at McMaster. Experience, projects, security research, skills, and a downloadable résumé.',
-  alternates: { canonical: '/resume' },
-}
+    'Résumé of Malek Hammoud, first-year Honours CS (Co-op) at McMaster: experience, projects, security research, awards, skills, and a PDF copy.',
+  path: '/resume',
+})
 
 const stats = [
-  { value: 2000, suffix: '+', label: 'Monthly users on IsMyTripSafe' },
-  { value: 1300, suffix: '+', label: 'Downloads of Flow Arch OS' },
+  { value: 2000, suffix: '+', label: 'IsMyTripSafe monthly users (Oct 2026)' },
+  { value: 1300, suffix: '+', label: 'Flow Arch downloads' },
   { value: 3, suffix: '', label: 'Hackathon awards' },
   { value: 1, suffix: 'st', label: 'Hack the North 2026, Dominion Dynamics track' },
 ]
@@ -154,7 +155,7 @@ export default function Resume() {
             variant="secondary"
             className="no-print animate-rise shrink-0"
           >
-            Download résumé
+            Download PDF
           </Button>
         </div>
         <h1
@@ -168,7 +169,7 @@ export default function Resume() {
           style={{ animationDelay: '120ms' }}
         >
           {profile}
-        </p>{' '}
+        </p>
         <p
           className="animate-rise mt-4 font-display text-sm font-semibold text-field"
           style={{ animationDelay: '150ms' }}
@@ -216,32 +217,24 @@ export default function Resume() {
       </div>
 
       <section className="py-12 sm:py-16">
-        <SectionTitle index="01">Technical skills</SectionTitle>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {skills.map((group, i) => (
-            <div
-              key={group.label}
-              className={clsx(
-                'h-full rounded border border-rule bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/60',
-                i === skills.length - 1 && 'sm:col-span-2',
-              )}
+        <SectionTitle index="01">Education</SectionTitle>
+        <ul className="group grid gap-8">
+          {education.map((item) => (
+            <Entry
+              key={item.school}
+              dates={`${item.start} – ${item.end}`}
+              location={item.location}
             >
-              <h3 className="font-display text-xs font-semibold text-field">
-                {group.label}
+              <h3 className="font-display text-xl font-semibold">
+                {item.school}
               </h3>
-              <ul className="mt-3 flex flex-wrap gap-1.5">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded border border-rule bg-surface px-2.5 py-1 font-mono text-xs text-mute transition-colors duration-300 hover:border-accent/60 hover:text-ink"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em] text-mute">
+                {item.programme}
+              </p>
+              <Bullets notes={item.notes} />
+            </Entry>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="py-12 sm:py-16">
@@ -337,28 +330,7 @@ export default function Resume() {
       </section>
 
       <section className="py-12 sm:py-16">
-        <SectionTitle index="06">Education</SectionTitle>
-        <ul className="group grid gap-8">
-          {education.map((item) => (
-            <Entry
-              key={item.school}
-              dates={`${item.start} – ${item.end}`}
-              location={item.location}
-            >
-              <h3 className="font-display text-xl font-semibold">
-                {item.school}
-              </h3>
-              <p className="mt-0.5 font-mono text-xs uppercase tracking-[0.08em] text-mute">
-                {item.programme}
-              </p>
-              <Bullets notes={item.notes} />
-            </Entry>
-          ))}
-        </ul>
-      </section>
-
-      <section className="py-12 sm:py-16">
-        <SectionTitle index="07">Honours &amp; awards</SectionTitle>
+        <SectionTitle index="06">Honours &amp; awards</SectionTitle>
         <div className="grid gap-8 md:grid-cols-2 md:gap-x-8">
           {awards.map((group) => (
             <div key={group.label}>
@@ -381,11 +353,40 @@ export default function Resume() {
         </div>
       </section>
 
+      <section className="py-12 sm:py-16">
+        <SectionTitle index="07">Technical skills</SectionTitle>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {skills.map((group, i) => (
+            <div
+              key={group.label}
+              className={clsx(
+                'h-full rounded border border-rule bg-panel/40 p-5 transition-colors duration-300 hover:border-accent/60',
+                i === skills.length - 1 && 'sm:col-span-2',
+              )}
+            >
+              <h3 className="font-display text-xs font-semibold text-field">
+                {group.label}
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded border border-rule bg-surface px-2.5 py-1 font-mono text-xs text-mute transition-colors duration-300 hover:border-accent/60 hover:text-ink"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <div className="no-print pb-16 pt-4 sm:pb-20">
         <div className="flex flex-col items-start justify-between gap-6 rounded border border-rule bg-panel/40 p-7 sm:flex-row sm:items-center sm:p-8">
           <div>
             <h2 className="font-display text-xl font-semibold">
-              Prefer a static copy?
+              Want it as a PDF?
             </h2>
           </div>
           <Button
@@ -395,7 +396,7 @@ export default function Resume() {
             variant="secondary"
             className="shrink-0"
           >
-            Download résumé
+            Download PDF
           </Button>
         </div>
       </div>

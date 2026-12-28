@@ -1,14 +1,15 @@
 import { ContactForm } from '@/components/ContactForm'
 import { Container } from '@/components/Container'
 import { TtyText } from '@/components/TtyText'
+import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Contact',
   description:
-    'Get in touch with Malek Hammoud about a project, a role, or something he built.',
-  alternates: { canonical: '/contact' },
-}
+    'Get in touch with Malek Hammoud about a client project, a Summer 2027 role, or something he built.',
+  path: '/contact',
+})
 
 export default function Contact() {
   return (
@@ -39,16 +40,12 @@ export default function Contact() {
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="undraw mt-3 inline-block font-body text-xl italic leading-snug text-ink"
+              className="undraw mt-3 inline-block break-words font-body text-xl leading-snug text-ink"
             >
               {siteConfig.email}
             </a>
             <p className="mt-4 max-w-[28ch] text-base leading-relaxed text-mute">
-              Based in {siteConfig.location} (Eastern Time). I read every note.
-            </p>
-            <p className="mt-5 max-w-[28ch] text-base leading-relaxed text-mute">
-              Client projects, Summer 2027 roles, or questions about the work all
-              land in the same inbox.
+              Based in {siteConfig.location} (Eastern Time).
             </p>
           </aside>
         </div>

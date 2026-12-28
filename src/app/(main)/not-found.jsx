@@ -4,6 +4,8 @@ import { Container } from '@/components/Container'
 export const metadata = {
   title: 'Page not found',
   robots: { index: false, follow: true },
+  // Don't inherit the layout's canonical, which points at the homepage.
+  alternates: { canonical: null },
 }
 
 export default function NotFound() {
@@ -15,12 +17,15 @@ export default function NotFound() {
           That page isn’t here.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-mute">
-          It may have moved. Everything worth reading is on the work and notes pages.
+          It may have moved. Try the projects or the logs.
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Button href="/">Home</Button>
           <Button href="/projects" variant="secondary">
-            See the work
+            Projects
+          </Button>
+          <Button href="/logs" variant="secondary">
+            Logs
           </Button>
         </div>
       </div>
