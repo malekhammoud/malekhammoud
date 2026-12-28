@@ -414,15 +414,6 @@ export default function Geo() {
             >
               AccuRanker, AI Search Traffic in Numbers, Dec 15, 2026
             </a>
-            .{' '}
-            <a
-              href="https://verdicting.com/blog/ai-search-agency-proof-study"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="undraw"
-            >
-              Verdicting, GEO agency study, Nov 30, 2026
-            </a>
             . IsMyTripSafe figures from its own analytics, Oct 2026.
           </p>
         </section>
