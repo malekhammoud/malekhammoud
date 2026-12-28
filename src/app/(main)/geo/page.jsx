@@ -19,7 +19,8 @@ const PILOT_COUNT = 2
 const PILOT_NICHES = null
 // e.g. 'Free for 90 days, then $X/month'. null shows "pricing on the call".
 const PILOT_PRICE = null
-const PILOT_SPOTS_LEFT = 1
+const PILOT_SPOTS_LEFT = 3
+const PILOT_SPOTS_TOTAL = 5
 
 const proof = [
   { value: '2,000+', label: 'Monthly users, Oct 2026' },
@@ -67,7 +68,7 @@ const steps = [
 
 const method = [
   ['Engines', 'ChatGPT, Perplexity, Gemini, Google AI Overviews'],
-  ['Questions', '20 to 30 per client, written with you, fixed for the term'],
+  ['Questions', '20 to 30 real customer questions, fixed for the term'],
   ['Cadence', 'Monthly, same day, logged-out sessions'],
   ['Baseline', 'Recorded before any change ships'],
   ['What counts', 'Named in the answer, linked as a source, or both'],
@@ -188,8 +189,7 @@ export default function Geo() {
               {pilotLine}{' '}
               {PILOT_SPOTS_LEFT > 0 && (
                 <span className="font-medium text-ink">
-                  {PILOT_SPOTS_LEFT} pilot spot
-                  {PILOT_SPOTS_LEFT === 1 ? '' : 's'} open.
+                  {PILOT_SPOTS_LEFT} of {PILOT_SPOTS_TOTAL} pilot spots open.
                 </span>
               )}
             </span>
@@ -327,9 +327,8 @@ export default function Geo() {
               />
             </h2>
             <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-ink">
-              A November 2026 review of 152 GEO agencies found only 2 that
-              publish their tool, their method and a named client result. 63
-              do not say how they measure at all. Here is how I measure.
+              Here is how I measure. Same questions, same engines, every
+              month, so you can check the numbers yourself.
             </p>
           </div>
           <dl className="plate self-start rounded border border-deep-rule bg-deep p-5 font-mono text-[13px] sm:p-6">
