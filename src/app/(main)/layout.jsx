@@ -12,9 +12,6 @@ export const metadata = {
     default: `${siteConfig.name}, ${siteConfig.tagline}`,
   },
   description: siteConfig.description,
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'en_CA',
@@ -48,7 +45,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="en-CA"
       className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">
