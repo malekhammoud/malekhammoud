@@ -19,9 +19,9 @@ featured: false
 relatedProject: minecraft-flight-mod
 media:
   - type: video
-    poster: /videos/plane.poster.jpg
+    poster: /videos/plane-loop.poster.jpg
     sources:
-      - src: /videos/plane.mp4
+      - src: /videos/plane-loop.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
     alt: PlaneCraft gameplay, crafting the plane and then flying it with a HUD showing speed, takeoff, and stall values
@@ -30,9 +30,9 @@ media:
       takeoff and 0.60 stall thresholds.
 thumb:
   type: video
-  poster: /videos/plane.poster.jpg
+  poster: /videos/plane-loop.poster.jpg
   sources:
-    - src: /videos/plane.mp4
+    - src: /videos/plane-loop.mp4
       type: video/mp4
   alt: PlaneCraft gameplay in Minecraft
 ---
