@@ -12,7 +12,7 @@ export const siteConfig = {
   seeking: 'OPEN FOR SELECT CLIENT PROJECTS',
   resumeUrl: '/resume.pdf',
   bookingUrl:
-    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0l3xC50zCsAVuXPaX0_QncbfIsohYnOZRwIAeGXkKo5sLR9UEuBrYVsNW0CEMBAbXIuMhnrQ-w?gv=true',
+    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0l3xC50zCsAVuXPaX0_QncbfIsohYnOZRwIAeGXkKo5sLR9UEuBrYVsNW0CEMBAbXIuMhnrQ-w?gv=true&ctz=America/Toronto',
   socials: {
     github: 'https://github.com/malekhammoud',
     linkedin: 'https://www.linkedin.com/in/malekhammoud/',
