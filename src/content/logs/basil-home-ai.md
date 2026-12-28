@@ -1,13 +1,14 @@
 ---
+# TODO(confirm): source for "over half of all food produced in Canada is wasted" and "$1,300 a year per household".
 slug: basil-home-ai
 title: 'Basil Home AI: An Embedded Smart Fridge on QNX'
 date: '2025-07-28'
-readTime: 6 min read
+readTime: 3 min read
 category: Hardware / AI
 description: >-
-  How our four-person team turned QNX RTOS, a Raspberry Pi camera, a custom
-  YOLOv5 model, a FastAPI inventory backend, and Gemini into a working smart
-  fridge at Hack the 6ix and won Deloitte's Best Use of AI for Green.
+  How four of us turned QNX on a Raspberry Pi, a custom YOLOv5 model, a
+  FastAPI inventory backend, and Gemini into a working smart-fridge retrofit
+  in 36 hours at Hack the 6ix, and won Deloitte's Best Use of AI for Green.
 tags:
   - QNX RTOS
   - Raspberry Pi
@@ -22,8 +23,8 @@ media:
     src: /images/photos/ht6ix.webp
     width: 800
     height: 1065
-    alt: Hack the 6ix Deloitte Green AI winner
-    caption: Winning Deloitte's Best Use of AI for Green at Hack the 6ix 2025.
+    alt: The four-person team at Hack the 6ix, one member holding up the Raspberry Pi build
+    caption: The team at Hack the 6ix 2025, where we won Deloitte's Best Use of AI for Green.
   - type: video
     sources:
       - src: /videos/basil.webm
@@ -31,42 +32,45 @@ media:
       - src: /videos/basil.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: Basil Home AI real-time grocery detection and inventory classification.
+    caption: Live grocery detection feeding the inventory.
 thumb:
   type: image
   src: /videos/basil.poster.jpg
-  alt: Basil Home AI
+  alt: Basil Home AI detecting groceries
 ---
 ## The problem: waste is a visibility problem
 
-In Canada, over half of all food produced is wasted, and the average household throws away more than $1,300 a year. Most of it comes from two blind spots: buying what you already own (buried at the back of the fridge), and letting what you own expire before you think to cook it.
+In Canada, over half of all food produced is wasted, and the average household throws away more than $1,300 a year. Most household waste comes from two blind spots: buying what you already own (buried at the back of the fridge), and letting what you own expire before you think to cook it.
 
-The "smart fridge" answer usually means a $2,500+ appliance. FridgeMind set out to make a retrofit: add vision + AI to the fridge you already have. Our four-person team had 36 hours.
+The usual smart-fridge answer is a $2,500+ appliance. At Hack the 6ix 2025, our four-person team set out to build a retrofit instead, called FridgeMind at the time: add vision and AI to the fridge you already have, in 36 hours.
 
-## The architecture: four stacks, one thread
+## Four pieces, one data flow
 
-We split the build like a product, one familiar piece per person:
+We split the build like a product, one piece per person:
 
-- **QNX RTOS + Raspberry Pi**: the "brain" and camera-in-the-fridge node.
+- **QNX RTOS on a Raspberry Pi**: the camera node inside the fridge. This was my piece.
 - **Custom YOLOv5**: grocery detection from the live stream.
 - **FastAPI backend**: inventory state, expiry logic, recipe routing.
 - **Expo app**: the interface, with AssemblyAI voice for hands-free use.
 
-What made it hard isn't any single piece; it's that all four had to agree on the same data flow by morning: camera frames → detection counts → backend inventory with expiry → a recipe prompt, then a mobile app rendering the result.
+No single piece was the hard part. The hard part was getting all four to agree on one data flow by morning: camera frames → detection counts → inventory with expiry dates → a recipe prompt → the app.
 
-## Why QNX RTOS on the hardware side
+## Why QNX on the hardware side
 
-The moment the door closes you want an image captured and served immediately, and that's a hard-real-time promise desktop Linux doesn't make well: it boots slowly and schedules inconsistently. **BlackBerry QNX RTOS** is built for this: microkernel isolation, deterministic scheduling, and a small footprint.
+When the door closes you want an image captured and served right away. Desktop Linux doesn't promise that well: it boots slowly and its scheduling isn't deterministic. **BlackBerry QNX RTOS** is built for this: microkernel isolation, deterministic scheduling, and a small footprint.
 
-For me the personal milestone was shipping a working QNX system at all: standing up the network, getting dependencies onto it, and getting the camera stream out within a hackathon, an OS many engineers only touch in safety-critical contexts.
+For me the milestone was shipping a working QNX system at all inside a hackathon: standing up the network, getting dependencies onto it, and getting the camera stream out of an OS most engineers only meet in safety-critical work.
 
 ## The computer vision pipeline
 
 ```python
 import torch
+import requests
+
 model = torch.hub.load('ultralytics/yolov5', 'custom', path='weights/exp14-last.pt')
 model.conf = 0.8  # only confident detections touch inventory
 
+results = model(frame)  # frame from the fridge camera stream
 detections = results.pred[0]
 object_count = {}
 for x1, y1, x2, y2, conf, cls in detections:
@@ -76,23 +80,23 @@ for x1, y1, x2, y2, conf, cls in detections:
 requests.post('http://localhost:5000/food-detect', json=object_count)
 ```
 
-The model was trained on 300+ hand-curated food images, and the loop deliberately keeps a high confidence floor so a blurry frame can't invent groceries. Per-frame class counts, not a raw box stream, are what a hackathon-length backend can store and reason over.
+The model was trained on 300+ hand-picked food images, and the loop keeps a high confidence floor so a blurry frame can't invent groceries. The backend gets per-frame class counts, not a raw stream of boxes, because counts are what a backend written in a weekend can store and reason over.
 
 ## Expiry before recipes
 
-Most "food waste" demos just list what's there. What set it apart was that the backend ranked the inventory by urgency before the LLM saw it, splitting the fridge into:
+Most food-waste demos just list what's in the fridge. Ours ranked the inventory by urgency before the LLM saw it:
 
-```
+```text
 🚨 USE TODAY/TOMORROW   (≤ 2 days)
 ⚠️  USE WITHIN THE WEEK  (3–7 days)
 ✅  GOOD FOR LATER       (8+ days)
 ```
 
-Then Gemini was prompted to turn the soonest-expiring bucket into recipes, not "what's in the fridge" but "use this before it goes bad." That's the mechanism that converts recognition into waste reduction, and it's why the demo read as a product and not a gimmick.
+Gemini was then prompted to turn the soonest-expiring bucket into recipes: not "what's in the fridge" but "use this before it goes bad." That step is what turns recognition into less waste, and it's why the demo read as a product and not a gimmick.
 
-## What won
+## The demo
 
-The Deloitte judges saw a live flow: camera in a fridge → inventory updating on screen → recipes generated on the spot, in seconds, with the live camera feed visible. The lesson that generalizes to any hardware hackathon: make the data path observable. If the judges can watch a detection appear in your app within a second of the door closing, the pitch is made.
+The Deloitte judges saw a live flow: the camera in the fridge, the inventory updating on screen, and recipes generated on the spot, with the camera feed visible the whole time. The lesson for any hardware hackathon: make the data path visible. If judges can watch a detection land in your app seconds after the door closes, the pitch makes itself.
 
 ## From FridgeMind to Basil
 

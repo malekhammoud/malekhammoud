@@ -1,14 +1,15 @@
 ---
-# TODO(confirm): confirm the Pixhawk model, then name it once.
+# TODO(confirm): confirm the Pixhawk model (the project page and the paper's materials list say Pixhawk 2.4.8), then name it once in the body.
+# TODO(confirm): confirm the 3D-printed vibration-isolated Pi mount existed on this build; the paper mentions no gimbal and no mount.
 slug: rpi-pixhawk-drone
-title: Building an Autonomous Drone with Raspberry Pi & Pixhawk
+title: 'Raspberry Pi Meets Pixhawk: Wiring a Companion Computer for Autonomy'
 date: '2024-10-13'
-readTime: 5 min read
+readTime: 3 min read
 category: Hardware / Robotics
 description: >-
-  Bridging companion-computer autonomy with Pixhawk flight control over a
-  hardware UART using DroneKit Python, and what the load and GPS tests
-  measured.
+  How I split an F450 drone between a Pixhawk for flight control and a
+  Raspberry Pi for autonomy, linked them over a hardware UART with DroneKit,
+  and what the load and GPS tests measured.
 tags:
   - DroneKit
   - Pixhawk
@@ -23,45 +24,44 @@ media:
     src: /images/logs/flight.webp
     width: 720
     height: 720
-    alt: Pixhawk flight controller diagram
-    caption: UART link between the Raspberry Pi 4B and the Pixhawk.
+    alt: Four flight controllers side by side, including a Pixhawk and a DJI N3
+    caption: The Pixhawk (top right) handles flight; the Raspberry Pi handles everything else.
   - type: image
     src: /images/logs/gps.webp
     width: 720
     height: 540
-    alt: Telemetry mission track
-    caption: Telemetry waypoint execution with ~1 meter GPS accuracy.
+    alt: Diagram of three satellites whose ranges intersect at one location on Earth
+    caption: GPS position from satellite ranges. On this build it held about 1 metre in loiter.
 thumb:
   type: image
   src: /images/projects/drone.gif
-  alt: Autonomous Drone with Pixhawk
+  alt: The F450 drone in flight
 ---
-
 ## Dividing the work
 
 An autonomous drone is two computers that must not fight each other:
 
-1. **Hard real-time stabilization**: 400 Hz IMU attitude corrections, PID loops, ESC commanding. This belongs to the **Pixhawk** running ArduPilot. Glitches here mean a crash.
-2. **High-level autonomy**: computer vision, waypoint generation, sensor recording. This belongs to a **Raspberry Pi 4B** companion computer, where a Linux environment is worth more than milliseconds.
+1. **Hard real-time stabilization**: 400 Hz IMU attitude corrections, PID loops, ESC commands. This belongs to the **Pixhawk** running ArduPilot. A glitch here is a crash.
+2. **High-level autonomy**: computer vision, waypoint generation, sensor recording. This belongs to a **Raspberry Pi 4B** companion computer, where a full Linux environment is worth more than milliseconds.
 
-Everything else in the build is about keeping those two halves in sync.
+The rest of the build is about keeping those two halves in sync.
 
-## Why a hardware UART, and the wiring
+## Why a hardware UART
 
-USB adapters are the convenient option, and they're fragile: latency under load and connector creep from vibration. The robust option is a **hardware UART** between the Pi's GPIO (TX/RX) and the Pixhawk's **TELEM2** port: no hub, no driver, just a null-modem serial link.
+USB adapters are convenient and fragile: latency under load, and connectors that work loose from vibration. The sturdier option is a **hardware UART** between the Pi's GPIO pins (TX/RX) and the Pixhawk's **TELEM2** port: no hub, no driver, just a crossed serial link.
 
-```
+```text
 [Raspberry Pi 4B (GPIO 14 TX · GPIO 15 RX)]
         │            UART @ 57600 baud
         ▼
 [Pixhawk TELEM2 (RX · TX · GND)]
 ```
 
-57600 baud is the sweet spot for MAVLink telemetry here: plenty of bandwidth for waypoint traffic and heartbeat messages.
+57600 baud is enough for waypoint traffic and heartbeat messages.
 
 ## DroneKit: waypoints from Python
 
-With the UART up, the Pi owns the mission. DroneKit + PyMAVLink give the companion computer a plain-Python API over MAVLink:
+With the UART up, the Pi owns the mission. DroneKit and PyMAVLink give the companion computer a plain Python API over MAVLink:
 
 ```python
 from dronekit import connect, Command, VehicleMode
@@ -83,18 +83,24 @@ def upload_waypoint_mission(waypoints):
     cmds.upload()
 ```
 
-This is the pattern that makes computer vision missions possible at all: the Pi flies a GPS grid while the Pixhawk absorbs the real-time responsibility, and both sides see the same mission state.
+This split is what makes vision missions workable: the Pi plans and flies a GPS grid, the Pixhawk carries the real-time load, and both see the same mission state.
 
 ## Vibration is a sensor problem
 
-Motor vibration shakes more than the frame. On a camera-carrying drone it produces rolling-shutter artifacts and blur that quietly destroy frame-level detection quality. The fix was a custom **3D-printed vibration-isolated mount** that cradles the Pi and its UART wiring, a small mechanical detail with a large effect on downstream CV accuracy.
+Motor vibration shakes more than the frame. On a camera drone it causes rolling-shutter artifacts and blur that wreck frame-level detection. The fix was a custom **3D-printed vibration-isolated mount** for the Pi and its UART wiring: a small mechanical detail with a large effect on detection quality downstream.
 
 ## Measured results
 
-The drone was tested indoors first, then outdoors, with instrumented loads:
+I tested indoors first, then outdoors with loads hung from the drone on lines of different lengths:
 
-- **GPS accuracy**: loiter and landing stable to roughly **±1 metre**, enough to tag litter coordinates reliably. Cheap GPS is routinely underestimated; for a 'where is the problem' mission it's enough.
-- **Payload**: carried **500 g** with zero degradation in attitude stability. Testing was stopped before the limit to protect the motors, a decision worth copying: a spec is a promise, and pushing it in field tests is how you burn hardware.
-- **Platform role**: this same F450/Pixhawk/Pi stack became the aerial half of the *Autonomous Litter Detection and Recovery System* research project.
+| Line length | 250 g | 500 g |
+| :--- | :--- | :--- |
+| 0.2 m | Minimal oscillation | Minimal oscillation |
+| 2 m | Manageable | Not tested |
+| 4 m | Too much | Not tested |
 
-The recurring theme of the build: nothing about waypoint autonomy is exotic. The minutes go into wiring, mounting, and testing the boring layers, and the exotic part (knowing what to look for) is what the companion computer is for.
+- **Payload**: **500 g** on a short line with minimal oscillation. I stopped testing there to protect the motors. A spec sheet is a promise, and pushing past it in field tests is how you burn hardware.
+- **GPS**: loiter and landing held to about **±1 metre** on average, enough to tag litter coordinates. Cheap GPS gets underestimated; for a "where is the problem" mission it's enough.
+- **Where it went**: this F450, Pixhawk, and Pi stack became the aerial half of my **Autonomous Litter Detection and Recovery System** research project.
+
+Nothing about waypoint autonomy is exotic. The hours go into wiring, mounting, and testing the boring layers, so the companion computer is free for the part that matters: knowing what to look for.

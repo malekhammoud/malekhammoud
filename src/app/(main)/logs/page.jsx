@@ -9,7 +9,7 @@ import { startHereLogs } from '@/lib/site'
 export const metadata = {
   title: 'Logs',
   description:
-    'Notes by Malek Hammoud on robotics, drones, Linux, and running AI locally.',
+    'Build notes by Malek Hammoud on robotics, drones, computer vision, Linux, and running AI locally.',
   alternates: { canonical: '/logs' },
 }
 
