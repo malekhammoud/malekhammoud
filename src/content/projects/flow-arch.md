@@ -5,10 +5,10 @@ subtitle: >-
   An Arch Linux distribution that enforces focus at the compositor, where a
   blocker can't be closed with a hotkey.
 summary: >-
-  Shipped an Arch Linux distribution driven by the Hyprland Wayland compositor
-  with enforced Pomodoro breaks, intention prompts before starting work, a
-  goal-based host/network blocking suite, and a custom Calamares installer.
-  1,300+ downloads and SourceForge Rising Star Award.
+  An Arch Linux distribution on the Hyprland Wayland compositor with enforced
+  Pomodoro breaks, intention prompts before work, goal-based site blocking, and
+  a custom Calamares installer. 1,300+ downloads and a SourceForge Rising Star
+  Award.
 category: Systems / OS
 year: '2026'
 status: PRODUCTION
@@ -17,10 +17,10 @@ metrics:
     value: 1,300+
   - label: Idle Memory
     value: ~380 MB
-  - label: Award
-    value: SourceForge Rising Star
   - label: Desktop
     value: Hyprland (Wayland)
+  - label: Award
+    value: SourceForge Rising Star
 badge: 1,300+ Downloads · SourceForge Rising Star Award
 featured: true
 media:
@@ -32,54 +32,53 @@ media:
       - src: /videos/flowarch.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: >
-      Flow Arch desktop session: Hyprland Wayland session with custom intention
-      prompts and session management.
+    caption: >-
+      A Flow Arch session on Hyprland with intention prompts and session
+      management.
 thumb:
   type: image
   src: /videos/flowarch.poster.jpg
-  alt: Flow Arch OS
+  alt: Flow Arch desktop
 stack:
-  - Arch Linux
-  - Hyprland
-  - Wayland
+  - Arch Linux / archiso
+  - Hyprland (Wayland)
   - Python
   - QML / Qt
   - SDDM
-  - hosts_manager
-  - Calamares / archiso
+  - Calamares
 links:
-  - label: Official Website
+  - label: Website
     href: 'https://flowarch-os.github.io/'
-  - label: SourceForge Page
+  - label: SourceForge
     href: 'https://sourceforge.net/projects/flow-arch/'
   - label: Technical Log
     href: /logs/flow-arch
 caseStudyText:
   problem: >-
-    Every focus tool I'd used ran inside the environment it was supposed to be
-    protecting you from. A browser extension or menu-bar blocker is one hotkey
-    or pkill away from being disabled, because it lives at the same permission
-    level as the distractions. Real enforcement belongs in the compositor and
-    session manager, which control the screen before any app gets a say.
+    Every focus tool I'd used ran inside the environment it was meant to
+    protect you from. A browser extension or menu-bar blocker is one hotkey or
+    pkill away from being disabled, because it runs at the same permission level
+    as the distractions. Enforcement belongs in the compositor and session
+    manager, which control the screen before any app does.
   constraint: >-
     Strangers install an OS on hardware I've never seen. It has to boot cleanly
-    on Intel, AMD, and NVIDIA, survive Arch's rolling release, and be
-    reproducible enough to build in CI, while the focus machinery itself has
-    to be config-driven (goals, blocklists, themes in one settings JSON), not
-    hard-coded.
+    on Intel, AMD, and NVIDIA, survive Arch's rolling release, and build
+    reproducibly in CI. The focus tooling also had to be config-driven (goals,
+    blocklists, and themes in one settings JSON), not hard-coded.
   whatIBuilt: >-
-    A session_manager.py at the center: it applies per-goal themes and hosts
-    blocklists, closes distracting tabs by matching window titles against a
-    session keyword list (plus a hyprctl socket for instant checks), screen-
-    samples windows with grim for an HSV "visual guard," and enforces Pomodoro
-    breaks by re-locking hyprlock when you unlock early. An optional
-    shutdown_script throws a feedback prompt into ~/session_logs.jsonl and
-    then powers the machine off at deadline. Around it: a full archiso build
-    with a Calamares shellprocess finalizer that enables sddm and NetworkManager
-    and installs the theme. The result is a distribution-level focus suite in a
-    lean 380 MB idle session.
+    session_manager.py sits at the centre. It applies per-goal themes and hosts
+    blocklists, closes distracting windows by matching their titles against a
+    session keyword list (with a hyprctl socket for instant checks), samples the
+    screen with grim for an HSV-based visual guard, and enforces Pomodoro breaks
+    by re-locking hyprlock if you unlock early. An optional shutdown script asks
+    for session feedback, logs it to ~/session_logs.jsonl, and powers the
+    machine off at the deadline.
+
+
+    Around it is a full archiso build with a Calamares shellprocess step that
+    enables SDDM and NetworkManager and installs the theme. The whole session
+    idles at about 380 MB.
   outcome: >-
-    1,300+ downloads, a SourceForge Rising Star Award for community adoption, and
-    a working answer to "enforce focus where it can't be clicked away."
+    1,300+ downloads and a SourceForge Rising Star Award. Focus is enforced
+    below the apps, where it can't be clicked away.
 ---

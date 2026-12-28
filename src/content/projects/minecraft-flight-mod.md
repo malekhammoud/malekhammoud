@@ -1,26 +1,25 @@
 ---
-# TODO(confirm): confirm the Modrinth vs CurseForge download split.
+# TODO(confirm): the Modrinth vs CurseForge download split, and add a CurseForge link if the mod is listed there.
 slug: minecraft-flight-mod
-title: Aerodynamics Flight Physics Engine
-subtitle: A real-time flight physics engine as a Minecraft Fabric mod.
+title: 'PlaneCraft: Flight Physics for Minecraft'
+subtitle: A Minecraft Fabric mod with planes that take off, stall, and land on their own physics.
 summary: >-
   A Minecraft Fabric mod that makes planes lift off, stall, and glide using a
-  custom server-side PlaneEntity speed model with throttle/drag, graded
-  landings, and NBT-persisted speed. 1,200+ downloads across Modrinth and
-  CurseForge.
+  custom server-side speed model with throttle, drag, graded landings, and
+  speed saved across sessions. 1,200+ downloads across Modrinth and CurseForge.
 category: Games / Physics
 year: '2025'
 status: OPEN SOURCE
 metrics:
   - label: Downloads
-    value: '1,200+ (Modrinth + CurseForge)'
+    value: 1,200+ (Modrinth + CurseForge)
   - label: Physics Model
-    value: Speed-Based Lift & Stall
-  - label: Engine
-    value: 100% Java (Fabric)
-  - label: Gearbox
+    value: Speed-based lift and stall
+  - label: Mod Loader
+    value: Fabric (Java)
+  - label: Game Version
     value: Minecraft 1.20.2
-badge: '1,200+ Downloads · Java Flight Engine'
+badge: 1,200+ Downloads · Fabric Mod
 featured: false
 media:
   - type: video
@@ -29,50 +28,50 @@ media:
       - src: /videos/plane.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: >
-      Real-time flight simulation showing lift, drag, and throttle dynamics in
-      Minecraft.
+    caption: A PlaneCraft flight showing takeoff, throttle, and drag in Minecraft.
 thumb:
   type: image
   src: /videos/plane.poster.jpg
-  alt: Minecraft Flight Mod
+  alt: PlaneCraft plane in flight
 stack:
   - Java 21
   - Fabric API
-  - Minecraft Modding
-  - Entity Tick Loop
+  - Minecraft modding
+  - Entity tick loop
 links:
-  - label: YouTube Demo
-    href: 'https://www.youtube.com/watch?v=XpVNSnGqamM'
   - label: Modrinth
     href: 'https://modrinth.com/mod/planecraft'
-  - label: GitHub Repository
+  - label: YouTube Demo
+    href: 'https://www.youtube.com/watch?v=XpVNSnGqamM'
+  - label: GitHub
     href: 'https://github.com/malekhammoud/PlaneCraft'
   - label: Engineering Log
     href: /logs/minecraft-flight-mod
 caseStudyText:
   problem: >-
-    Minecraft has no aerodynamics: entities either fall or float, so nothing
-    flies because of its speed or geometry. Building an aircraft that takes
-    off, stalls, and lands means writing flight simulation inside the game's
-    own simulation: a server-side entity, ticked 20 times per second.
+    Minecraft has no aerodynamics. Entities either fall or float, so nothing
+    flies because of its speed. A plane that takes off, stalls, and lands means
+    writing a flight model inside the game's own simulation: a server-side
+    entity ticked 20 times a second.
   constraint: >-
-    Physics runs inside Minecraft's fixed 20-tps server tick, so there's no
-    60 FPS loop to borrow. Multiplayer adds a second trouble: the client
+    Physics runs inside Minecraft's fixed 20-tick-per-second server loop, with
+    no 60 FPS loop to borrow. Multiplayer adds a second problem: the client
     predicts the plane while the server stays authoritative, so any
     disagreement shows up as stutter or teleporting. The model had to be a
-    scalar (speed) that both sides can integrate identically.
+    single value (speed) that both sides integrate the same way.
   whatIBuilt: >-
-    A custom PlaneEntity replaces vanilla gravity with a speed model: throttle
-    (W) accrues speed with acceleration and air/ground drag; lift engages once
-    speed crosses a takeoff threshold, and sinking intensifies below a stall
-    threshold. A/D yaw at 2.8°/tick, mouse pitch interpolates to ±45°. Ground
-    acceleration is validated against actual displacement so walls can't be
-    outrun, landings are graded by impact velocity, and riders get Slow Falling
-    + Resistance while mounted to kill phantom fall damage. Speed persists to
-    NBT across saves.
+    A custom PlaneEntity replaces vanilla gravity with a speed model. Throttle
+    (W) builds speed against air and ground drag; lift engages once speed
+    crosses a takeoff threshold, and the plane sinks faster below a stall
+    threshold. A/D yaws at 2.8° per tick and mouse pitch eases toward ±45°.
+
+
+    Ground acceleration is checked against actual displacement, so speed only
+    builds when the plane moves; landings are graded by impact velocity, and riders
+    get Slow Falling and Resistance while mounted so they don't take phantom fall
+    damage. Speed is saved to NBT, so it persists across saves.
   outcome: >-
-    1,200+ downloads across Modrinth and CurseForge for a flyable plane built
-    on the same lift, stall, and throttle physics flight mods rely on, running
-    entirely inside Minecraft's server simulation.
+    1,200+ downloads across Modrinth and CurseForge for a flyable plane with
+    lift, stall, and throttle, running entirely inside Minecraft's server
+    simulation.
 ---

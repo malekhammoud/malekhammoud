@@ -1,27 +1,26 @@
 ---
-# TODO(confirm): confirm the split of work with João Santos on Posture Pal.
+# TODO(confirm): the split of work with João Santos. Current copy says Malek built the Express-to-serial bridge and the Pico side.
 slug: posture-pal
 title: 'Posture Pal: Real-Time Posture Corrector'
-subtitle: Posture detection wired to hardware feedback via a Nuxt UI and serial bridge.
+subtitle: Slouch detection wired to a mist spray through a web app and a serial bridge.
 summary: >-
-  A posture-correction system: a vision program detects slouching and reports
-  posture quality, an Express bridge maps "good" vs "bad" to an on/off serial
-  command, and a Nuxt web app controls it all. A mist-spray solenoid provides
-  the physical nudge. Built with João Santos; I built the Express-to-serial
-  bridge and Pico side.
+  A posture corrector built with João Santos: a vision program rates posture,
+  an Express bridge turns good or bad into an on/off serial command, and a
+  Raspberry Pi Pico fires a mist-spray solenoid when you slouch. A Nuxt web app
+  controls it.
 category: Hardware / AI
 year: '2024'
 status: RESEARCH
 metrics:
-  - label: Control UI
-    value: Nuxt Web App
-  - label: Bridge
-    value: Express → Serial
   - label: Feedback
-    value: Solenoid Mist Spray
+    value: Solenoid mist spray
+  - label: Bridge
+    value: Express → serial
   - label: Embedded
     value: Raspberry Pi Pico
-badge: Hardware & Computer Vision
+  - label: Control UI
+    value: Nuxt web app
+badge: Prototype · Vision + Hardware
 featured: false
 media:
   - type: video
@@ -32,43 +31,46 @@ media:
       - src: /videos/posture.mp4
         type: video/mp4
     ratio: 'aspect-[16/9]'
-    caption: >-
-      Posture Pal detecting a slouch and triggering a mist spray.
+    caption: Posture Pal detecting a slouch and triggering the mist spray.
 thumb:
   type: image
   src: /videos/posture.poster.jpg
   alt: Posture Pal
 stack:
-  - Python / Computer Vision
+  - Python / computer vision
   - Nuxt
   - Express
-  - Serial Communication
+  - Serial (serialport)
   - Raspberry Pi Pico
 links:
-  - label: GitHub Repository
+  - label: GitHub (João Santos)
     href: 'https://github.com/joaoP-santos/posturepal'
-  - label: Project Mirror
+  - label: GitHub (Mirror)
     href: 'https://github.com/malekhammoud/posturepal'
 caseStudyText:
   problem: >-
-    Desk workers slouch for hours and ignore passive on-screen reminders. The
-    feedback loop only works if it's physical and immediate: a spray, not a
-    popup.
+    People slouch at their desks for hours and tune out on-screen reminders.
+    The bet: a nudge works when it's physical and immediate, a spray instead of
+    a popup.
   constraint: >-
-    The vision side and the actuator side are completely different stacks: pose
-    detection runs where the camera is, the solenoid lives on a microcontroller,
-    and a human wants to toggle and tune the whole thing. The pieces had to talk
-    over plain serial with one clear signal.
+    The vision side and the actuator side are different stacks. Pose detection
+    runs where the camera is, the solenoid sits on a microcontroller, and a
+    person needs to switch it on and tune it. The pieces had to talk over plain
+    serial with one clear signal.
   whatIBuilt: >-
-    A system in three layers. A companion vision program estimates posture
-    quality continuously. An Express server exposes POST /posture (app.cjs):
-    it receives { postureQuality } and translates it ("Good" sends 'off',
-    anything else sends 'on') via the serialPort module to the embedded side,
-    where a Raspberry Pi Pico program controls the actuator. A Nuxt web UI
-    drives the workflow and sits in front of the Express bridge. Earlier
-    iterations included dedicated pico firmware over serial before the protocol
-    was simplified to the single on/off message.
+    My part: the Express-to-serial bridge and the Pico side. Built with João
+    Santos.
+
+
+    The system has three layers. A vision program rates posture continuously.
+    An Express server exposes POST /posture (app.cjs), receives
+    { postureQuality }, and translates it ("Good" sends 'off', anything else
+    sends 'on') through the serialport module to a Raspberry Pi Pico program
+    that drives the solenoid. A Nuxt web UI sits in front of the bridge and runs
+    the workflow. Earlier versions ran dedicated Pico firmware over serial
+    before the protocol was simplified to the single on/off message.
   outcome: >-
-    A working hardware-in-the-loop prototype: detection crosses the wire, the
-    solenoid fires, and the whole thing is tunable from a browser.
+    A working hardware-in-the-loop prototype: a slouch is detected, the signal
+    crosses the wire, the solenoid fires, and the whole thing is controlled from
+    a browser.
 ---
