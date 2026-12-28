@@ -3,7 +3,7 @@ export const profile =
   'Product Systems Engineer. I make sensors, models, and services work as one system, and ship them end to end: autonomy and embedded stacks, data pipelines, and production web platforms. Three hackathon awards, a Canada-Wide Science Fair medal, two internships, and a Linux distribution with 1,300+ downloads.'
 
 export const links = [
-  { label: 'malekhammoud.com', href: 'https://malekhammoud.com', primary: true },
+  { label: 'malekhammoud.com', href: 'https://www.malekhammoud.com', primary: true },
   { label: 'linkedin.com/in/malekhammoud', href: 'https://www.linkedin.com/in/malekhammoud/' },
   { label: 'github.com/malekhammoud', href: 'https://github.com/malekhammoud' },
   { label: 'devpost.com/malekhammoud', href: 'https://devpost.com/malekhammoud' },
@@ -26,7 +26,7 @@ export const skills = [
   {
     label: 'Systems & Embedded',
     items: [
-      'Linux (Arch/Debian)',
+      'Linux (Arch, Debian, Ubuntu)',
       'QNX/RTOS',
       'ROS2',
       'ArduPilot/MAVLink',
@@ -54,8 +54,8 @@ export const skills = [
       'Computer Vision (YOLOv5, PyTorch, TensorFlow Lite)',
       'Multimodal LLMs',
       'Local LLM Inference (MLX-LM)',
-      'Scikit-learn',
-      'Pandas',
+      'scikit-learn',
+      'pandas',
     ],
   },
   {
@@ -101,7 +101,7 @@ export const experience = [
     start: 'Sep 2024',
     end: 'Jan 2025',
     notes: [
-      'Owned a full-stack internal enterprise web application end-to-end, from design through production deployment, becoming the team’s primary point of contact for the system post-launch.',
+      'Owned a full-stack internal enterprise web application end to end, from design through production deployment, and became the team’s primary point of contact for it after launch.',
       'Architected a reusable React component library in Storybook, cutting duplicate UI work across features and standardizing front-end patterns for the rest of the team.',
       'Managed PostgreSQL schema migrations in an Agile workflow, keeping releases backward-compatible with zero downtime.',
     ],
@@ -120,9 +120,9 @@ export const projects = [
     href: 'https://github.com/malekhammoud/Drone-Sim',
     hrefLabel: 'Source',
     notes: [
-      'Led infrastructure and integration for a 4-person team (Dominion Dynamics sponsor track winner) building a fleet-wide search system that autonomously located a moving vessel in a live Gazebo/ArduPilot Arctic simulation.',
+      'Led infrastructure and integration for a 4-person team building a fleet-wide search system that autonomously located a moving vessel in a live Gazebo/ArduPilot Arctic simulation.',
       'Built arcticlib, a shared telemetry/vision abstraction over MAVLink with one synchronized simulation clock, letting three teammates build detection, tracking, and planning in parallel with zero integration conflicts.',
-      'Engineered pixel-to-GPS geolocation via camera-ray trigonometry and WGS84 geodesics, calibrating sensor mount angle to cut median localization error from 79m to 38m, then to 12.4m (2.2m best) after a fixed-wing-to-quadcopter handoff.',
+      'Engineered pixel-to-GPS geolocation via camera-ray trigonometry and WGS84 geodesics, calibrating sensor mount angle to cut median localization error from 79 m to 38 m, then to 12.4 m (2.2 m best) after a fixed-wing-to-quadcopter handoff.',
     ],
   },
   {
@@ -158,7 +158,7 @@ export const projects = [
   {
     group: 'Autonomous & Embedded Systems',
     name: 'Basil Home AI (Smart Appliance Prototype)',
-    accolade: 'Hack the 6ix Winner',
+    accolade: 'Deloitte “Best Use of AI for Green”, Hack the 6ix 2025',
     role: 'Co-Creator & Embedded/AI Developer',
     stack: 'QNX RTOS, YOLOv5, Multimodal LLMs',
     start: 'Jul 2025',
@@ -167,13 +167,12 @@ export const projects = [
     hrefLabel: 'basilhome.ca',
     notes: [
       'Engineered an AI smart appliance system on QNX RTOS/Raspberry Pi, training YOLOv5 vision models for real-time inventory tracking and integrating multimodal LLM pipelines for expiry-ranked recipe generation.',
-      'Awarded Deloitte’s “Best Use of AI for Green” at Hack the 6ix for embedded resource efficiency and practical utility.',
     ],
   },
   {
     group: 'Software Platforms & Data',
     name: 'IsMyTripSafe',
-    accolade: 'Full-Stack / Automated Data Pipeline',
+    accolade: 'Live, 2,000+ Monthly Users (Oct 2026)',
     role: 'Creator & Lead Developer',
     stack: 'Python, Web Scraping, Programmatic SEO',
     start: '2026',
@@ -197,7 +196,6 @@ export const projects = [
     hrefLabel: 'flowarch-os.github.io',
     notes: [
       'Engineered a custom Arch Linux distribution with 1,300+ downloads, built with Arch ISO tooling and the Calamares installer and designed around enforced focus at the compositor level rather than an app-level timer.',
-      'Awarded the SourceForge Rising Star Award for rapid open-source community adoption and distribution stability.',
     ],
   },
   {
@@ -210,7 +208,7 @@ export const projects = [
     start: 'Nov 2026',
     end: null,
     href: 'https://devpost.com/software/x-c90m7s',
-    hrefLabel: 'devpost',
+    hrefLabel: 'Devpost',
     notes: [
       'Co-built a CVE exploit-likelihood ranker (time-safe gradient-boosted model plus IBM Granite text embeddings) scoring 72,670 CVEs; in a 2025 backtest it reached AUC 0.874 against 0.707–0.768 for CVSS and EPSS baselines.',
       'Audited the data for leakage (NVD fields that gave away exploited CVEs) and validated with shuffled-label controls near chance, so reported results reflect only what a security team would have known at the time.',
@@ -219,7 +217,7 @@ export const projects = [
 ]
 
 export const securityResearch = [
-  'Independently run authorized Bugcrowd engagements against AI agents, MCP servers, and production APIs, applying VRT/CVSS 3.1 methodology in human-written disclosure reports.',
+  'Run authorized Bugcrowd engagements against AI agents, MCP servers, and production APIs, rating findings with VRT and CVSS 3.1 in hand-written disclosure reports.',
   'Intercom (Fin AI): zero-click PII exfiltration via indirect prompt injection in markdown rendering; triaged and awarded.',
   'LaunchDarkly: independently found a broken-access-control flaw exposing webhook signing secrets to low-privileged roles.',
   'Recorded Future MCP: prompt-injection chain into privileged write operations; active engagement.',
@@ -256,10 +254,10 @@ export const awards = [
     label: 'Hackathons & Industry',
     items: [
       '1st Place, Dominion Dynamics Track, Hack the North 2026',
-      'Finalist (Top 32 of 250+), Hack the North 2025',
       '3rd Place, Sheridan Datathon 2026',
+      'Rising Star Award, SourceForge 2026 (Flow Arch)',
+      'Finalist (Top 32 of 250+), Hack the North 2025',
       'Winner, Deloitte “Best Use of AI for Green”, Hack the 6ix 2025',
-      'Rising Star Award, SourceForge (Flow Arch)',
     ],
   },
   {

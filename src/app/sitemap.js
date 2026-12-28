@@ -15,11 +15,10 @@ const STATIC_ROUTES = [
 ]
 
 export default async function sitemap() {
-  const now = new Date()
-
+  // No lastModified on routes without a real edit date: stamping every URL
+  // with the build time tells crawlers nothing and teaches them to ignore it.
   const entries = STATIC_ROUTES.map((route) => ({
     url: `${siteConfig.url}${route.path}`,
-    lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }))
@@ -29,7 +28,6 @@ export default async function sitemap() {
     entries.push(
       ...projects.map((project) => ({
         url: `${siteConfig.url}/projects/${project.slug}`,
-        lastModified: now,
         changeFrequency: 'monthly',
         priority: 0.8,
       })),
@@ -43,7 +41,7 @@ export default async function sitemap() {
     entries.push(
       ...logs.map((log) => ({
         url: `${siteConfig.url}/logs/${log.slug}`,
-        lastModified: log.date ? new Date(log.date) : now,
+        ...(log.date ? { lastModified: new Date(log.date) } : {}),
         changeFrequency: 'monthly',
         priority: 0.7,
       })),

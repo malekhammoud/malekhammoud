@@ -60,3 +60,18 @@ export function socialMetadata({ title, description, path, image, type = 'articl
     },
   }
 }
+
+/**
+ * Full metadata for a top-level page: title, description, canonical, and a
+ * social card that points at this page instead of inheriting the homepage's
+ * og:url and og:title from the root layout.
+ */
+export function pageMetadata({ title, description, path, image, type = 'website' }) {
+  const socialTitle = `${title} | ${siteConfig.name}`
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    ...socialMetadata({ title: socialTitle, description, path, image, type }),
+  }
+}

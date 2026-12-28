@@ -1,10 +1,15 @@
 import { Container } from '@/components/Container'
 import { Wordmark } from '@/components/Wordmark'
+import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
 
 export const metadata = {
-  title: 'Book a call',
-  description: 'Book a 15-minute call with Malek Hammoud.',
+  ...pageMetadata({
+    title: 'Book a 15-minute call',
+    description:
+      'Book a 15-minute call with Malek Hammoud about your business and where AI search fits.',
+    path: '/meet',
+  }),
   robots: { index: false, follow: false },
 }
 
@@ -15,9 +20,6 @@ export default function Meet() {
         <header className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
           <Wordmark className="font-display text-[0.95rem] font-semibold tracking-tight text-ink" />
           <span className="text-xs text-mute">/ Product Systems Engineer</span>
-          <span className="hidden text-xs text-mute sm:inline">
-            / Book a 15-minute call
-          </span>
         </header>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-14">

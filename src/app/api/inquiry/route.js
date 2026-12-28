@@ -9,7 +9,8 @@ export async function POST(request) {
   const str = (value) =>
     typeof value === 'string' ? value.trim() : ''
 
-  const name = str(data?.name).slice(0, 120)
+  // Collapse line breaks so a name can't spill into the email subject.
+  const name = str(data?.name).replace(/[\r\n]+/g, ' ').slice(0, 120)
   const email = str(data?.email).slice(0, 254)
   const message = str(data?.message).slice(0, 5000)
   const honeypot = str(data?.company_website)
