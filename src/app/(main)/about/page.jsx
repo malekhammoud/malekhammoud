@@ -9,7 +9,7 @@ import { contactLinks, siteConfig } from '@/lib/site'
 export const metadata = pageMetadata({
   title: 'About',
   description:
-    'Malek Hammoud, a first-year McMaster CS student in Hamilton, ON: robots, a Linux distribution, two internships, a failed startup, a travel-safety site, and GEO work for clients.',
+    'Malek Hammoud, a first-year McMaster CS student in Hamilton, ON: robots, a Linux distribution, two internships, a failed startup, a travel-safety site, and AI search work for clients.',
   path: '/about',
   type: 'profile',
 })
@@ -79,7 +79,7 @@ const chapters = [
   {
     year: 'Now',
     heading: 'Currently.',
-    body: 'I’m in first-year computer science at McMaster. Most weeks I’m maintaining Flow Arch, building GEO systems for clients, running LLMs locally with MLX so data never leaves the machine, and writing up the hard parts in the logs. I’m open to select client projects and Summer 2027 roles.',
+    body: 'I’m in first-year computer science at McMaster. Most weeks I’m maintaining Flow Arch, building AI search systems for clients, running LLMs locally with MLX so data never leaves the machine, and writing up the hard parts in the logs. I’m open to select client projects and Summer 2027 roles.',
   },
 ]
 
@@ -329,7 +329,7 @@ export default function About() {
               />
             </h2>
             <p className="mt-5 max-w-[48ch] text-base leading-relaxed text-surface/80">
-              I take on select client projects (GEO systems, product
+              I take on select client projects (AI search systems, product
               engineering, data and autonomous systems) and I’m looking for
               Summer 2027 roles. Tell me what you’re building and I’ll tell you
               straight whether I’m the right person.

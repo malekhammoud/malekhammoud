@@ -119,7 +119,7 @@ export default function Home() {
               />
               <span>
                 Open to select{' '}
-                <Link href="/geo" className="undraw text-ink">
+                <Link href="/ai-search" className="undraw text-ink">
                   client projects
                 </Link>{' '}
                 and a{' '}
@@ -235,10 +235,10 @@ export default function Home() {
             <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-ink">
               I&apos;m Malek, a first-year computer science student at McMaster. Right
               now I&apos;m maintaining Flow Arch, building{' '}
-              <Link href="/geo" className="undraw">
-                GEO
+              <Link href="/ai-search" className="undraw">
+                AI search
               </Link>{' '}
-              (generative engine optimization) systems for clients, running LLMs
+              systems that get clients named in ChatGPT answers, running LLMs
               on my own hardware so data stays local, and writing up the hard
               parts. My first computer was a Chromebook
               that wouldn&apos;t let me install Python. Getting around that led

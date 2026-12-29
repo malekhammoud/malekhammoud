@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
 
 /*
-  /geo: the client page for GEO (generative engine optimization) work.
+  /ai-search: the client page for AI search optimization (also called GEO).
   The homepage stays recruiter-facing; this page sells to businesses.
 
   Every number here must be checkable. Edit the constants below, not the JSX.
@@ -77,8 +77,8 @@ const method = [
 
 const faqs = [
   {
-    q: 'What is GEO?',
-    a: 'Generative engine optimization: making your business the one AI assistants name and link when someone asks a question you can answer. SEO gets you ranked. GEO gets you quoted.',
+    q: 'What is AI search optimization?',
+    a: 'Making your business the one AI assistants name and link when someone asks a question you can answer. You may also see it called GEO, generative engine optimization. SEO gets you ranked. This gets you quoted.',
   },
   {
     q: 'Why does it matter now?',
@@ -99,12 +99,12 @@ const faqs = [
 ]
 
 const description =
-  'Get your business named when customers ask ChatGPT, Perplexity, Gemini and Google AI. GEO by Malek Hammoud, with the method and the measurements in the open.'
+  'Get your business named when customers ask ChatGPT, Perplexity, Gemini and Google AI. AI search optimization by Malek Hammoud, with the method and the measurements in the open.'
 
 export const metadata = pageMetadata({
-  title: 'GEO: get named in AI answers',
+  title: 'AI search: get named in AI answers',
   description,
-  path: '/geo',
+  path: '/ai-search',
 })
 
 function JsonLd() {
@@ -112,10 +112,11 @@ function JsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: 'Generative engine optimization (GEO)',
-      serviceType: 'Generative engine optimization',
+      name: 'AI search optimization',
+      alternateName: 'Generative engine optimization (GEO)',
+      serviceType: 'AI search optimization',
       description,
-      url: `${siteConfig.url}/geo`,
+      url: `${siteConfig.url}/ai-search`,
       areaServed: [
         { '@type': 'Country', name: 'Canada' },
         { '@type': 'Country', name: 'United States' },
@@ -169,7 +170,7 @@ export default function Geo() {
 
       <Container>
         <section className="pb-12 pt-10 sm:pb-16 sm:pt-14">
-          <Prompt>geo --for your-business</Prompt>
+          <Prompt>ai-search --for your-business</Prompt>
           <h1
             className="display-wide mt-5 max-w-[18ch] font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink"
           >
@@ -195,7 +196,7 @@ export default function Geo() {
             </span>
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Button href="/meet" track="geo-hero">
+            <Button href="/meet" track="ai-search-hero">
               Book a 15-minute call
             </Button>
             <a
@@ -288,7 +289,7 @@ export default function Geo() {
 
       <Container>
         <section className="border-t border-rule py-12 sm:py-16">
-          <Prompt>./geo --help</Prompt>
+          <Prompt>./ai-search --help</Prompt>
           <h2 className="mt-3">
             <TtyText
               text={'HOW IT\nWORKS.'}
@@ -442,7 +443,7 @@ export default function Geo() {
               Book a 15-minute call
             </Link>
             <a
-              href={`mailto:${siteConfig.email}?subject=GEO`}
+              href={`mailto:${siteConfig.email}?subject=AI%20search`}
               className="undraw font-display text-sm font-semibold text-surface"
             >
               Or email me

@@ -58,6 +58,7 @@ const nextConfig = {
       { source: '/articles/:slug*', destination: '/logs/:slug*', permanent: true },
       { source: '/CV.pdf', destination: '/resume.pdf', permanent: true },
       { source: '/services', destination: '/projects', permanent: true },
+      { source: '/geo', destination: '/ai-search', permanent: true },
       { source: '/booking', destination: '/contact', permanent: true },
       { source: '/thank-you', destination: '/contact', permanent: true },
       {
