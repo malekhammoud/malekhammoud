@@ -12,7 +12,8 @@ const labelClass = 'block font-display text-sm font-semibold text-ink'
 
 export function ContactForm() {
   const [state, setState] = useState('idle')
-  const [fallback, setFallback] = useState(null)
+  const [draft, setDraft] = useState(null)
+  const [copied, setCopied] = useState(false)
 
   async function onSubmit(event) {
     event.preventDefault()
@@ -22,7 +23,7 @@ export function ContactForm() {
     if (data.company_website) return
 
     setState('sending')
-    setFallback(null)
+    setDraft(null)
 
     try {
       const response = await fetch('/api/inquiry', {
@@ -34,18 +35,15 @@ export function ContactForm() {
       setState('sent')
     } catch {
       setState('error')
-      const subject = `Hello from ${data.name || 'your website'}`
+      setCopied(false)
+      const subject = `Website note from ${data.name || 'your site'}`
       const body = [
         data.message || '',
         '',
-        data.name || '',
-        data.email || '',
+        `Name: ${data.name || ''}`,
+        `Email: ${data.email || ''}`,
       ].join('\n')
-      setFallback(
-        `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-          subject,
-        )}&body=${encodeURIComponent(body)}`,
-      )
+      setDraft({ subject, body })
     }
   }
 
@@ -127,7 +125,7 @@ export function ContactForm() {
         </span>
       </div>
 
-      {state === 'error' && (
+      {state === 'error' && draft && (
         <div
           role="alert"
           className="border border-edge bg-panel p-4 text-sm leading-relaxed text-ink"
@@ -136,17 +134,63 @@ export function ContactForm() {
             The form couldn’t send from here.
           </p>
           <p className="mt-1 text-mute">
-            Your note is still here. Open it as an email instead, or send it
-            directly to {siteConfig.email}.
+            Your note is still here. Open it in your email and send it to{' '}
+            {siteConfig.email}.
           </p>
-          {fallback && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
-              href={fallback}
-              className="undraw mt-3 inline-block font-display text-sm font-semibold text-accent"
+              href={`https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(siteConfig.email)}&subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pixel-shadow inline-flex items-center rounded bg-ink px-4 py-2.5 font-display text-sm font-semibold text-surface transition hover:bg-accent"
             >
-              Open email draft
+              Open in Outlook
             </a>
-          )}
+            <a
+              href={`https://outlook.office.com/mail/deeplink/compose?to=${encodeURIComponent(siteConfig.email)}&subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="undraw font-display text-sm font-semibold text-accent"
+            >
+              Work or school Outlook
+            </a>
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(
+                    `To: ${siteConfig.email}\nSubject: ${draft.subject}\n\n${draft.body}`,
+                  )
+                  setCopied(true)
+                  window.setTimeout(() => setCopied(false), 2200)
+                } catch {
+                  setCopied(false)
+                }
+              }}
+              className="cursor-pointer undraw font-display text-sm font-semibold text-ink"
+            >
+              {copied ? 'Copied' : 'Copy message'}
+            </button>
+          </div>
+          <p className="mt-3 font-mono text-[10px] text-mute">
+            Gmail user?{' '}
+            <a
+              href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteConfig.email)}&su=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="undraw text-ink"
+            >
+              Open in Gmail
+            </a>
+            . Or use your{' '}
+            <a
+              href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}
+              className="undraw text-ink"
+            >
+              default mail app
+            </a>
+            .
+          </p>
         </div>
       )}
     </form>
