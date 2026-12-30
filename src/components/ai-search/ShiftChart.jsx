@@ -97,15 +97,6 @@ export function ShiftChart() {
         >
           75%+
         </text>
-        <text
-          x="444"
-          y="99"
-          textAnchor="end"
-          fontSize="11"
-          className="font-mono fill-mute"
-        >
-          projected by 2028
-        </text>
 
         {/* X axis */}
         {[
