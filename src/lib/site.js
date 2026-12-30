@@ -119,7 +119,6 @@ export const startHereLogs = ['shadow-stalker']
 
 export const contactLinks = [
   { label: 'Contact', href: '/contact' },
-  { label: 'Email', href: `mailto:${siteConfig.email}` },
   { label: 'GitHub', href: siteConfig.socials.github, external: true },
   { label: 'LinkedIn', href: siteConfig.socials.linkedin, external: true },
   { label: 'Devpost', href: siteConfig.socials.devpost, external: true },

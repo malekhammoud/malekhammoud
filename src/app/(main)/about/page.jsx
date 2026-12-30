@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
+import { CopyEmail } from '@/components/CopyEmail'
 import { MaterializeMedia } from '@/components/MaterializeMedia'
 import { TtyText } from '@/components/TtyText'
 import { pageMetadata } from '@/lib/og'
@@ -25,7 +26,7 @@ function PersonJsonLd() {
       url: siteConfig.url,
       image: `${siteConfig.url}/images/portrait.webp`,
       jobTitle: siteConfig.tagline,
-      email: `mailto:${siteConfig.email}`,
+      email: siteConfig.email,
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Hamilton',
@@ -194,16 +195,7 @@ export default function About() {
                   ['Now', 'First-year CS (Co-op) at McMaster'],
                   ['Open to', 'Client projects, Summer 2027 roles'],
                   ['Based in', siteConfig.location],
-                  [
-                    'Email',
-                    <a
-                      key="email"
-                      href={`mailto:${siteConfig.email}`}
-                      className="undraw break-words"
-                    >
-                      {siteConfig.email}
-                    </a>,
-                  ],
+                  ['Email', <CopyEmail key="email" className="undraw break-words" />],
                 ].map(([label, value]) => (
                   <div key={label} className="grid grid-cols-[5.5rem_1fr] gap-3">
                     <dt className="font-display text-sm font-semibold text-field">
@@ -334,12 +326,7 @@ export default function About() {
               Summer 2027 roles. Tell me what you’re building and I’ll tell you
               straight whether I’m the right person.
             </p>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="undraw mt-8 inline-block max-w-full break-words font-display text-xl font-semibold leading-snug text-surface underline decoration-surface/30 underline-offset-8 transition hover:decoration-surface sm:text-3xl"
-            >
-              {siteConfig.email}
-            </a>
+            <CopyEmail className="undraw mt-8 max-w-full break-words font-display text-xl font-semibold leading-snug text-surface sm:text-3xl" />
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-end">
@@ -350,7 +337,7 @@ export default function About() {
               Send a note
             </Link>
             {contactLinks
-              .filter((link) => link.label !== 'Email' && link.label !== 'Contact')
+              .filter((link) => link.label !== 'Contact')
               .map((link) => (
                 <a
                   key={link.label}

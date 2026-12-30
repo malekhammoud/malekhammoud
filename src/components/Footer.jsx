@@ -1,6 +1,8 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
 
 import { Container } from '@/components/Container'
+import { CopyEmail } from '@/components/CopyEmail'
 import { Wordmark } from '@/components/Wordmark'
 import { contactLinks, siteConfig } from '@/lib/site'
 
@@ -22,17 +24,24 @@ export function Footer() {
 
           <ul className="flex flex-wrap gap-x-6 gap-y-2 sm:justify-end">
             {contactLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  {...(link.external
-                    ? { target: '_blank', rel: 'noopener noreferrer' }
-                    : {})}
-                  className="undraw font-display text-sm font-medium text-ink transition hover:text-accent"
-                >
-                  {link.label}
-                </Link>
-              </li>
+              <Fragment key={link.label}>
+                <li>
+                  <Link
+                    href={link.href}
+                    {...(link.external
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                    className="undraw font-display text-sm font-medium text-ink transition hover:text-accent"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+                {link.label === 'Contact' && (
+                  <li>
+                    <CopyEmail className="undraw font-display text-sm font-medium text-ink transition hover:text-accent" />
+                  </li>
+                )}
+              </Fragment>
             ))}
           </ul>
         </div>

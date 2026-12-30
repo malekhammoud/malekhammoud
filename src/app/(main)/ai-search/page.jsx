@@ -442,12 +442,12 @@ export default function Geo() {
             >
               Book a 15-minute call
             </Link>
-            <a
-              href={`mailto:${siteConfig.email}?subject=AI%20search`}
+            <Link
+              href="/contact"
               className="undraw font-display text-sm font-semibold text-surface"
             >
-              Or email me
-            </a>
+              Or send a note
+            </Link>
           </div>
         </Container>
       </section>

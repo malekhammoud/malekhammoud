@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { CopyEmail } from '@/components/CopyEmail'
 import { MaterializeMedia } from '@/components/MaterializeMedia'
 import { PixelStage } from '@/components/PixelStage'
 import { ProjectCard } from '@/components/ProjectCard'
@@ -139,12 +140,7 @@ export default function Home() {
               >
                 Résumé (PDF)
               </a>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="undraw font-display text-sm font-semibold text-ink"
-              >
-                Email
-              </a>
+              <CopyEmail className="undraw font-display text-sm font-semibold text-ink" />
             </div>
           </div>
 
@@ -298,12 +294,7 @@ export default function Home() {
               A project, a role, or a question about something I built. Tell me
               a bit and I&apos;ll reply within a working day.
             </p>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="undraw mt-6 inline-block max-w-full break-words font-display text-xl font-semibold leading-snug text-surface sm:text-3xl"
-            >
-              {siteConfig.email}
-            </a>
+            <CopyEmail className="undraw mt-6 max-w-full break-words font-display text-xl font-semibold leading-snug text-surface sm:text-3xl" />
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:flex-col lg:items-end">
             <Link

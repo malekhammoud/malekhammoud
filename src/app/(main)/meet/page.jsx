@@ -1,4 +1,5 @@
 import { Container } from '@/components/Container'
+import { CopyEmail } from '@/components/CopyEmail'
 import { Wordmark } from '@/components/Wordmark'
 import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
@@ -49,12 +50,7 @@ export default function Meet() {
 
             <p className="mt-8 max-w-[30ch] border-t border-rule pt-5 text-sm leading-relaxed text-mute">
               Prefer email?{' '}
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="undraw text-ink"
-              >
-                {siteConfig.email}
-              </a>
+              <CopyEmail className="undraw text-ink" />
             </p>
           </aside>
 

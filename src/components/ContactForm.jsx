@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/Button'
+import { CopyEmail } from '@/components/CopyEmail'
 import { siteConfig } from '@/lib/site'
 
 const fieldClass =
@@ -114,14 +115,7 @@ export function ContactForm() {
           {state === 'sending' ? 'Sending…' : 'Send note'}
         </Button>
         <span className="text-sm text-mute">
-          Or email me directly at{' '}
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="undraw text-ink"
-          >
-            {siteConfig.email}
-          </a>
-          .
+          Or email me directly at <CopyEmail className="undraw text-ink" />.
         </span>
       </div>
 
@@ -135,7 +129,7 @@ export function ContactForm() {
           </p>
           <p className="mt-1 text-mute">
             Your note is still here. Open it in your email and send it to{' '}
-            {siteConfig.email}.
+            <CopyEmail className="undraw text-ink" />.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
             <a
@@ -181,13 +175,6 @@ export function ContactForm() {
               className="undraw text-ink"
             >
               Open in Gmail
-            </a>
-            . Or use your{' '}
-            <a
-              href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(draft.body)}`}
-              className="undraw text-ink"
-            >
-              default mail app
             </a>
             .
           </p>

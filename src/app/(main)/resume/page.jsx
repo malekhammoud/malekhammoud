@@ -2,6 +2,7 @@ import clsx from 'clsx'
 
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { CopyEmail } from '@/components/CopyEmail'
 import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
 import {
@@ -180,12 +181,7 @@ export default function Resume() {
           className="animate-rise mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 font-mono text-xs"
           style={{ animationDelay: '180ms' }}
         >
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="text-accent underline decoration-rule underline-offset-4 transition hover:decoration-accent print-url"
-          >
-            {siteConfig.email}
-          </a>
+          <CopyEmail className="text-accent underline decoration-rule underline-offset-4 transition hover:decoration-accent" />
           {contactLinks.map((link) => (
             <a
               key={link.href}

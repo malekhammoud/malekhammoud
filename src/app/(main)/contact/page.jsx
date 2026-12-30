@@ -1,5 +1,6 @@
 import { ContactForm } from '@/components/ContactForm'
 import { Container } from '@/components/Container'
+import { CopyEmail } from '@/components/CopyEmail'
 import { TtyText } from '@/components/TtyText'
 import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
@@ -38,12 +39,7 @@ export default function Contact() {
             <p className="font-display text-sm font-semibold text-field">
               Prefer email?
             </p>
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="undraw mt-3 inline-block break-words font-body text-xl leading-snug text-ink"
-            >
-              {siteConfig.email}
-            </a>
+            <CopyEmail className="undraw mt-3 break-words font-body text-xl leading-snug text-ink" />
             <p className="mt-4 max-w-[28ch] text-base leading-relaxed text-mute">
               Based in {siteConfig.location} (Eastern Time).
             </p>
