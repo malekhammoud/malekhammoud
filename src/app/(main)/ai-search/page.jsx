@@ -788,7 +788,7 @@ export default function AiSearch() {
             <div className="min-w-0">
               <AgentLoop />
               <p className="mt-4 text-center font-mono text-[10px] leading-relaxed text-fog">
-                I run the system and review the strategy. You get the results.
+                You see the results, not the machinery.
               </p>
             </div>
           </div>
