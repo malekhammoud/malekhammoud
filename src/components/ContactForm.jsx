@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { Button } from '@/components/Button'
 import { CopyEmail } from '@/components/CopyEmail'
@@ -11,10 +11,31 @@ const fieldClass =
 
 const labelClass = 'block font-display text-sm font-semibold text-ink'
 
+// Require a real domain with a dot and at least a two-letter TLD, so
+// something like "malek@example" is caught before the form submits.
+const EMAIL_PATTERN =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/
+
+function isValidEmail(value) {
+  const email = value.trim()
+  if (!email || email.length > 254) return false
+  const [local] = email.split('@')
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) {
+    return false
+  }
+  return EMAIL_PATTERN.test(email)
+}
+
 export function ContactForm() {
   const [state, setState] = useState('idle')
   const [draft, setDraft] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [email, setEmail] = useState('')
+  const [emailTouched, setEmailTouched] = useState(false)
+  const emailRef = useRef(null)
+
+  const emailValid = isValidEmail(email)
+  const showEmailError = emailTouched && !emailValid
 
   async function onSubmit(event) {
     event.preventDefault()
@@ -22,6 +43,12 @@ export function ContactForm() {
     const data = Object.fromEntries(new FormData(form).entries())
 
     if (data.company_website) return
+
+    if (!isValidEmail(String(data.email || ''))) {
+      setEmailTouched(true)
+      emailRef.current?.focus()
+      return
+    }
 
     setState('sending')
     setDraft(null)
@@ -32,6 +59,15 @@ export function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
+      if (response.status === 400) {
+        const body = await response.json().catch(() => ({}))
+        if (body.error === 'invalid_email') {
+          setState('idle')
+          setEmailTouched(true)
+          emailRef.current?.focus()
+          return
+        }
+      }
       if (!response.ok) throw new Error(String(response.status))
       setState('sent')
     } catch {
@@ -78,12 +114,41 @@ export function ContactForm() {
         <label className="block">
           <span className={labelClass}>Email</span>
           <input
+            ref={emailRef}
             name="email"
             type="email"
             required
             autoComplete="email"
+            value={email}
+            onChange={(event) => {
+              setEmail(event.target.value)
+              event.currentTarget.setCustomValidity('')
+            }}
+            onBlur={() => setEmailTouched(true)}
+            onInvalid={(event) => {
+              event.currentTarget.setCustomValidity(
+                event.currentTarget.validity.valueMissing
+                  ? 'Enter your email address.'
+                  : 'Enter a full email address, like name@example.com.',
+              )
+              setEmailTouched(true)
+            }}
+            aria-invalid={showEmailError || undefined}
+            aria-describedby={showEmailError ? 'contact-email-error' : undefined}
             className={fieldClass}
+            style={
+              showEmailError ? { borderColor: 'var(--accent)' } : undefined
+            }
           />
+          {showEmailError && (
+            <span
+              id="contact-email-error"
+              role="alert"
+              className="mt-1.5 block font-mono text-[10px] leading-relaxed text-accent"
+            >
+              Enter a full email, like name@example.com.
+            </span>
+          )}
         </label>
       </div>
 
