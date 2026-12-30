@@ -314,6 +314,19 @@ a:focus-visible .plate {
   transition-delay: 0ms;
 }
 
+/* ── AI search agent loop: a very slow orbit ──────────────────────────────── */
+@keyframes agent-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.agent-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: agent-orbit 48s linear infinite;
+}
+
 /* ── Print: the /resume page is a real document ────────────────────────────── */
 @media print {
   body {
@@ -350,7 +363,8 @@ a:focus-visible .plate {
   .animate-draw-in,
   .status-dot,
   .tty-text-block,
-  .tty-mark.is-playing .tty-mark-block {
+  .tty-mark.is-playing .tty-mark-block,
+  .agent-orbit {
     animation: none !important;
   }
 

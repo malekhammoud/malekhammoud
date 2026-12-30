@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { AgentLoop } from '@/components/ai-search/AgentLoop'
+import { ShiftChart } from '@/components/ai-search/ShiftChart'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { TtyText } from '@/components/TtyText'
@@ -22,70 +24,150 @@ const PILOT_PRICE = null
 const PILOT_SPOTS_LEFT = 3
 const PILOT_SPOTS_TOTAL = 5
 
-const proof = [
-  { value: '2,000+', label: 'Monthly users, Oct 2026' },
-  { value: '1,000+', label: 'City pages, each answering one question' },
-  { value: '0', label: 'Paid ads or manual research' },
-  { value: '4', label: 'Search engines sending visitors' },
+const proofStats = [
+  {
+    value: '30,000',
+    label: 'users, December 2026',
+  },
+  {
+    value: '1,000+',
+    label: 'city pages, each answering one question',
+  },
+  {
+    value: '$0',
+    label: 'spent on ads or manual research',
+  },
+  {
+    value: '0',
+    label: 'domain authority at launch',
+  },
 ]
 
-const built = [
+const proofMechanisms = [
   {
-    title: 'One page per question',
-    body: 'Every city gets its own page that answers “is it safe to go there?” in the first lines, with the score and the reasons underneath. AI engines quote pages that answer cleanly.',
+    title: 'One question per page',
+    body: 'Every city answers “is it safe to go there?” in the first lines, with the score and the reasons underneath.',
   },
   {
     title: 'Named sources on every claim',
-    body: 'US, UK and Canadian travel advisories, crime and health data, each cited on the page. A model looking for something to cite finds the sources already listed.',
+    body: 'US, UK and Canadian advisories, plus crime, health and disaster data, are linked right on the page.',
+  },
+  {
+    title: 'Built for machines',
+    body: 'Clean headings, structured data, a self-updating sitemap and IndexNow pings.',
   },
   {
     title: 'Always current',
-    body: 'Reports refresh automatically, so the page an engine reads today reflects today. Stale pages stop getting quoted.',
+    body: 'Reports refresh automatically, so the page an engine reads today reflects today.',
+  },
+]
+
+const timeline = [
+  {
+    date: 'May 2024',
+    title: 'AI Overviews go live',
+    body: 'Google puts an AI answer above the links for every US searcher.',
+    href: 'https://blog.google/products-and-platforms/products/search/generative-ai-google-search-may-2024',
   },
   {
-    title: 'Structured for machines',
-    body: 'Clean headings, structured data, a sitemap that updates itself, and IndexNow pings so new pages are found in hours, not weeks.',
+    date: 'Mar 2025',
+    title: 'AI Mode enters Labs',
+    body: 'A reasoning-first search mode with follow-ups and links to the web.',
+    href: 'https://blog.google/products-and-platforms/products/search/ai-mode-search',
+  },
+  {
+    date: 'Jul 2025',
+    title: 'AI Mode reaches the UK',
+    body: 'Rolls out as a tab in Search and the Google app.',
+    href: 'https://blog.google/company-news/inside-google/around-the-globe/google-europe/united-kingdom/ai-mode-search-uk',
+  },
+  {
+    date: 'Jan 2026',
+    title: 'Gemini 3 takes over',
+    body: 'Google makes Gemini 3 the default model for AI Overviews worldwide.',
+    href: 'https://blog.google/products-and-platforms/products/search/ai-mode-ai-overviews-updates',
+  },
+  {
+    date: 'May 2026',
+    title: 'Agents enter Search',
+    body: 'Google I/O brings agentic tasks to Search, a year after AI Mode launched.',
+    href: 'https://blog.google/products-and-platforms/products/search/search-io-2026/',
+  },
+  {
+    date: 'Dec 2026',
+    title: 'AI answers take 14.5%',
+    body: 'AI Overviews and AI Mode account for 14.5% of Google search impressions across 83,991 sites.',
+    href: 'https://www.accuranker.com/blog/state-of-ai-search-traffic-2026',
+  },
+]
+
+const comparisonRows = [
+  [
+    'Starts from',
+    'Keywords, backlinks and rankings',
+    'Prompts, citations and named sources',
+  ],
+  [
+    'Runs',
+    'A manual audit once a month',
+    'Agents watching daily, with human approval',
+  ],
+  [
+    'Reports',
+    'Rankings and sessions',
+    'Citations, AI-referred visits and pages shipped',
+  ],
+  [
+    'When answers change',
+    'Next quarter’s plan',
+    'Course-correct now',
+  ],
+]
+
+const agents = [
+  {
+    name: 'Scout',
+    body: 'Runs your prompt panel every day across four engines and flags where you disappear.',
+  },
+  {
+    name: 'Builder',
+    body: 'Turns gaps into pages, answers, structured data and source fixes, grounded in real evidence.',
+  },
+  {
+    name: 'Connector',
+    body: 'Finds the directories, reviews, comparisons and mentions AI engines already trust in your industry.',
   },
 ]
 
 const steps = [
   {
-    n: '01',
-    title: 'Audit',
-    body: 'We agree on the 20 to 30 questions your customers ask, then I run them through ChatGPT, Perplexity, Gemini and Google AI Overviews. You see who gets named instead of you, and which sources they lean on.',
+    when: 'Week 1',
+    title: 'Baseline.',
+    body: 'We agree on 20 to 30 questions your customers actually ask. I run them through ChatGPT, Perplexity, Gemini and Google AI Overviews, and record where you are cited, where you are missing and who gets named instead.',
   },
   {
-    n: '02',
-    title: 'Fix',
-    body: 'Pages that answer those questions directly, structured data, and fixes to the outside sources AI engines already trust: directories, reviews, comparison pages.',
+    when: 'Weeks 2 to 12',
+    title: 'Build and run.',
+    body: 'I fix your pages, structured data and the sources AI trusts. Your agents keep watching and drafting. You approve changes. I steer.',
   },
   {
-    n: '03',
-    title: 'Measure',
-    body: 'The same questions, the same engines, every month. You get the citation rate against the day-one baseline, plus visits that came from AI answers.',
+    when: 'Every month',
+    title: 'Prove it.',
+    body: 'Same prompts, same engines. You get citation rate against baseline, AI-referred visits, work shipped and next month’s plan.',
   },
-]
-
-const method = [
-  ['Engines', 'ChatGPT, Perplexity, Gemini, Google AI Overviews'],
-  ['Questions', '20 to 30 real customer questions, fixed for the term'],
-  ['Cadence', 'Monthly, same day, logged-out sessions'],
-  ['Baseline', 'Recorded before any change ships'],
-  ['What counts', 'Named in the answer, linked as a source, or both'],
-  ['You get', 'The raw answers, not just a score'],
 ]
 
 const faqs = [
   {
     q: 'What is AI search optimization?',
-    a: 'Making your business the one AI assistants name and link when someone asks a question you can answer. You may also see it called GEO, generative engine optimization. SEO gets you ranked. This gets you quoted.',
+    a: 'Making your business the answer AI assistants give when someone asks about your category. You may also see it called GEO, generative engine optimization. SEO gets you ranked. This gets you quoted.',
   },
   {
-    q: 'Why does it matter now?',
-    a: 'AI Overviews and AI Mode carried 14.5% of Google search impressions across 83,991 websites in a study published December 2026, and that is Google alone, before ChatGPT and Perplexity.',
+    q: 'Why not just use my SEO agency?',
+    a: 'Most SEO agencies optimise blue links and add an AI summary to the same report. I build for AI answers first: prompts, citations, pages and the sources models already trust. Your SEO agency can keep the website. This owns the answer.',
   },
   {
-    q: 'How long until I see movement?',
+    q: 'How long until we see movement?',
     a: 'Usually four to eight weeks for the first changes in answers. I will not promise a date, because the engines do not publish how often they refresh.',
   },
   {
@@ -94,15 +176,19 @@ const faqs = [
   },
   {
     q: 'What do you need from me?',
-    a: 'Access to your site, one hour to agree on the questions, and a few minutes a month to approve new pages.',
+    a: 'Access to your site, one hour to agree on the questions, and a few minutes a month to approve changes.',
+  },
+  {
+    q: 'How does pricing work?',
+    a: 'The pilot and ongoing fee are set on the call, based on your site, market and how many questions we target.',
   },
 ]
 
 const description =
-  'Get your business named when customers ask ChatGPT, Perplexity, Gemini and Google AI. AI search optimization by Malek Hammoud, with the method and the measurements in the open.'
+  'AI search optimization for businesses. Get cited in ChatGPT, Perplexity, Gemini and Google AI Overviews, with always-on agents, a 90-day pilot and monthly proof.'
 
 export const metadata = pageMetadata({
-  title: 'AI search: get named in AI answers',
+  title: 'AI search optimization: get named in AI answers',
   description,
   path: '/ai-search',
 })
@@ -148,18 +234,7 @@ function JsonLd() {
   )
 }
 
-function Prompt({ children, dark }) {
-  return (
-    <p
-      className={`font-mono text-[11px] ${dark ? 'text-surface/65' : 'text-mute'}`}
-    >
-      <span className={dark ? 'text-surface' : 'text-accent'}>$</span>{' '}
-      {children}
-    </p>
-  )
-}
-
-export default function Geo() {
+export default function AiSearch() {
   const pilotLine = PILOT_NICHES?.length
     ? `Working with ${PILOT_COUNT} pilot clients: ${PILOT_NICHES.join(' and ')}.`
     : `Working with ${PILOT_COUNT} pilot clients right now.`
@@ -169,268 +244,448 @@ export default function Geo() {
       <JsonLd />
 
       <Container>
-        <section className="pb-12 pt-10 sm:pb-16 sm:pt-14">
-          <Prompt>ai-search --for your-business</Prompt>
-          <h1
-            className="display-wide mt-5 max-w-[18ch] font-display text-[clamp(2.4rem,5vw,4.25rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink"
-          >
-            Get named when your customers ask ChatGPT.
-          </h1>
-          <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-ink">
-            People ask AI assistants which clinic, which tool, which place to
-            go. I work to get your business into that answer, and I show you the
-            numbers every month so you can check.
-          </p>
-          <p className="mt-5 flex max-w-[54ch] items-start gap-2.5 text-[15px] leading-relaxed text-mute">
-            <span
-              aria-hidden="true"
-              className="status-dot mt-[7px] h-2.5 w-2.5 shrink-0 bg-field"
-            />
-            <span>
-              {pilotLine}{' '}
-              {PILOT_SPOTS_LEFT > 0 && (
-                <span className="font-medium text-ink">
-                  {PILOT_SPOTS_LEFT} of {PILOT_SPOTS_TOTAL} pilot spots open.
-                </span>
-              )}
-            </span>
-          </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Button href="/meet" track="ai-search-hero">
-              Book a 15-minute call
-            </Button>
-            <a
-              href="#proof"
-              className="undraw font-display text-sm font-semibold text-ink"
-            >
-              See the proof <span aria-hidden="true">↓</span>
-            </a>
+        <section className="pb-14 pt-10 sm:pb-20 sm:pt-16">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end lg:gap-16">
+            <div className="min-w-0">
+              <h1 className="display-wide max-w-[13ch] font-display text-[clamp(2.75rem,5.4vw,5.25rem)] font-bold leading-[0.94] tracking-[-0.04em] text-ink">
+                Get named when your customers ask ChatGPT.
+              </h1>
+              <p className="mt-6 max-w-[52ch] text-xl leading-relaxed text-ink">
+                I&apos;m Malek. I do AI search optimization: I get your business
+                cited in ChatGPT, Perplexity, Gemini and Google AI Overviews,
+                then prove it every month with the same prompts, same engines,
+                same method.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+                <Button href="/meet" track="ai-search-hero">
+                  Book a 15-minute call
+                </Button>
+                <a
+                  href="#evidence"
+                  className="undraw font-display text-sm font-semibold text-ink"
+                >
+                  See the proof <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <aside className="border-t-2 border-ink pt-5 lg:border-l-2 lg:border-t-0 lg:pl-8 lg:pt-0">
+              <p className="font-mono text-[11px] text-mute">90-day pilot</p>
+              <p className="display-wide mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-ink">
+                {PILOT_SPOTS_LEFT} of {PILOT_SPOTS_TOTAL} spots open.
+              </p>
+              <p className="mt-3 max-w-[34ch] text-base leading-relaxed text-mute">
+                {pilotLine} One set of questions, fixed in week one.
+              </p>
+              <ul className="mt-6 space-y-2.5 text-[15px] leading-relaxed text-ink">
+                {[
+                  'Baseline across four AI engines.',
+                  'Pages, sources and schema shipped continuously.',
+                  'A monthly report with the raw answers.',
+                ].map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[3px] shrink-0 font-mono text-accent"
+                    >
+                      +
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-rule pt-4 text-sm leading-relaxed text-mute">
+                Same playbook I used to build IsMyTripSafe to 30,000 users with
+                $0 in ads.
+              </p>
+            </aside>
           </div>
         </section>
       </Container>
 
-      <Container>
-        <section
-          id="proof"
-          aria-label="IsMyTripSafe results"
-          className="scroll-mt-24 border-y border-rule py-7 sm:py-8"
-        >
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
-            {proof.map((stat) => (
-              <div key={stat.label} className="min-w-0">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd>
-                  <span className="display-wide block font-display text-3xl font-bold leading-none tracking-tight text-ink sm:text-4xl">
-                    {stat.value}
-                  </span>
-                  <span className="mt-2 block font-mono text-[11px] leading-relaxed text-mute">
-                    {stat.label}
-                  </span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </Container>
+      <section
+        id="evidence"
+        className="scroll-mt-24 border-t border-rule py-16 sm:py-24"
+      >
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
+            <div className="min-w-0">
+              <h2 className="display-wide max-w-[15ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
+                People used to search for you. Now they ask for you.
+              </h2>
+              <p className="mt-5 max-w-[44ch] text-lg leading-relaxed text-mute">
+                AI assistants give one answer, not ten links. If your business
+                is not in that answer, you are not in the conversation. The
+                shift is already measurable, and it is accelerating.
+              </p>
+            </div>
+            <div className="min-w-0 lg:pl-4">
+              <ShiftChart />
+            </div>
+          </div>
 
-      <Container>
-        <section className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-          <div className="min-w-0">
-            <Prompt>cat case-study/ismytripsafe.txt</Prompt>
-            <h2 className="mt-3">
-              <TtyText
-                text={'PROOF, ON\nMY OWN SITE.'}
-                className="w-full max-w-[17rem] text-ink sm:max-w-[20rem]"
-              />
-            </h2>
-            <p className="mt-4 max-w-[46ch] text-lg leading-relaxed text-ink">
-              Before taking clients, I tested this on my own product.{' '}
+          <div className="mt-12 grid gap-x-8 gap-y-8 border-t border-rule pt-8 sm:grid-cols-3">
+            <div>
+              <p className="display-wide font-display text-4xl font-bold tracking-tight text-ink">
+                2.5B<span className="text-accent">+</span>
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                people use Google AI Overviews every month.
+              </p>
               <a
-                href="https://ismytripsafe.com"
+                href="https://blog.google/products-and-platforms/products/search/new-controls-website-owners/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="undraw text-accent"
+                className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
               >
-                IsMyTripSafe
-              </a>{' '}
-              answers one question for 1,000+ cities: is it safe to go there?
-              It reached 2,000+ monthly users with no ads, most of them arriving
-              from search.
-            </p>
-            <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-mute">
-              The useful surprise: Bing, DuckDuckGo and Yahoo together send more
-              visitors than Google does. Most people only watch Google.
-            </p>
-            <Link
-              href="/projects/ismytripsafe"
-              className="undraw mt-5 inline-block font-display text-sm font-semibold text-accent"
-            >
-              How it is built <span aria-hidden="true">-&gt;</span>
-            </Link>
+                Google, June 2026
+              </a>
+            </div>
+            <div>
+              <p className="display-wide font-display text-4xl font-bold tracking-tight text-ink">
+                1B<span className="text-accent">+</span>
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                people use Google AI Mode every month.
+              </p>
+              <a
+                href="https://blog.google/products-and-platforms/products/search/new-controls-website-owners/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
+              >
+                Google, June 2026
+              </a>
+            </div>
+            <div>
+              <p className="display-wide font-display text-4xl font-bold tracking-tight text-ink">
+                +393<span className="text-accent">%</span>
+              </p>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                AI referral traffic to US retail sites, Q1 2026. Those visits
+                converted 42% better than non-AI traffic in March.
+              </p>
+              <a
+                href="https://business.adobe.com/blog/ai-traffic-surge-retail-sites-not-machine-readable"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
+              >
+                Adobe Analytics, April 2026
+              </a>
+            </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {built.map((item) => (
-              <div
-                key={item.title}
-                className="plate rounded border border-rule bg-panel p-5"
-              >
-                <h3 className="font-display text-lg font-semibold leading-snug text-ink">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-mute">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-      </Container>
+          <div className="mt-14 border-t border-rule pt-8">
+            <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+              <h3 className="display-wide max-w-[16ch] font-display text-2xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-3xl">
+                Search has changed six times since 2024.
+              </h3>
+              <p className="max-w-[36ch] text-base leading-relaxed text-mute">
+                Each shift rewrote who gets seen. Most businesses are still
+                optimising for the search page that existed before.
+              </p>
+            </div>
 
-      <Container>
-        <section className="border-t border-rule py-12 sm:py-16">
-          <Prompt>./ai-search --help</Prompt>
-          <h2 className="mt-3">
-            <TtyText
-              text={'HOW IT\nWORKS.'}
-              className="w-full max-w-[12rem] text-ink sm:max-w-[14rem]"
-            />
-          </h2>
-          <ol className="mt-8 grid gap-5 lg:grid-cols-3">
-            {steps.map((step) => (
-              <li
-                key={step.n}
-                className="plate rounded border border-rule bg-panel p-5"
-              >
-                <span className="font-mono text-[11px] text-accent">
-                  {step.n}
-                </span>
-                <h3 className="mt-2 font-display text-xl font-semibold text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-mute">
-                  {step.body}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      </Container>
-
-      <Container>
-        <section className="grid gap-10 border-t border-rule py-12 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-          <div className="min-w-0">
-            <Prompt>cat method.txt</Prompt>
-            <h2 className="mt-3">
-              <TtyText
-                text={'THE METHOD,\nIN THE OPEN.'}
-                className="w-full max-w-[17rem] text-ink sm:max-w-[20rem]"
-              />
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-ink">
-              Here is how I measure. Same questions, same engines, every
-              month, so you can check the numbers yourself.
-            </p>
-          </div>
-          <dl className="plate self-start rounded border border-deep-rule bg-deep p-5 font-mono text-[13px] sm:p-6">
-            {method.map(([label, value]) => (
-              <div
-                key={label}
-                className="grid gap-1 border-b border-deep-rule py-3 first:pt-0 last:border-0 last:pb-0 sm:grid-cols-[8rem_1fr] sm:gap-4"
-              >
-                <dt className="text-accent-lift">{label}</dt>
-                <dd className="text-silver">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </Container>
-
-      <Container>
-        <section className="grid gap-10 border-t border-rule py-12 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-          <div className="min-w-0">
-            <Prompt>cat pilot.txt</Prompt>
-            <h2 className="mt-3">
-              <TtyText
-                text={'THE PILOT.'}
-                className="w-full max-w-[12rem] text-ink sm:max-w-[14rem]"
-              />
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-lg leading-relaxed text-ink">
-              90 days, one business, one set of questions. {pilotLine}
-            </p>
-          </div>
-          <div className="plate self-start rounded border border-rule bg-panel p-5 sm:p-6">
-            <ul className="space-y-3 text-[15px] leading-relaxed text-ink">
-              {[
-                'Day-one baseline across four AI engines',
-                'New and rewritten pages that answer your customers directly',
-                'Structured data and source fixes',
-                'A monthly report with the raw answers and the trend',
-                'A 15-minute call each month to walk through it',
-              ].map((line) => (
-                <li key={line} className="flex gap-3">
-                  <span aria-hidden="true" className="font-mono text-accent">
-                    +
-                  </span>
-                  <span>{line}</span>
+            <ol className="mt-8 grid gap-6 md:grid-cols-3 md:gap-x-6 lg:grid-cols-6">
+              {timeline.map((item) => (
+                <li
+                  key={item.date}
+                  className="border-l-2 border-rule pl-4 md:border-l-0 md:border-t-2 md:pl-0 md:pt-4"
+                >
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="undraw font-mono text-[11px] text-accent"
+                  >
+                    {item.date}
+                  </a>
+                  <p className="mt-1.5 font-display text-[15px] font-semibold leading-snug text-ink">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 text-[13px] leading-relaxed text-mute">
+                    {item.body}
+                  </p>
                 </li>
               ))}
-            </ul>
-            <p className="mt-5 border-t border-rule pt-4 font-display text-sm font-semibold text-ink">
-              {PILOT_PRICE || 'Pricing on the call, based on your site and market.'}
-            </p>
+            </ol>
           </div>
-        </section>
-      </Container>
+        </Container>
+      </section>
 
-      <Container>
-        <section className="border-t border-rule py-12 sm:py-16">
-          <Prompt>cat faq.txt</Prompt>
-          <h2 className="mt-3">
-            <TtyText
-              text={'QUESTIONS.'}
-              className="w-full max-w-[13rem] text-ink sm:max-w-[15rem]"
-            />
-          </h2>
-          <dl className="mt-8 grid gap-x-12 gap-y-8 md:grid-cols-2">
-            {faqs.map((f) => (
-              <div key={f.q} className="max-w-[56ch]">
-                <dt className="font-display text-lg font-semibold text-ink">
-                  {f.q}
-                </dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-mute">
-                  {f.a}
-                </dd>
+      <section className="border-t border-rule py-16 sm:py-24">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-16">
+            <div className="min-w-0">
+              <h2 className="display-wide max-w-[14ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
+                Zero authority. Zero ad spend. 30,000 users.
+              </h2>
+              <p className="mt-5 max-w-[48ch] text-lg leading-relaxed text-ink">
+                Travel is one of the most competitive categories in search.{' '}
+                <a
+                  href="https://ismytripsafe.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="undraw text-accent"
+                >
+                  IsMyTripSafe
+                </a>{' '}
+                was built with no domain authority, no audience, no ad budget
+                and no manual research. I built 1,000+ city pages, each answering one
+                question (“is it safe to go there?”) with named government
+                sources, structured data and automatic refreshes. 30,000 users
+                later, it still gets regular search traffic, and that traffic
+                has turned into real sales.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-display text-sm font-semibold">
+                <Link
+                  href="/projects/ismytripsafe"
+                  className="undraw text-accent"
+                >
+                  Read the case study <span aria-hidden="true">-&gt;</span>
+                </Link>
+                <a
+                  href="https://ismytripsafe.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="undraw text-ink"
+                >
+                  See it live <span aria-hidden="true">-&gt;</span>
+                </a>
               </div>
-            ))}
-          </dl>
-          <p className="mt-8 font-mono text-[10px] text-mute">
-            Sources:{' '}
-            <a
-              href="https://www.accuranker.com/blog/state-of-ai-search-traffic-2026"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="undraw"
-            >
-              AccuRanker, AI Search Traffic in Numbers, Dec 15, 2026
-            </a>
-            . IsMyTripSafe figures from its own analytics, Oct 2026.
-          </p>
-        </section>
-      </Container>
+            </div>
+
+            <div className="min-w-0">
+              <dl className="grid grid-cols-2 border border-rule bg-surface">
+                {proofStats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="border-b border-r border-rule p-5 sm:p-6 [&:nth-child(2n)]:border-r-0 [&:nth-last-child(-n+2)]:border-b-0"
+                  >
+                    <dt className="font-mono text-[10px] leading-relaxed text-mute">
+                      {stat.label}
+                    </dt>
+                    <dd className="display-wide mt-2 font-display text-3xl font-bold leading-none tracking-tight text-ink sm:text-5xl">
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 font-mono text-[10px] leading-relaxed text-mute">
+                Figures from IsMyTripSafe analytics, December 2026.
+              </p>
+
+              <div className="mt-7 grid gap-x-8 gap-y-5 border-t border-rule pt-6 sm:grid-cols-2">
+                {proofMechanisms.map((item) => (
+                  <div key={item.title}>
+                    <h3 className="font-display text-base font-semibold leading-snug text-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-mute">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-rule py-16 sm:py-24">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-16">
+            <div className="min-w-0">
+              <h2 className="display-wide max-w-[14ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
+                Built in the GEO era, not retrofitted from SEO.
+              </h2>
+              <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-mute">
+                Most agencies spent a decade optimising blue links. Now they
+                have added an AI summary to the same retainer. I started with
+                the answer box: prompts, citations, and the sources models
+                trust.
+              </p>
+            </div>
+
+            <div className="min-w-0 border-t border-ink">
+              <div className="hidden grid-cols-[7rem_1fr_1fr] gap-4 border-b border-ink py-3 font-display text-sm font-semibold sm:grid">
+                <span aria-hidden="true" />
+                <span className="text-mute">SEO agency</span>
+                <span className="text-ink">Built for AI answers</span>
+              </div>
+              {comparisonRows.map(([label, oldWay, newWay]) => (
+                <div
+                  key={label}
+                  className="grid gap-2 border-b border-rule py-5 sm:grid-cols-[7rem_1fr_1fr] sm:gap-4"
+                >
+                  <p className="font-mono text-[10px] leading-relaxed text-mute sm:pt-1">
+                    {label}
+                  </p>
+                  <div>
+                    <p className="font-mono text-[10px] text-mute sm:hidden">
+                      SEO agency
+                    </p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-mute sm:mt-0">
+                      {oldWay}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] text-accent sm:hidden">
+                      Built for AI answers
+                    </p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-ink sm:mt-0">
+                      {newWay}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="bg-deep py-16 text-surface sm:py-24">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
+            <div className="min-w-0">
+              <h2 className="display-wide max-w-[12ch] font-display text-[clamp(2.4rem,4.6vw,4.4rem)] font-bold leading-[0.95] tracking-[-0.04em] text-surface">
+                A $100k marketer that doesn’t sleep.
+              </h2>
+              <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-silver">
+                A team of industry-specific agents watches your prompts, finds
+                what is missing, drafts the fix and keeps your pages current
+                around the clock. You approve every change. When the engines
+                move, so do we.
+              </p>
+
+              <div className="mt-9 border-t border-deep-rule">
+                {agents.map((agent) => (
+                  <div
+                    key={agent.name}
+                    className="grid gap-1 border-b border-deep-rule py-4 sm:grid-cols-[7rem_1fr] sm:gap-5"
+                  >
+                    <h3 className="font-display text-base font-semibold text-surface">
+                      {agent.name}
+                    </h3>
+                    <p className="text-[15px] leading-relaxed text-silver">
+                      {agent.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <p className="mt-8 max-w-[34ch] border-l-2 border-accent-lift pl-4 font-display text-lg font-semibold leading-snug text-surface">
+                The engines change weekly. Your agents stay in the loop daily.
+              </p>
+            </div>
+
+            <div className="min-w-0">
+              <AgentLoop />
+              <p className="mt-4 text-center font-mono text-[10px] leading-relaxed text-fog">
+                Every change goes through your approval. Strategy reviewed by
+                me.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="py-16 sm:py-24">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+            <div className="min-w-0">
+              <h2 className="display-wide max-w-[11ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
+                90 days to prove it.
+              </h2>
+              <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-ink">
+                Three pilot spots. One set of questions. A monthly report you
+                can read in five minutes.
+              </p>
+              <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-mute">
+                Every month you get citation rate against the day-one baseline,
+                AI-referred visits, pages and sources shipped, and next month’s
+                plan. The engines, prompt list, cadence and baseline date are
+                published in the report.
+              </p>
+              <p className="mt-5 font-display text-base font-semibold text-ink">
+                {PILOT_PRICE ||
+                  'Pricing on the call, based on your site and market.'}
+              </p>
+              <div className="mt-7">
+                <Button href="/meet" track="ai-search-pilot">
+                  Book a 15-minute call
+                </Button>
+              </div>
+            </div>
+
+            <div className="min-w-0">
+              <ol className="border-t-2 border-ink">
+                {steps.map((step) => (
+                  <li
+                    key={step.when}
+                    className="grid gap-2 border-b border-rule py-5 sm:grid-cols-[7.5rem_1fr] sm:gap-6"
+                  >
+                    <span className="font-mono text-xs text-accent sm:pt-1">
+                      {step.when}
+                    </span>
+                    <div>
+                      <h3 className="font-display text-xl font-semibold text-ink">
+                        {step.title}
+                      </h3>
+                      <p className="mt-1 max-w-[54ch] text-[15px] leading-relaxed text-mute">
+                        {step.body}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t border-rule py-16 sm:py-24">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.55fr)_minmax(0,1.45fr)] lg:gap-16">
+            <div className="min-w-0">
+              <h2 className="display-wide max-w-[9ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
+                Questions, answered.
+              </h2>
+              <p className="mt-4 max-w-[28ch] text-base leading-relaxed text-mute">
+                No guarantees on rankings. Clear answers on how it works.
+              </p>
+            </div>
+
+            <dl className="min-w-0 border-t border-ink">
+              {faqs.map((item) => (
+                <div
+                  key={item.q}
+                  className="grid gap-2 border-b border-rule py-5 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] sm:gap-8"
+                >
+                  <dt className="font-display text-lg font-semibold leading-snug text-ink">
+                    {item.q}
+                  </dt>
+                  <dd className="max-w-[54ch] text-[15px] leading-relaxed text-mute">
+                    {item.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Container>
+      </section>
 
       <section className="field-panel mt-6 text-surface">
         <Container className="grid gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <Prompt dark>cat contact.txt</Prompt>
-            <h2 className="mt-3">
+            <h2 className="mt-1">
               <TtyText
                 text={'WHAT DOES AI\nSAY ABOUT YOU?'}
                 className="w-full max-w-[20rem] text-surface sm:max-w-[24rem]"
               />
             </h2>
-            <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-surface/80">
+            <p className="mt-5 max-w-[50ch] text-lg leading-relaxed text-surface/80">
               Tell me your business and the question your customers ask. On the
               call I will show you what the AI engines say about you today.
             </p>
