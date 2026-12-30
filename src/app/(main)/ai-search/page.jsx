@@ -19,7 +19,7 @@ import { siteConfig } from '@/lib/site'
 const PILOT_COUNT = 2
 // e.g. ['a Hamilton dental clinic', 'a Shopify skincare brand']. null hides it.
 const PILOT_NICHES = null
-// e.g. 'Free for 90 days, then $X/month'. null shows "pricing on the call".
+// e.g. 'Free for 60 days, then $X/month'. null shows "pricing on the call".
 const PILOT_PRICE = null
 const PILOT_SPOTS_LEFT = 3
 const PILOT_SPOTS_TOTAL = 5
@@ -105,17 +105,22 @@ const comparisonRows = [
   [
     'Starts from',
     'Keywords, backlinks and rankings',
-    'Prompts, citations and named sources',
+    'Prompts, citations and the answer',
+  ],
+  [
+    'What moves you',
+    'More pages and more links',
+    'Named sources, clear answers, structure',
   ],
   [
     'Runs',
     'A manual audit once a month',
-    'Agents watching daily, with human approval',
+    'Continuous updates, reviewed by me',
   ],
   [
     'Reports',
     'Rankings and sessions',
-    'Citations, AI-referred visits and pages shipped',
+    'Citations, AI-referred visits and revenue',
   ],
   [
     'When answers change',
@@ -124,18 +129,24 @@ const comparisonRows = [
   ],
 ]
 
+const geoTactics = [
+  { label: 'Quotations', lift: 41 },
+  { label: 'Statistics', lift: 31 },
+  { label: 'Cited sources', lift: 27 },
+]
+
 const agents = [
   {
-    name: 'Scout',
-    body: 'Runs your prompt panel every day across four engines and flags where you disappear.',
+    name: 'Always watching',
+    body: 'Industry-specific agents scan your prompts across four engines every day and flag every place you disappear.',
   },
   {
-    name: 'Builder',
-    body: 'Turns gaps into pages, answers, structured data and source fixes, grounded in real evidence.',
+    name: 'Always fixing',
+    body: 'Pages, answers, structured data and outside sources are updated weekly, so you stay current as the answers change.',
   },
   {
-    name: 'Connector',
-    body: 'Finds the directories, reviews, comparisons and mentions AI engines already trust in your industry.',
+    name: 'Always proving',
+    body: 'A five-minute monthly report: citations, AI-referred visits, what changed and what comes next.',
   },
 ]
 
@@ -146,12 +157,12 @@ const steps = [
     body: 'We agree on 20 to 30 questions your customers actually ask. I run them through ChatGPT, Perplexity, Gemini and Google AI Overviews, and record where you are cited, where you are missing and who gets named instead.',
   },
   {
-    when: 'Weeks 2 to 12',
+    when: 'Weeks 2 to 8',
     title: 'Build and run.',
-    body: 'I fix your pages, structured data and the sources AI trusts. Your agents keep watching and drafting. You approve changes. I steer.',
+    body: 'I fix your pages, structured data and the sources AI trusts. My agents watch daily and keep drafting; I review and direct the work.',
   },
   {
-    when: 'Every month',
+    when: 'Day 60',
     title: 'Prove it.',
     body: 'Same prompts, same engines. You get citation rate against baseline, AI-referred visits, work shipped and next month’s plan.',
   },
@@ -164,7 +175,7 @@ const faqs = [
   },
   {
     q: 'Why not just use my SEO agency?',
-    a: 'Most SEO agencies optimise blue links and add an AI summary to the same report. I build for AI answers first: prompts, citations, pages and the sources models already trust. Your SEO agency can keep the website. This owns the answer.',
+    a: 'Most SEO agencies optimise blue links and bolt on an AI summary. I start with GEO: prompts, citations and the sources models trust. Good GEO makes SEO stronger too. Your SEO agency can keep the website. This owns the answer.',
   },
   {
     q: 'How long until we see movement?',
@@ -176,7 +187,7 @@ const faqs = [
   },
   {
     q: 'What do you need from me?',
-    a: 'Access to your site, one hour to agree on the questions, and a few minutes a month to approve changes.',
+    a: 'Access to your site, one hour to agree on the questions, and a few minutes a month to read the report.',
   },
   {
     q: 'How does pricing work?',
@@ -185,7 +196,7 @@ const faqs = [
 ]
 
 const description =
-  'AI search optimization for businesses. Get cited in ChatGPT, Perplexity, Gemini and Google AI Overviews, with always-on agents, a 90-day pilot and monthly proof.'
+  'AI search optimization for businesses. Get cited in ChatGPT, Perplexity, Gemini and Google AI Overviews, with always-on agents, a 60-day pilot and monthly proof.'
 
 export const metadata = pageMetadata({
   title: 'AI search optimization: get named in AI answers',
@@ -270,7 +281,7 @@ export default function AiSearch() {
             </div>
 
             <aside className="border-t-2 border-ink pt-5 lg:border-l-2 lg:border-t-0 lg:pl-8 lg:pt-0">
-              <p className="font-mono text-[11px] text-mute">90-day pilot</p>
+              <p className="font-mono text-[11px] text-mute">60-day pilot</p>
               <p className="display-wide mt-3 font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-ink">
                 {PILOT_SPOTS_LEFT} of {PILOT_SPOTS_TOTAL} spots open.
               </p>
@@ -373,6 +384,65 @@ export default function AiSearch() {
               >
                 Adobe Analytics, April 2026
               </a>
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-rule pt-8">
+            <h3 className="display-wide font-display text-2xl font-bold leading-tight tracking-[-0.025em] text-ink sm:text-3xl">
+              Buyers have already moved.
+            </h3>
+            <div className="mt-6 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+              <div>
+                <p className="display-wide font-display text-4xl font-bold tracking-tight text-ink">
+                  46<span className="text-accent">%</span>
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                  of AI users start purchase research on an AI platform, up from
+                  25% in 2024. Traditional search fell from 43% to 24%.
+                </p>
+                <a
+                  href="https://www.lek.com/insights/consumer-products/thanks-ai-consumers-are-arriving-brand-and-retailer-sites-ready-buy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
+                >
+                  L.E.K. Consulting, July 2026
+                </a>
+              </div>
+              <div>
+                <p className="display-wide font-display text-4xl font-bold tracking-tight text-ink">
+                  31<span className="text-accent">%</span>
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                  of consumers use AI somewhere in their purchase journey, up
+                  from about one in ten in 2025.
+                </p>
+                <a
+                  href="https://www.bcg.com/publications/2026/how-consumers-use-ai-to-shop-and-buy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
+                >
+                  BCG, December 2026
+                </a>
+              </div>
+              <div>
+                <p className="display-wide font-display text-4xl font-bold tracking-tight text-ink">
+                  47<span className="text-accent">%</span>
+                </p>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink">
+                  of US adults used AI to find a local business in the past
+                  month.
+                </p>
+                <a
+                  href="https://www.yext.com/blog/7-data-backed-facts-on-ai-trust-and-consumer-decision-making-in-2026"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
+                >
+                  Yext, April 2026
+                </a>
+              </div>
             </div>
           </div>
 
@@ -495,52 +565,182 @@ export default function AiSearch() {
 
       <section className="border-t border-rule py-16 sm:py-24">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.86fr)_minmax(0,1.14fr)] lg:gap-16">
             <div className="min-w-0">
-              <h2 className="display-wide max-w-[14ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
-                Built in the GEO era, not retrofitted from SEO.
+              <h2 className="display-wide max-w-[13ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
+                GEO is not SEO with a new label.
               </h2>
-              <p className="mt-5 max-w-[42ch] text-lg leading-relaxed text-mute">
-                Most agencies spent a decade optimising blue links. Now they
-                have added an AI summary to the same retainer. I started with
-                the answer box: prompts, citations, and the sources models
-                trust.
+              <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ink">
+                SEO competes for a position on a page of links. GEO competes to
+                be the answer: the source an AI model reads, trusts and cites.
               </p>
+              <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-mute">
+                The signals are different. The speed is different. A page can
+                rank number one and never get quoted.
+              </p>
+              <div className="mt-7 border-l-2 border-accent pl-4">
+                <p className="font-display text-lg font-semibold text-ink">
+                  We start at GEO. SEO follows.
+                </p>
+                <p className="mt-1.5 max-w-[46ch] text-[15px] leading-relaxed text-mute">
+                  We are a GEO agency, not an SEO agency with a new slide.
+                  Answer-first pages, named sources, structured data and fresh
+                  facts are what AI engines cite, and the same things classic
+                  search rewards. Do GEO properly and SEO improves as a result.
+                </p>
+              </div>
             </div>
 
-            <div className="min-w-0 border-t border-ink">
-              <div className="hidden grid-cols-[7rem_1fr_1fr] gap-4 border-b border-ink py-3 font-display text-sm font-semibold sm:grid">
-                <span aria-hidden="true" />
-                <span className="text-mute">SEO agency</span>
-                <span className="text-ink">Built for AI answers</span>
-              </div>
-              {comparisonRows.map(([label, oldWay, newWay]) => (
-                <div
-                  key={label}
-                  className="grid gap-2 border-b border-rule py-5 sm:grid-cols-[7rem_1fr_1fr] sm:gap-4"
-                >
-                  <p className="font-mono text-[10px] leading-relaxed text-mute sm:pt-1">
-                    {label}
+            <div className="min-w-0">
+              <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+                <div className="border-t-2 border-ink pt-4">
+                  <p className="font-mono text-[10px] leading-relaxed text-mute">
+                    Share of AI Overview citations pulled from Google’s top 10
                   </p>
-                  <div>
-                    <p className="font-mono text-[10px] text-mute sm:hidden">
-                      SEO agency
-                    </p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-mute sm:mt-0">
-                      {oldWay}
-                    </p>
+                  <div className="mt-4 space-y-3.5">
+                    <div>
+                      <div className="flex items-baseline justify-between font-display text-sm font-semibold text-ink">
+                        <span>Jul 2025</span>
+                        <span>76%</span>
+                      </div>
+                      <div className="mt-1.5 h-2.5 w-full bg-panel">
+                        <div className="h-2.5 bg-field" style={{ width: '76%' }} />
+                      </div>
+                    </div>
+                    <div>
+                      <div className="flex items-baseline justify-between font-display text-sm font-semibold text-ink">
+                        <span>Mar 2026</span>
+                        <span className="text-accent">38%</span>
+                      </div>
+                      <div className="mt-1.5 h-2.5 w-full bg-panel">
+                        <div
+                          className="h-2.5 bg-accent"
+                          style={{ width: '38%' }}
+                        />
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-mono text-[10px] text-accent sm:hidden">
-                      Built for AI answers
-                    </p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-ink sm:mt-0">
-                      {newWay}
-                    </p>
-                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-mute">
+                    A top-10 ranking no longer buys a citation.{' '}
+                    <a
+                      href="https://ahrefs.com/blog/ai-overview-citations-top-10"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="undraw text-ink"
+                    >
+                      Ahrefs, Mar 2026
+                    </a>
+                  </p>
                 </div>
-              ))}
+
+                <div className="border-t-2 border-ink pt-4">
+                  <p className="font-mono text-[10px] leading-relaxed text-mute">
+                    Clicks to the top-ranked page when an AI Overview appears
+                  </p>
+                  <p className="display-wide mt-2 font-display text-5xl font-bold tracking-tight text-accent">
+                    -58<span className="text-3xl">%</span>
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-mute">
+                    Top-ranking pages lose more than half their clicks.{' '}
+                    <a
+                      href="https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="undraw text-ink"
+                    >
+                      Ahrefs, Feb 2026
+                    </a>
+                    . Seer Interactive tracked a 61% organic CTR drop across
+                    3,119 queries.{' '}
+                    <a
+                      href="https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="undraw text-ink"
+                    >
+                      Seer, 2025
+                    </a>
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 border-t border-rule pt-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                  <p className="font-display text-lg font-semibold text-ink">
+                    What moves visibility inside AI answers
+                  </p>
+                  <a
+                    href="https://arxiv.org/abs/2311.09735"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="undraw font-mono text-[10px] text-mute"
+                  >
+                    Aggarwal et al., KDD 2024
+                  </a>
+                </div>
+                <div className="mt-4 space-y-3">
+                  {geoTactics.map((tactic) => (
+                    <div
+                      key={tactic.label}
+                      className="grid grid-cols-[6.5rem_minmax(0,1fr)_3.2rem] items-center gap-3"
+                    >
+                      <span className="font-display text-sm font-medium text-ink">
+                        {tactic.label}
+                      </span>
+                      <div className="h-2.5 bg-panel">
+                        <div
+                          className="h-2.5 bg-accent"
+                          style={{ width: `${(tactic.lift / 41) * 100}%` }}
+                        />
+                      </div>
+                      <span className="text-right font-mono text-[11px] text-mute">
+                        +{tactic.lift}%
+                      </span>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 max-w-[54ch] text-sm leading-relaxed text-mute">
+                  Research from Princeton and IIT Delhi found those content
+                  changes lifted source visibility by up to 40% in generative
+                  answers. GEO is a craft with measurable levers, not a
+                  buzzword bolted onto an SEO retainer.
+                </p>
+              </div>
             </div>
+          </div>
+
+          <div className="mt-14 min-w-0 border-t border-ink">
+            <div className="hidden grid-cols-[7rem_1fr_1fr] gap-4 border-b border-ink py-3 font-display text-sm font-semibold sm:grid">
+              <span aria-hidden="true" />
+              <span className="text-mute">SEO agency</span>
+              <span className="text-ink">GEO-first, built for AI answers</span>
+            </div>
+            {comparisonRows.map(([label, oldWay, newWay]) => (
+              <div
+                key={label}
+                className="grid gap-2 border-b border-rule py-5 sm:grid-cols-[7rem_1fr_1fr] sm:gap-4"
+              >
+                <p className="font-mono text-[10px] leading-relaxed text-mute sm:pt-1">
+                  {label}
+                </p>
+                <div>
+                  <p className="font-mono text-[10px] text-mute sm:hidden">
+                    SEO agency
+                  </p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-mute sm:mt-0">
+                    {oldWay}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] text-accent sm:hidden">
+                    GEO-first, built for AI answers
+                  </p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-ink sm:mt-0">
+                    {newWay}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
@@ -553,17 +753,22 @@ export default function AiSearch() {
                 A $100k marketer that doesn’t sleep.
               </h2>
               <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-silver">
-                A team of industry-specific agents watches your prompts, finds
-                what is missing, drafts the fix and keeps your pages current
-                around the clock. You approve every change. When the engines
-                move, so do we.
+                You get an always-on growth team without hiring one. My
+                industry-specific agents watch your market across four AI
+                engines every day, find where competitors get picked and you
+                don’t, and ship the pages and sources that change the answer.
+              </p>
+              <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-fog">
+                I run the system and review the strategy. You don’t manage the
+                machinery. You see more citations, more AI visits and more
+                customers, explained in a five-minute monthly report.
               </p>
 
               <div className="mt-9 border-t border-deep-rule">
                 {agents.map((agent) => (
                   <div
                     key={agent.name}
-                    className="grid gap-1 border-b border-deep-rule py-4 sm:grid-cols-[7rem_1fr] sm:gap-5"
+                    className="grid gap-1 border-b border-deep-rule py-4 sm:grid-cols-[8.5rem_1fr] sm:gap-5"
                   >
                     <h3 className="font-display text-base font-semibold text-surface">
                       {agent.name}
@@ -576,15 +781,14 @@ export default function AiSearch() {
               </div>
 
               <p className="mt-8 max-w-[34ch] border-l-2 border-accent-lift pl-4 font-display text-lg font-semibold leading-snug text-surface">
-                The engines change weekly. Your agents stay in the loop daily.
+                The engines change weekly. Your growth layer keeps up daily.
               </p>
             </div>
 
             <div className="min-w-0">
               <AgentLoop />
               <p className="mt-4 text-center font-mono text-[10px] leading-relaxed text-fog">
-                Every change goes through your approval. Strategy reviewed by
-                me.
+                I run the system and review the strategy. You get the results.
               </p>
             </div>
           </div>
@@ -596,17 +800,17 @@ export default function AiSearch() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <div className="min-w-0">
               <h2 className="display-wide max-w-[11ch] font-display text-[clamp(2.25rem,4.2vw,3.9rem)] font-bold leading-[0.98] tracking-[-0.035em] text-ink">
-                90 days to prove it.
+                60 days to prove it.
               </h2>
               <p className="mt-5 max-w-[40ch] text-lg leading-relaxed text-ink">
-                Three pilot spots. One set of questions. A monthly report you
-                can read in five minutes.
+                Three pilot spots. One set of questions. Sixty days to see what
+                changes.
               </p>
               <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-mute">
-                Every month you get citation rate against the day-one baseline,
-                AI-referred visits, pages and sources shipped, and next month’s
-                plan. The engines, prompt list, cadence and baseline date are
-                published in the report.
+                You get a report every 30 days: citation rate against the
+                day-one baseline, AI-referred visits, pages and sources shipped,
+                and what comes next. The engines, prompt list, cadence and
+                baseline date are published inside.
               </p>
               <p className="mt-5 font-display text-base font-semibold text-ink">
                 {PILOT_PRICE ||

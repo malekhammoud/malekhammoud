@@ -10,13 +10,13 @@ const NODES = [
     position: 'right-0 top-0',
   },
   {
-    title: 'Build',
+    title: 'Fix',
     body: 'Pages, schema, named sources',
     position: 'right-0 bottom-0',
   },
   {
-    title: 'Approve & ship',
-    body: 'You approve. I measure.',
+    title: 'Prove',
+    body: 'Citations and AI visits',
     position: 'left-0 bottom-0',
   },
 ]
@@ -30,7 +30,7 @@ export function AgentLoop() {
     <div
       className="relative mx-auto aspect-[5/4] w-full max-w-[500px]"
       role="img"
-      aria-label="Always-on agent loop: Listen, Diagnose, Build, and Approve and ship, orbiting a 24/7 hub."
+      aria-label="Always-on growth loop: Listen, Diagnose, Fix, and Prove, orbiting a 24/7 hub."
     >
       <svg
         viewBox="0 0 500 400"
