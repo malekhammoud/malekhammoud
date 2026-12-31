@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { AnswerGap } from '@/components/ai-search/AnswerGap'
-import { LocalShift } from '@/components/ai-search/LocalShift'
+import { ResearchShift } from '@/components/ai-search/ResearchShift'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { TtyText } from '@/components/TtyText'
@@ -26,24 +26,24 @@ const proofStats = [
   { value: '0', label: 'domain authority at launch' },
 ]
 
-const localStats = [
+const marketStats = [
   {
-    value: '72%',
-    body: 'of consumers look at three businesses or fewer before choosing.',
-    source: 'BrightLocal, 2026',
-    href: 'https://brightlocal.com/research/smb-report-confident-visibility',
+    value: '-58%',
+    body: 'clicks to the top-ranked Google page when an AI Overview appears.',
+    source: 'Ahrefs, February 2026',
+    href: 'https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/',
   },
   {
-    value: '75%',
-    body: 'choose a local business in under 30 minutes.',
-    source: 'BrightLocal, 2026',
-    href: 'https://brightlocal.com/research/smb-report-confident-visibility',
+    value: '+31%',
+    body: 'conversion rate for AI-referred visitors, who also bounce 33% less.',
+    source: 'Adobe Analytics, January 2026',
+    href: 'https://business.adobe.com/blog/ai-driven-traffic-surges-across-industries',
   },
   {
-    value: '54%',
-    body: 'of small business owners are confident they show up in AI search, having actually checked.',
-    source: 'BrightLocal SMB Report, 2026',
-    href: 'https://brightlocal.com/research/smb-marketing-report',
+    value: '+35%',
+    body: 'organic click-through rate on queries where a brand is cited in an AI Overview.',
+    source: 'Seer Interactive, 2025',
+    href: 'https://seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update',
   },
 ]
 
@@ -154,9 +154,8 @@ export default function AiSearch() {
               </h1>
               <p className="mt-6 max-w-[48ch] text-xl leading-relaxed text-ink">
                 I&apos;m Malek. I run a GEO agency. When someone asks ChatGPT,
-                Perplexity, Gemini or Google for the best option in their city,
-                I get your business named and recommended, then prove it every
-                month.
+                Perplexity, Gemini or Google for the best option, I get your
+                business named and recommended, then prove it every month.
               </p>
               <p className="mt-4 max-w-[48ch] text-base leading-relaxed text-mute">
                 GEO comes first. Doing it well makes your Google SEO stronger
@@ -192,22 +191,32 @@ export default function AiSearch() {
                 People used to search for you. Now they ask for you.
               </h2>
               <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ink">
-                People used to type a query and scroll. Now almost half ask AI
-                for one recommendation: who to call, where to go, which option
-                is best.
+                People used to type a query and scroll through ten links. Now
+                buyers ask AI for one recommendation: which tool, which vendor,
+                which option is best.
               </p>
               <p className="mt-4 max-w-[46ch] text-[15px] leading-relaxed text-mute">
-                SEO still matters, but a ranking is no longer the finish line.
-                If AI does not name you, a competitor gets the call.
+                A ranking is no longer the finish line. Only{' '}
+                <a
+                  href="https://ahrefs.com/blog/ai-overview-citations-top-10"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="undraw text-ink"
+                >
+                  38% of AI Overview citations
+                </a>{' '}
+                came from Google&apos;s top 10 results in March 2026, down from
+                76% in July 2025. If AI does not name you, a competitor gets the
+                call.
               </p>
             </div>
             <div className="min-w-0 lg:pl-4">
-              <LocalShift />
+              <ResearchShift />
             </div>
           </div>
 
           <dl className="mt-12 grid gap-x-8 gap-y-8 border-t border-rule pt-8 sm:grid-cols-3">
-            {localStats.map((stat) => (
+            {marketStats.map((stat) => (
               <div key={stat.value}>
                 <dt className="sr-only">{stat.body}</dt>
                 <dd>
@@ -344,7 +353,7 @@ export default function AiSearch() {
             {[
               [
                 'You get named.',
-                'When a customer asks for the best option nearby, AI recommends your business, not a competitor.',
+                'When a customer asks for the best option, AI recommends your business, not a competitor.',
               ],
               [
                 'You get chosen.',

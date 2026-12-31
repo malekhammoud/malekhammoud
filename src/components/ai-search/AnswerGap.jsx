@@ -7,12 +7,12 @@ export function AnswerGap() {
     <figure className="border border-rule bg-panel/60 p-5 sm:p-6">
       <div className="flex items-center justify-between gap-4 border-b border-rule pb-3 font-mono text-[10px] text-mute">
         <span>Sample prompt</span>
-        <span>ChatGPT · Hamilton</span>
+        <span>ChatGPT</span>
       </div>
 
       <p className="mt-4 font-mono text-[10px] text-mute">A customer asks</p>
       <p className="mt-1 font-body text-xl italic leading-snug text-ink">
-        “Who is the best dentist in Hamilton?”
+        “What’s the best accounting software for a small business?”
       </p>
 
       <div className="mt-6 border-t border-rule pt-4">
@@ -21,7 +21,7 @@ export function AnswerGap() {
           <span className="text-accent">Not named</span>
         </div>
         <p className="mt-2 font-body text-[17px] leading-relaxed text-ink">
-          “The top options are three local practices...”
+          “The top options are three well-known platforms...”
         </p>
         <div className="mt-4 flex items-center justify-between gap-3 border border-dashed border-accent/70 bg-surface px-3 py-2.5">
           <span className="font-mono text-[11px] text-accent">
