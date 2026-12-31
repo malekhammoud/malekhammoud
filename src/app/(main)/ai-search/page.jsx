@@ -484,9 +484,9 @@ export default function AiSearch() {
           <div>
             <h2>
               <TtyText
-                text={'WHO GETS\nTHE CALL?'}
+                text={'GET CHOSEN.'}
                 playOnView
-                className="w-full max-w-[18rem] text-surface sm:max-w-[24rem]"
+                className="w-full max-w-[21rem] text-surface sm:max-w-[48rem]"
               />
             </h2>
             <p className="mt-5 max-w-[52ch] text-[1.15rem] leading-relaxed text-surface/85">
