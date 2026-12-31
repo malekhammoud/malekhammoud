@@ -66,7 +66,7 @@ const faqs = [
   },
   {
     q: 'What do you need from me?',
-    a: 'To book the call: your business and one question a customer asks. To start: access to your site and one hour to agree on the questions. After that, five minutes to read each report. I do the work; there is no dashboard to learn.',
+    a: 'Nothing to prepare for the call; it is a 15-minute phone conversation about your business. To start: access to your site and one hour to agree on the questions. After that, five minutes to read each report. I do the work; there is no dashboard to learn.',
   },
   {
     q: 'What does the pilot cost?',
@@ -204,8 +204,8 @@ export default function AiSearch() {
                 className="intro mt-1.5 font-mono text-[10px] leading-relaxed text-mute"
                 style={{ animationDelay: '230ms' }}
               >
-                On the call I&apos;ll show you what the AI engines say about
-                your business today.
+                No deck, no prep. A 15-minute phone call to see if the pilot
+                fits your business.
               </p>
             </div>
 
@@ -521,10 +521,9 @@ export default function AiSearch() {
               />
             </h2>
             <p className="mt-6 max-w-[52ch] text-[1.15rem] leading-relaxed text-surface/85">
-              Send me your business and one question a customer asks when they
-              are ready to buy. On the call I will show you what ChatGPT,
-              Perplexity, Gemini and Google say about you today, who they name
-              instead, and how to get your business into that answer.
+              Tell me about your business and one question a customer asks when
+              they are ready to buy. We&apos;ll spend 15 minutes on the phone
+              talking through what the pilot covers and whether it fits.
             </p>
           </div>
           <div>
