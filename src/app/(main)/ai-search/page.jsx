@@ -8,7 +8,6 @@ import { TimelineSteps } from '@/components/ai-search/TimelineSteps'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { MaterializeMedia } from '@/components/MaterializeMedia'
-import { TtyText } from '@/components/TtyText'
 import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
 
@@ -24,9 +23,12 @@ const PILOT_SPOTS_LEFT = 3
 const PILOT_SPOTS_TOTAL = 5
 const PILOT_SPOTS_TAKEN = PILOT_SPOTS_TOTAL - PILOT_SPOTS_LEFT
 
+const MCKINSEY_URL =
+  'https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/new-front-door-to-the-internet-winning-in-the-age-of-ai-search'
+
 const proofStats = [
-  { value: '50%+', label: 'Traffic from AI search' },
-  { value: '1,000+', label: 'City guides built' },
+  { value: '8,000+', label: 'People from search' },
+  { value: '1,000+', label: 'City guides' },
   { value: '$0', label: 'Spent on ads' },
   { value: '0', label: 'Domain authority at launch' },
 ]
@@ -35,12 +37,12 @@ const steps = [
   {
     when: 'Week 1',
     title: 'Find the questions.',
-    body: 'We lock 20 to 30 questions your buyers ask before they call anyone. I run them through ChatGPT, Perplexity, Gemini and Google AI Overviews and record who gets named. That list is your baseline.',
+    body: 'We lock the questions your buyers ask before they call anyone. I run them through ChatGPT, Perplexity, Gemini and Google AI Overviews and record who gets named. That list is your baseline.',
   },
   {
     when: 'Weeks 2 to 8',
     title: 'Fix what AI reads.',
-    body: 'I rewrite the pages those answers rely on: a direct answer, a named source, current facts, markup an engine can parse. You give me access once; I do the work.',
+    body: 'Every day, my agents re-run your questions across all four engines and flag any answer you lose. I decide the fix and ship it: a direct answer, a named source, current facts, markup an engine can parse.',
   },
   {
     when: 'Day 30 + Day 60',
@@ -83,7 +85,7 @@ const faqs = [
   },
   {
     q: 'How does this turn into revenue?',
-    a: 'AI answers appear at the moment someone is deciding who to contact, so when you are named and linked, buyers arrive already warm. The pilot measures the questions you win before and after, and we can look at AI traffic in your analytics. I do not guarantee a revenue number. What I guarantee is the measurement: same questions, same engines, before and after, in writing.',
+    a: 'AI answers appear at the moment someone is deciding who to contact, so when you are named and linked, buyers arrive already warm. The pilot measures the questions you win before and after, and we can look at your site analytics together. I do not guarantee a revenue number. What I guarantee is the measurement: same questions, same engines, before and after, in writing.',
   },
   {
     q: 'What does the pilot cost?',
@@ -232,14 +234,13 @@ export default function AiSearch() {
                 Forecast
               </p>
               <p className="display-wide mt-3 font-display text-[clamp(3rem,5vw,4.5rem)] font-bold leading-[0.85] tracking-[-0.04em] text-ink">
-                75%<span className="text-accent">+</span>
+                $750B
               </p>
               <p className="mt-4 max-w-[28ch] text-[15px] leading-relaxed text-ink">
-                of Google searches are projected to carry AI summaries by 2028,
-                up from about 50% today.
+                in US revenue will flow through AI search by 2028.
               </p>
               <a
-                href="https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/new-front-door-to-the-internet-winning-in-the-age-of-ai-search"
+                href={MCKINSEY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="undraw mt-3 inline-block font-mono text-[10px] text-mute"
@@ -249,29 +250,45 @@ export default function AiSearch() {
             </div>
           </div>
 
-          <ol
-            aria-label="How Google search has changed"
-            className="mt-10 grid gap-x-8 gap-y-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4"
-          >
-            {timeline.map((item) => (
-              <li key={item.date}>
-                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-accent">
-                  {item.date}
-                </p>
-                <p className="mt-2 text-[15px] leading-snug text-ink">
-                  {item.text}
-                </p>
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
-                >
-                  {item.source}
-                </a>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-10 border-t border-rule pt-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+              <p className="display-wide max-w-[22ch] font-display text-[clamp(1.35rem,2.4vw,1.85rem)] font-semibold leading-snug text-ink">
+                Only 16% of brands track AI search performance.
+              </p>
+              <a
+                href={MCKINSEY_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="undraw font-mono text-[10px] text-mute"
+              >
+                McKinsey, October 2025
+              </a>
+            </div>
+
+            <ol
+              aria-label="How Google search has changed"
+              className="mt-6 grid gap-x-8 gap-y-6 border-t border-rule pt-5 sm:grid-cols-2 lg:grid-cols-4"
+            >
+              {timeline.map((item) => (
+                <li key={item.date}>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-accent">
+                    {item.date}
+                  </p>
+                  <p className="mt-2 text-[15px] leading-snug text-ink">
+                    {item.text}
+                  </p>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="undraw mt-2 inline-block font-mono text-[10px] text-mute"
+                  >
+                    {item.source}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
         </Container>
       </section>
 
@@ -279,20 +296,22 @@ export default function AiSearch() {
         <Container>
           <h2 className="display-wide font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-bold leading-[0.93] tracking-[-0.04em] text-ink">
             <span className="block">Zero authority. Zero ads.</span>
-            <span className="block">Built to be cited.</span>
+            <span className="block">8,000+ people.</span>
           </h2>
           <div className="mt-8 grid gap-10 border-t border-ink pt-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16">
             <div className="min-w-0">
               <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-ink">
                 IsMyTripSafe is my own product, not a client. It answers one
-                question for 1,000+ cities: is it safe to go there? I built it
-                with no domain authority, no audience and no ad budget. More
-                than half of its traffic now comes from AI search, and it still
-                gets regular search traffic too.
+                question for 1,000+ cities: is it safe to go there? Since July
+                2026, more than 8,000 people have found it through search. Most
+                of its Google impressions come from full-question searches like
+                &ldquo;is Cape Town safe to visit&rdquo;, the same questions
+                people now ask AI.
               </p>
               <p className="mt-4 max-w-[44ch] border-l-2 border-accent pl-4 font-display text-[15px] font-semibold leading-snug text-ink">
                 What it proves for your pilot: I know how to take one question
-                from nothing to pages AI engines read, cite and send buyers to.
+                from nothing to pages search engines surface for the full
+                question.
               </p>
               <div className="mt-6">
                 <Link
@@ -351,16 +370,14 @@ export default function AiSearch() {
               </h2>
               <p className="mt-4 max-w-[54ch] text-[17px] leading-relaxed text-silver">
                 I&apos;m one person, not an agency with an account team. I
-                built IsMyTripSafe from zero without ads or domain authority,
-                and more than half its traffic now comes from AI search. I
-                bring the same approach to your business: find the questions
-                buyers ask, then build the pages, sources and facts AI engines
-                read.
+                built IsMyTripSafe by myself. I bring the same approach to your
+                business: find the questions buyers ask, then build the pages,
+                sources and facts AI engines read.
               </p>
               <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-fog">
-                Most SEO agencies bolt AI onto an SEO retainer. I didn&apos;t
-                come from that world: I built for AI search from the start, and
-                the same work still makes Google rank you better.
+                I didn&apos;t come from an SEO agency. I built for AI search
+                from the start, and the same work still makes Google rank you
+                better.
               </p>
             </div>
           </div>
@@ -400,7 +417,7 @@ export default function AiSearch() {
               Free.
             </p>
             <p className="mt-5 font-mono text-[11px] text-surface/90">
-              60 days / 20 to 30 prompts / 4 engines
+              60 days / 4 engines / 2 reports
             </p>
           </div>
 
@@ -463,12 +480,8 @@ export default function AiSearch() {
       <section className="field-panel text-surface">
         <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2>
-              <TtyText
-                text={'WHO GETS\nTHE CALL?'}
-                playOnView
-                className="w-full max-w-[18rem] text-surface sm:max-w-[24rem]"
-              />
+            <h2 className="display-wide max-w-[11ch] font-display text-[clamp(3rem,6.5vw,6.25rem)] font-bold leading-[0.94] tracking-[-0.045em] text-surface">
+              Who gets <span className="text-field-lift">the call?</span>
             </h2>
             <p className="mt-5 max-w-[52ch] text-[1.15rem] leading-relaxed text-surface/85">
               Tell me about your business and one question a customer asks when
