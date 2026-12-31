@@ -73,16 +73,20 @@ const faqs = [
     a: 'Nothing for 60 days. I take five businesses at a time because I do the work myself, and I would rather earn five measured before-and-afters than another case study I do not have yet. At day 60, if it worked and you want to continue, I quote a monthly fee; pricing is set on the call. Nothing auto-renews.',
   },
   {
+    q: 'How does this turn into revenue?',
+    a: 'AI answers show up at the moment someone is deciding who to contact, so when you are named and linked, buyers arrive already warm. The pilot measures the questions you win, before and after; we can also read your analytics for visits from AI tools. I do not guarantee a revenue number, because anyone who does is guessing. I guarantee the measurement.',
+  },
+  {
     q: 'Who is this not for?',
     a: 'Not for you if you want a ranking guarantee, a login you have to operate, or if you have no site and no customers to build on. It works best when a business already has real customers and an offer worth recommending.',
   },
 ]
 
 const description =
-  'GEO for businesses. Malek Hammoud gets your business named in ChatGPT, Perplexity, Gemini and Google AI Overviews, then proves it every month. Free 60-day pilot.'
+  'GEO for businesses. Malek Hammoud gets your business named and recommended in ChatGPT, Perplexity, Gemini and Google AI Overviews, so buyers find you first. Free 60-day pilot.'
 
 export const metadata = pageMetadata({
-  title: 'GEO for businesses: get named in AI answers',
+  title: 'GEO agency: turn AI answers into customers',
   description,
   path: '/ai-search',
 })
@@ -152,11 +156,11 @@ export default function AiSearch() {
       <Container>
         <section className="pb-14 pt-8 sm:pb-20 sm:pt-12">
           <p className="intro font-mono text-[11px] uppercase tracking-[0.14em] text-mute">
-            GEO agency <span className="text-accent">/</span> Independent
-            practice
+            GEO agency <span className="text-accent">/</span> Customers from AI
+            search
           </p>
           <h1 className="intro display-wide mt-5 font-display text-[clamp(2.1rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.045em] text-ink">
-            <span className="block">Get named when</span>
+            <span className="block">Get chosen when</span>
             <span className="block">your customers</span>
             <span className="block">
               ask <span className="text-accent">ChatGPT.</span>
@@ -169,9 +173,10 @@ export default function AiSearch() {
                 className="intro max-w-[40ch] font-body text-[1.25rem] leading-[1.55] text-ink"
                 style={{ animationDelay: '80ms' }}
               >
-                I&apos;m Malek. I run a GEO agency. When someone asks ChatGPT,
+                I&apos;m Malek. I run a GEO agency. When a buyer asks ChatGPT,
                 Perplexity, Gemini or Google for the best option, I get your
-                business named and recommended, then prove it every month.
+                business into the answer. Getting named is step one; the
+                point is the call, the booking and the sale.
               </p>
               <p
                 className="intro mt-4 max-w-[42ch] text-[15.5px] leading-relaxed text-mute"
@@ -404,7 +409,8 @@ export default function AiSearch() {
                 Most SEO agencies bolt AI onto a retainer. SEO gets you a link
                 on a page; GEO gets you named in the answer. I start with GEO,
                 and the same work makes Google rank you better too. When AI
-                names you, buyers arrive already convinced.
+                names you, buyers arrive already convinced. That is how an
+                answer turns into revenue.
               </p>
               <blockquote className="mt-8 border-l-2 border-accent-lift pl-5">
                 <p className="font-body text-[1.35rem] italic leading-snug text-surface">
@@ -429,8 +435,9 @@ export default function AiSearch() {
               What I do. You get the report.
             </h2>
             <p className="max-w-[44ch] text-[16.5px] leading-relaxed text-ink">
-              I fix the pages AI reads, then show you the answers changing. One
-              hour of your time up front, five minutes per report after that.
+              I fix the pages AI reads, then show you which answers changed and
+              what traffic came from them. One hour of your time up front, five
+              minutes per report after that.
             </p>
           </div>
 
@@ -455,7 +462,11 @@ export default function AiSearch() {
           </div>
 
           <div className="max-w-[52ch]">
-            <p className="text-[1.2rem] leading-[1.5] text-surface">
+            <p className="display-wide font-display text-[1.35rem] font-semibold leading-snug text-surface">
+              The point is revenue: more buyers finding you at the moment they
+              decide who to call.
+            </p>
+            <p className="mt-4 text-[1.05rem] leading-[1.55] text-surface">
               One business, one market, 20 to 30 real customer questions across
               ChatGPT, Perplexity, Gemini and Google AI Overviews. I do the work
               from week one through day 60, and you get two short reports. No
@@ -520,7 +531,7 @@ export default function AiSearch() {
           <div>
             <h2>
               <TtyText
-                text={'WHAT DOES AI\nSAY ABOUT YOU?'}
+                text={'TURN AI ANSWERS\nINTO CUSTOMERS.'}
                 playOnView
                 className="w-full max-w-[21rem] text-surface sm:max-w-[34rem]"
               />
@@ -528,8 +539,8 @@ export default function AiSearch() {
             <p className="mt-6 max-w-[52ch] text-[1.15rem] leading-relaxed text-surface/85">
               Send me your business and one question a customer asks when they
               are ready to buy. On the call I will show you what ChatGPT,
-              Perplexity, Gemini and Google say about you today, and who they
-              name instead.
+              Perplexity, Gemini and Google say about you today, who they name
+              instead, and how to get your business into that answer.
             </p>
           </div>
           <div>
