@@ -302,18 +302,16 @@ export default function AiSearch() {
             <div className="min-w-0">
               <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-ink">
                 IsMyTripSafe is not a client project. I built it with River
-                Tompkins; I was the developer. It answers one question for
-                1,000+ cities: is it safe to go there? Hand-optimising every
-                page was slow, so I got lazy and automated the SEO. It worked.
-                Since July 2026, more than 8,000 people have found it through
-                search. Most of its Google impressions come from full-question
-                searches like &ldquo;is Cape Town safe to visit&rdquo;, the
-                same questions people now ask AI.
+                Tompkins; I was the developer. Hand-optimising every page was
+                too slow, so I automated it: I built the system that optimises
+                every page. It worked. Since July 2026, more than 8,000 people
+                have found it through search. Most of its Google impressions
+                come from full-question searches like &ldquo;is Cape Town safe
+                to visit&rdquo;, the same questions people now ask AI.
               </p>
               <p className="mt-4 max-w-[44ch] border-l-2 border-accent pl-4 font-display text-[15px] font-semibold leading-snug text-ink">
-                What it proves for your pilot: I know how to take one question
-                from nothing to pages search engines surface for the full
-                question.
+                What it proves for your pilot: I know how to win the full
+                question, which is what AI answers are built from.
               </p>
               <div className="mt-6">
                 <Link
@@ -373,10 +371,9 @@ export default function AiSearch() {
               <p className="mt-4 max-w-[54ch] text-[17px] leading-relaxed text-silver">
                 I&apos;m one person, not an agency with an account team. I
                 automated the repetitive SEO work on IsMyTripSafe, and the
-                system runs it while I provide the judgment; that gave me time
-                to keep learning and experimenting. I bring the same approach
-                to your business: find the questions buyers ask, then build the
-                pages, sources and facts AI engines read.
+                system runs it while I provide the judgment. I bring the same
+                approach to your business: find the questions buyers ask, then
+                build the pages, sources and facts AI engines read.
               </p>
               <p className="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-fog">
                 I didn&apos;t come from an SEO agency. I built for AI search
@@ -399,9 +396,8 @@ export default function AiSearch() {
               What I do. You get the report.
             </h2>
             <p className="max-w-[44ch] text-[16.5px] leading-relaxed text-ink">
-              I fix the pages AI reads, then show you which answers changed and
-              what traffic came from them. One hour of your time up front, five
-              minutes per report after that.
+              I fix the pages AI reads, then show you what changed. One hour of
+              your time up front, five minutes per report after that.
             </p>
           </div>
 
