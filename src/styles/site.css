@@ -356,26 +356,9 @@ a:focus-visible .plate {
   animation: agent-live 2.2s ease-out infinite;
 }
 
-@keyframes pixel-pop {
-  0% {
-    opacity: 0;
-    transform: scale(0.35);
-  }
-  68% {
-    opacity: 1;
-    transform: scale(1.12);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.pixel-word-block {
+.pixel-agent {
   transform-box: fill-box;
   transform-origin: center;
-  animation: pixel-pop 420ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
-  animation-delay: var(--pixel-delay, 0ms);
 }
 
 @keyframes pixel-blink {
@@ -523,7 +506,6 @@ a:focus-visible .plate {
   .status-dot,
   .tty-text-block,
   .tty-mark.is-playing .tty-mark-block,
-  .pixel-word-block,
   .pixel-blink,
   .agent-live-dot,
   .answer-swap,
@@ -533,7 +515,10 @@ a:focus-visible .plate {
     animation: none !important;
   }
 
-  .pixel-word-block,
+  .pixel-agent {
+    transition: none !important;
+  }
+
   .pixel-blink {
     opacity: 1 !important;
   }

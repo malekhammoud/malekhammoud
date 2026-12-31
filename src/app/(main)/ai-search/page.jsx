@@ -328,7 +328,7 @@ export default function AiSearch() {
       <section className="dark-sheet py-12 text-surface sm:py-16">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.44fr)_minmax(0,1.56fr)] lg:gap-16">
-            <figure className="plate w-full max-w-[220px] self-start border border-deep-rule bg-[#1b1f23] p-1.5">
+            <figure className="plate w-full max-w-[190px] self-start border border-deep-rule bg-[#1b1f23] p-1.5 sm:max-w-[220px]">
               <div className="relative aspect-[4/5] overflow-hidden border border-deep-rule/70 bg-deep">
                 <MaterializeMedia
                   kind="image"
@@ -365,7 +365,7 @@ export default function AiSearch() {
             </div>
           </div>
 
-          <div className="mt-10">
+          <div className="mt-12 sm:mt-16">
             <AgentLoop />
           </div>
         </Container>

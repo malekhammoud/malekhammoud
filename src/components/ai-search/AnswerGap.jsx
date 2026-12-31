@@ -103,7 +103,7 @@ export function AnswerGap() {
               aria-pressed={caseIndex === index}
               onClick={() => chooseCase(index)}
               className={clsx(
-                'specimen-tab pb-1 font-mono text-[11px] transition-colors duration-150',
+                'specimen-tab px-0.5 py-1.5 font-mono text-[11px] transition-colors duration-150',
                 caseIndex === index
                   ? 'is-active text-ink'
                   : 'text-mute hover:text-ink',
@@ -128,7 +128,7 @@ export function AnswerGap() {
               aria-pressed={stage === value}
               onClick={() => chooseStage(value)}
               className={clsx(
-                'px-2.5 py-1 transition-colors duration-150',
+                'px-3 py-1.5 transition-colors duration-150',
                 stage === value
                   ? value === 'day0'
                     ? 'bg-ink text-surface'
