@@ -309,7 +309,7 @@ export default function AiSearch() {
             <span className="block">Zero authority. Zero ads.</span>
             <span className="block">30,000 users.</span>
           </h2>
-          <div className="mt-10 grid gap-10 border-t border-ink pt-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:items-center lg:gap-16">
+          <div className="mt-10 grid gap-10 border-t border-ink pt-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start lg:gap-16">
             <div className="min-w-0">
               <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-ink">
                 IsMyTripSafe is my own product, not a client. It answers one
@@ -322,26 +322,7 @@ export default function AiSearch() {
                 What it proves for your pilot: I know how to take one question
                 from nothing to pages an engine can read, cite and trust.
               </p>
-
-              <dl className="mt-7 border-t-2 border-ink">
-                {proofStats.map((stat) => (
-                  <div
-                    key={stat.label}
-                    className="flex items-baseline justify-between gap-4 border-b border-rule py-3.5"
-                  >
-                    <dt className="max-w-[22ch] font-mono text-[10px] uppercase leading-relaxed tracking-[0.08em] text-mute">
-                      {stat.label}
-                    </dt>
-                    <dd className="display-wide font-display text-[2rem] font-bold leading-none tracking-tight text-ink tabular-nums">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-3 font-mono text-[10px] leading-relaxed text-mute">
-                Cumulative users from IsMyTripSafe analytics, December 2026.
-              </p>
-              <div className="mt-5">
+              <div className="mt-6">
                 <Link
                   href="/projects/ismytripsafe"
                   className="undraw font-display text-sm font-semibold text-accent"
@@ -351,23 +332,26 @@ export default function AiSearch() {
               </div>
             </div>
 
-            <figure className="plate min-w-0 border border-rule bg-panel p-1.5">
-              <div className="relative aspect-[16/10] overflow-hidden border border-rule/70 bg-deep">
-                <MaterializeMedia
-                  kind="image"
-                  src="/images/projects/ismytripsafe.webp"
-                  alt="IsMyTripSafe safety report page for Lebanon showing a score of 52 out of 100"
-                  loading="lazy"
-                  duration={1400}
-                  wrapperClassName="h-full w-full align-top"
-                  className="block h-full w-full object-cover"
-                />
-              </div>
-              <figcaption className="flex items-center justify-between gap-4 px-1 pb-1 pt-2 font-mono text-[10px] text-mute">
-                <span>Plate 01 / IsMyTripSafe</span>
-                <span className="hidden sm:inline">Lebanon, 52 of 100</span>
-              </figcaption>
-            </figure>
+            <div className="min-w-0">
+              <dl className="border-t border-ink">
+                {proofStats.map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="flex items-baseline justify-between gap-6 border-b border-rule py-5"
+                  >
+                    <dt className="max-w-[22ch] font-mono text-[10px] uppercase leading-relaxed tracking-[0.08em] text-mute">
+                      {stat.label}
+                    </dt>
+                    <dd className="display-wide shrink-0 font-display text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none tracking-tight text-ink tabular-nums">
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 font-mono text-[10px] leading-relaxed text-mute">
+                Cumulative users from IsMyTripSafe analytics, December 2026.
+              </p>
+            </div>
           </div>
         </Container>
       </section>
