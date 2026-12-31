@@ -349,9 +349,8 @@ a:focus-visible .plate {
 }
 
 .agent-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 9999px;
+  width: 7px;
+  height: 7px;
   background: var(--accent-lift);
   animation: agent-live 2.2s ease-out infinite;
 }
@@ -359,21 +358,6 @@ a:focus-visible .plate {
 .pixel-agent {
   transform-box: fill-box;
   transform-origin: center;
-}
-
-@keyframes pixel-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-.pixel-blink {
-  animation: pixel-blink 1.1s steps(1, end) infinite;
 }
 
 /* ── Answer gap: interactive answer specimen ──────────────────────────────── */
@@ -506,7 +490,6 @@ a:focus-visible .plate {
   .status-dot,
   .tty-text-block,
   .tty-mark.is-playing .tty-mark-block,
-  .pixel-blink,
   .agent-live-dot,
   .answer-swap,
   .answer-mark,
@@ -517,10 +500,6 @@ a:focus-visible .plate {
 
   .pixel-agent {
     transition: none !important;
-  }
-
-  .pixel-blink {
-    opacity: 1 !important;
   }
 
   .answer-scan {

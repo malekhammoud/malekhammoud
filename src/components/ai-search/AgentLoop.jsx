@@ -10,12 +10,7 @@ import { TTY_GLYPHS } from '@/lib/tty-font-data'
   into the next one. No two pixels move on the same beat.
 */
 
-const WORDS = [
-  { text: 'RESEARCH', line: 'Scanning the questions buyers ask.' },
-  { text: 'THINK', line: 'Reading what changed in the answers.' },
-  { text: 'TEST', line: 'Running the answers again.' },
-  { text: 'REPEAT', line: 'Never stopping.' },
-]
+const WORDS = ['RESEARCH', 'THINK', 'TEST', 'REPEAT']
 
 const CHAR_ADVANCE = 9
 const MAX_COLS = 8 * CHAR_ADVANCE - 1
@@ -40,7 +35,7 @@ function buildBlocks(text) {
   return blocks.sort((a, b) => a.x - b.x || a.y - b.y)
 }
 
-const WORD_BLOCKS = WORDS.map((word) => buildBlocks(word.text))
+const WORD_BLOCKS = WORDS.map((word) => buildBlocks(word))
 const AGENT_COUNT = Math.max(...WORD_BLOCKS.map((blocks) => blocks.length))
 
 function agentColor(index) {
@@ -79,7 +74,6 @@ const AGENTS = Array.from({ length: AGENT_COUNT }, (_, index) => {
 
 export function AgentLoop() {
   const [wordIndex, setWordIndex] = useState(0)
-  const current = WORDS[wordIndex]
 
   useEffect(() => {
     if (
@@ -125,21 +119,12 @@ export function AgentLoop() {
         </svg>
       </div>
 
-      <figcaption className="mt-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-fog">
-          <span
-            className="agent-live-dot mr-2 inline-block align-middle"
-            aria-hidden="true"
-          />
-          Agents running 24/7
-        </p>
-        <p className="mt-2 font-mono text-[11px] leading-relaxed text-silver/80">
-          {current.line}
-          <span
-            aria-hidden="true"
-            className="pixel-blink ml-1.5 inline-block h-2.5 w-1.5 translate-y-[1px] bg-accent-lift"
-          />
-        </p>
+      <figcaption className="mt-5 font-mono text-[10px] uppercase tracking-[0.12em] text-fog">
+        <span
+          className="agent-live-dot mr-2 inline-block align-middle"
+          aria-hidden="true"
+        />
+        Agents running 24/7
       </figcaption>
     </figure>
   )
