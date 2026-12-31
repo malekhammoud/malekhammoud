@@ -1,16 +1,39 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import clsx from 'clsx'
 
-const ROWS = [
-  { year: '2024', ai: 25, search: 43 },
-  { year: '2026', ai: 46, search: 24 },
+/*
+  Two-point slope chart: share of AI users who start purchase research on an
+  AI platform vs a traditional search engine, 2024 to 2026. The lines cross
+  between the two years; that crossing is the whole argument.
+*/
+
+const W = 440
+const H = 250
+const Y_TOP = 26
+const Y_BASE = 200
+const AXIS_MAX = 60
+const X_2024 = 88
+const X_2026 = 350
+
+const yOf = (value) => Y_BASE - (value / AXIS_MAX) * (Y_BASE - Y_TOP)
+
+const SERIES = [
+  {
+    key: 'ai',
+    label: 'AI platform',
+    color: '#A93410',
+    values: [25, 46],
+  },
+  {
+    key: 'search',
+    label: 'Traditional search',
+    color: '#565A51',
+    values: [43, 24],
+  },
 ]
 
-// Plot against 60 so the 46% bar fills most of its track and the crossover
-// reads at a glance instead of looking like two half-empty bars.
-const AXIS_MAX = 60
+const GRID_VALUES = [0, 20, 40, 60]
 
 export function ResearchShift() {
   const figureRef = useRef(null)
@@ -40,91 +63,139 @@ export function ResearchShift() {
   }, [])
 
   return (
-    <figure
-      ref={figureRef}
-      className="min-w-0 border-t-2 border-ink pt-4"
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-mute">
-            Fig. 01
-          </p>
-          <h3 className="mt-1 font-display text-lg font-semibold leading-snug text-ink">
-            Where AI users start purchase research
-          </h3>
-        </div>
-        <span className="font-mono text-[10px] text-mute">2024 → 2026</span>
-      </div>
+    <figure ref={figureRef} className="min-w-0 border-t-2 border-ink pt-4">
+      <h3 className="font-display text-lg font-semibold leading-snug text-ink">
+        Where AI users start purchase research
+      </h3>
 
-      <div className="mt-5 space-y-5">
-        {ROWS.map((row, rowIndex) => (
-          <div key={row.year}>
-            <p className="font-display text-sm font-semibold text-ink">
-              {row.year}
-            </p>
-            <div className="mt-2.5 space-y-3">
-              {[
-                {
-                  label: 'AI platform',
-                  value: row.ai,
-                  delta: row.year === '2026' ? '+21 pts' : null,
-                  barClass: 'bg-accent',
-                  highlight: row.year === '2026',
-                },
-                {
-                  label: 'Traditional search',
-                  value: row.search,
-                  delta: row.year === '2026' ? '−19 pts' : null,
-                  barClass: 'bg-ink/25',
-                  highlight: false,
-                },
-              ].map((item, barIndex) => (
-                <div key={item.label}>
-                  <div className="flex items-baseline justify-between gap-4 font-mono text-[11px] text-ink">
-                    <span>
-                      {item.label}
-                      {item.delta && (
-                        <span
-                          className={clsx(
-                            'ml-2',
-                            item.highlight ? 'text-accent' : 'text-mute',
-                          )}
-                        >
-                          {item.delta}
-                        </span>
-                      )}
-                    </span>
-                    <span
-                      className={clsx(
-                        'tabular-nums',
-                        item.highlight && 'font-medium text-accent',
-                      )}
-                    >
-                      {item.value}%
-                    </span>
-                  </div>
-                  <div className="mt-1.5 h-3 w-full bg-panel">
-                    <div
-                      className={clsx(
-                        'h-3 origin-left transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
-                        item.barClass,
-                      )}
-                      style={{
-                        transform: `scaleX(${
-                          armed ? item.value / AXIS_MAX : 0
-                        })`,
-                        transitionDelay: `${rowIndex * 120 + barIndex * 80}ms`,
-                      }}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[10px] text-ink">
+        {SERIES.map((series) => (
+          <span key={series.key} className="inline-flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="h-[2px] w-4"
+              style={{ backgroundColor: series.color }}
+            />
+            {series.label}
+          </span>
         ))}
       </div>
 
-      <figcaption className="mt-5 text-[12px] leading-relaxed text-mute">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        aria-hidden="true"
+        className="mt-4 h-auto w-full max-w-[560px] overflow-visible"
+      >
+        {GRID_VALUES.map((value) => (
+          <g key={value}>
+            <line
+              x1={46}
+              x2={396}
+              y1={yOf(value)}
+              y2={yOf(value)}
+              stroke="#D5D2C5"
+              strokeWidth="1"
+            />
+            <text
+              x={34}
+              y={yOf(value) + 3.5}
+              textAnchor="end"
+              className="font-mono"
+              fontSize="11"
+              fill="#565A51"
+            >
+              {value}%
+            </text>
+          </g>
+        ))}
+
+        {SERIES.map((series) => (
+          <path
+            key={series.key}
+            d={`M ${X_2024} ${yOf(series.values[0])} L ${X_2026} ${yOf(
+              series.values[1],
+            )}`}
+            fill="none"
+            stroke={series.color}
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            pathLength="1"
+            strokeDasharray="1"
+            strokeDashoffset={armed ? 0 : 1}
+            className="transition-[stroke-dashoffset] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          />
+        ))}
+
+        {SERIES.map((series) => (
+          <g
+            key={series.key}
+            className={`transition-opacity duration-300 delay-700 motion-reduce:transition-none ${
+              armed ? 'opacity-100' : 'opacity-0'
+            }`}
+          >
+            <circle
+              cx={X_2024}
+              cy={yOf(series.values[0])}
+              r="4.5"
+              fill="#F4F2EA"
+              stroke={series.color}
+              strokeWidth="2.5"
+            />
+            <circle
+              cx={X_2026}
+              cy={yOf(series.values[1])}
+              r="4.5"
+              fill="#F4F2EA"
+              stroke={series.color}
+              strokeWidth="2.5"
+            />
+            <text
+              x={X_2024 - 12}
+              y={yOf(series.values[0]) + 4}
+              textAnchor="end"
+              className="font-mono"
+              fontSize="13"
+              fill={series.color}
+            >
+              {series.values[0]}%
+            </text>
+            <text
+              x={X_2026 + 12}
+              y={yOf(series.values[1]) + 4}
+              textAnchor="start"
+              className="font-mono"
+              fontSize="13"
+              fontWeight="600"
+              fill={series.color}
+            >
+              {series.values[1]}%
+            </text>
+          </g>
+        ))}
+
+        <text
+          x={X_2024}
+          y={232}
+          textAnchor="middle"
+          className="font-mono"
+          fontSize="12"
+          fill="#565A51"
+        >
+          2024
+        </text>
+        <text
+          x={X_2026}
+          y={232}
+          textAnchor="middle"
+          className="font-mono"
+          fontSize="12"
+          fill="#565A51"
+        >
+          2026
+        </text>
+      </svg>
+
+      <figcaption className="mt-4 text-[12px] leading-relaxed text-mute">
         Share of AI users who start purchase research on a stand-alone AI
         platform vs a traditional search engine. AI has overtaken search.{' '}
         <a

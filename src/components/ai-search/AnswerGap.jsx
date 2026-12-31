@@ -94,10 +94,25 @@ export function AnswerGap() {
 
   return (
     <figure className="plate border border-ink bg-surface p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-3">
-        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-mute">
-          Specimen · illustrative
-        </span>
+      <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-b border-rule pb-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          {CASES.map((entry, index) => (
+            <button
+              key={entry.tag}
+              type="button"
+              aria-pressed={caseIndex === index}
+              onClick={() => chooseCase(index)}
+              className={clsx(
+                'border-b-2 pb-1 font-mono text-[11px] transition-colors duration-150',
+                caseIndex === index
+                  ? 'border-accent text-ink'
+                  : 'border-transparent text-mute hover:text-ink',
+              )}
+            >
+              {entry.tag}
+            </button>
+          ))}
+        </div>
         <div
           className="inline-flex border border-ink p-0.5 font-mono text-[10px]"
           role="group"
@@ -127,25 +142,6 @@ export function AnswerGap() {
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
-        {CASES.map((entry, index) => (
-          <button
-            key={entry.tag}
-            type="button"
-            aria-pressed={caseIndex === index}
-            onClick={() => chooseCase(index)}
-            className={clsx(
-              'border-b-2 pb-1 font-mono text-[11px] transition-colors duration-150',
-              caseIndex === index
-                ? 'border-accent text-ink'
-                : 'border-transparent text-mute hover:text-ink',
-            )}
-          >
-            {entry.tag}
-          </button>
-        ))}
-      </div>
-
       <div className="mt-5">
         <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-mute">
           A buyer asks · {item.engine}
@@ -165,10 +161,9 @@ export function AnswerGap() {
               : 'pointer-events-none -translate-y-1.5 opacity-0',
           )}
         >
-          <div className="flex items-baseline justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.08em]">
-            <span className="text-mute">AI answer, today</span>
-            <span className="text-accent">Not named</span>
-          </div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-mute">
+            AI answer, today
+          </p>
           <p className="mt-2.5 font-body text-[17px] leading-relaxed text-ink">
             “{item.day0}”
           </p>
@@ -205,9 +200,13 @@ export function AnswerGap() {
             </mark>
             {item.day60After}”
           </p>
-          <div className="mt-5 flex w-fit max-w-full min-w-0 items-center gap-2 border border-field/30 bg-field/10 px-2.5 py-1.5 font-mono text-[10px] text-ink">
-            <span className="shrink-0 text-field">[1]</span>
-            <span className="min-w-0 truncate">{item.cite}</span>
+          <div className="mt-5 flex min-w-0 items-center justify-between gap-4 border border-rule bg-panel/40 px-3 py-2.5 font-mono text-[10px]">
+            <span className="shrink-0 uppercase tracking-[0.08em] text-mute">
+              Cited source
+            </span>
+            <span className="min-w-0 truncate text-right text-ink">
+              {item.cite}
+            </span>
           </div>
         </div>
       </div>

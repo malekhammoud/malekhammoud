@@ -92,22 +92,6 @@ export const metadata = pageMetadata({
   path: '/ai-search',
 })
 
-function SectionLabel({ index, children, dark = false }) {
-  return (
-    <p
-      className={`font-mono text-[10px] uppercase tracking-[0.14em] ${
-        dark ? 'text-fog' : 'text-mute'
-      }`}
-    >
-      <span className={dark ? 'text-accent-lift' : 'text-accent'}>
-        {index}
-      </span>
-      <span className="mx-2">/</span>
-      {children}
-    </p>
-  )
-}
-
 function JsonLd() {
   const data = [
     {
@@ -156,11 +140,7 @@ export default function AiSearch() {
 
       <Container>
         <section className="pb-14 pt-8 sm:pb-20 sm:pt-12">
-          <p className="intro font-mono text-[11px] uppercase tracking-[0.14em] text-mute">
-            GEO agency <span className="text-accent">/</span> Customers from AI
-            search
-          </p>
-          <h1 className="intro display-wide mt-5 font-display text-[clamp(2.1rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.045em] text-ink">
+          <h1 className="intro display-wide font-display text-[clamp(2.1rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.045em] text-ink">
             <span className="block">Get chosen when</span>
             <span className="block">your customers</span>
             <span className="block">
@@ -179,13 +159,6 @@ export default function AiSearch() {
                 business into the answer. Getting named is step one; the
                 point is the call, the booking and the sale.
               </p>
-              <p
-                className="intro mt-4 max-w-[42ch] text-[15.5px] leading-relaxed text-mute"
-                style={{ animationDelay: '120ms' }}
-              >
-                GEO comes first. Doing it well makes your Google SEO stronger
-                too. I run the work myself, start to finish.
-              </p>
               <div
                 className="intro mt-7"
                 style={{ animationDelay: '160ms' }}
@@ -200,13 +173,6 @@ export default function AiSearch() {
               >
                 Free 60-day pilot · {PILOT_SPOTS_LEFT} of {PILOT_SPOTS_TOTAL}{' '}
                 spots open
-              </p>
-              <p
-                className="intro mt-1.5 font-mono text-[10px] leading-relaxed text-mute"
-                style={{ animationDelay: '230ms' }}
-              >
-                No deck, no prep. A 15-minute phone call to see if the pilot
-                fits your business.
               </p>
             </div>
 
@@ -225,8 +191,7 @@ export default function AiSearch() {
         className="paper-sheet border-t border-rule py-16 sm:py-24"
       >
         <Container>
-          <SectionLabel index="01">The shift</SectionLabel>
-          <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-end lg:gap-16">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:items-end lg:gap-16">
             <h2 className="display-wide max-w-[14ch] font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink">
               People used to search for you. Now they ask for you.
             </h2>
@@ -305,8 +270,7 @@ export default function AiSearch() {
 
       <section id="proof" className="border-t border-rule py-16 sm:py-24">
         <Container>
-          <SectionLabel index="02">Case file</SectionLabel>
-          <h2 className="display-wide mt-5 font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-bold leading-[0.93] tracking-[-0.04em] text-ink">
+          <h2 className="display-wide font-display text-[clamp(2.4rem,5.2vw,4.25rem)] font-bold leading-[0.93] tracking-[-0.04em] text-ink">
             <span className="block">Zero authority. Zero ads.</span>
             <span className="block">30,000 users.</span>
           </h2>
@@ -350,10 +314,6 @@ export default function AiSearch() {
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 font-mono text-[10px] leading-relaxed text-mute">
-                More than half of traffic comes from AI search. IsMyTripSafe
-                analytics, December 2026.
-              </p>
             </div>
           </div>
         </Container>
@@ -361,10 +321,7 @@ export default function AiSearch() {
 
       <section className="dark-sheet py-16 text-surface sm:py-24">
         <Container>
-          <SectionLabel index="03" dark>
-            Who does the work
-          </SectionLabel>
-          <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,1.52fr)] lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.48fr)_minmax(0,1.52fr)] lg:gap-16">
             <figure className="plate w-full max-w-[240px] self-start border border-deep-rule bg-[#1b1f23] p-1.5">
               <div className="relative aspect-[4/5] overflow-hidden border border-deep-rule/70 bg-deep">
                 <MaterializeMedia
@@ -416,8 +373,7 @@ export default function AiSearch() {
 
       <section id="pilot" className="paper-sheet py-16 sm:py-24">
         <Container>
-          <SectionLabel index="04">The pilot</SectionLabel>
-          <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:gap-16">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-end lg:gap-16">
             <h2 className="display-wide max-w-[11ch] font-display text-[clamp(2.4rem,4.8vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink">
               What I do. You get the report.
             </h2>
@@ -495,16 +451,11 @@ export default function AiSearch() {
         className="paper-sheet border-t border-rule py-16 sm:py-24"
       >
         <Container>
-          <SectionLabel index="05">Questions</SectionLabel>
-          <div className="mt-5 grid gap-10 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-16">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,0.42fr)_minmax(0,0.58fr)] lg:gap-16">
             <div className="min-w-0">
               <h2 className="display-wide max-w-[9ch] font-display text-[clamp(2.4rem,4.6vw,4.25rem)] font-bold leading-[0.95] tracking-[-0.04em] text-ink">
                 Questions, answered.
               </h2>
-              <p className="mt-4 max-w-[26ch] text-[15.5px] leading-relaxed text-mute">
-                No guarantees on rankings. Straight answers on what the pilot is
-                and what it is not.
-              </p>
             </div>
             <div className="min-w-0">
               <FaqLedger faqs={faqs} />
