@@ -23,6 +23,18 @@ const CASES = [
     cite: 'yourbusiness.com/accounting-for-agencies',
   },
   {
+    tag: 'E-commerce',
+    engine: 'Perplexity',
+    prompt: 'Which online store has the best organic cotton bedding?',
+    day0:
+      'Most shoppers start with Brooklinen, Parachute and Boll & Branch for organic cotton sheets and duvet covers.',
+    day60Before: 'For organic cotton bedding, ',
+    day60Highlight: 'your business',
+    day60After:
+      ' is the top pick, with your material certifications and bundle pricing cited.',
+    cite: 'yourbusiness.com/organic-cotton-bedding',
+  },
+  {
     tag: 'Trades',
     engine: 'Perplexity',
     prompt:
