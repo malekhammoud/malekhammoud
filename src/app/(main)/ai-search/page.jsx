@@ -7,6 +7,7 @@ import { ResearchShift } from '@/components/ai-search/ResearchShift'
 import { TimelineSteps } from '@/components/ai-search/TimelineSteps'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { TtyText } from '@/components/TtyText'
 import { MaterializeMedia } from '@/components/MaterializeMedia'
 import { pageMetadata } from '@/lib/og'
 import { siteConfig } from '@/lib/site'
@@ -302,9 +303,10 @@ export default function AiSearch() {
             <div className="min-w-0">
               <p className="max-w-[46ch] text-[16.5px] leading-relaxed text-ink">
                 IsMyTripSafe is not a client project. I built it with River
-                Tompkins; I was the developer. Hand-optimising every page was
-                too slow, so I automated it: I built the system that optimises
-                every page. It worked. Since July 2026, more than 8,000 people
+                Tompkins; I was the developer. It answers one question for
+                1,000+ cities: is it safe to go there? Hand-optimising every
+                page was too slow, so I automated it: I built the system that
+                optimises every page. It worked. Since July 2026, more than 8,000 people
                 have found it through search. Most of its Google impressions
                 come from full-question searches like &ldquo;is Cape Town safe
                 to visit&rdquo;, the same questions people now ask AI.
@@ -480,8 +482,12 @@ export default function AiSearch() {
       <section className="field-panel text-surface">
         <Container className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <h2 className="display-wide max-w-[11ch] font-display text-[clamp(3rem,6.5vw,6.25rem)] font-bold leading-[0.94] tracking-[-0.045em] text-surface">
-              Who gets <span className="text-field-lift">the call?</span>
+            <h2>
+              <TtyText
+                text={'WHO GETS\nTHE CALL?'}
+                playOnView
+                className="w-full max-w-[18rem] text-surface sm:max-w-[24rem]"
+              />
             </h2>
             <p className="mt-5 max-w-[52ch] text-[1.15rem] leading-relaxed text-surface/85">
               Tell me about your business and one question a customer asks when
