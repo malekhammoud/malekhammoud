@@ -103,10 +103,10 @@ export function AnswerGap() {
               aria-pressed={caseIndex === index}
               onClick={() => chooseCase(index)}
               className={clsx(
-                'border-b-2 pb-1 font-mono text-[11px] transition-colors duration-150',
+                'specimen-tab pb-1 font-mono text-[11px] transition-colors duration-150',
                 caseIndex === index
-                  ? 'border-accent text-ink'
-                  : 'border-transparent text-mute hover:text-ink',
+                  ? 'is-active text-ink'
+                  : 'text-mute hover:text-ink',
               )}
             >
               {entry.tag}
@@ -151,7 +151,7 @@ export function AnswerGap() {
         </p>
       </div>
 
-      <div className="mt-6 grid min-w-0 border-t border-ink pt-5">
+      <div className="relative mt-6 grid min-w-0 overflow-hidden border-t border-ink pt-5">
         <div
           aria-hidden={stage !== 'day0'}
           className={clsx(
@@ -161,19 +161,24 @@ export function AnswerGap() {
               : 'pointer-events-none -translate-y-1.5 opacity-0',
           )}
         >
-          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-mute">
-            AI answer, today
-          </p>
-          <p className="mt-2.5 font-body text-[17px] leading-relaxed text-ink">
-            “{item.day0}”
-          </p>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border border-dashed border-accent bg-surface px-3 py-2.5">
-            <span className="font-mono text-[11px] text-accent">
-              Your business
-            </span>
-            <span className="font-display text-sm font-semibold text-accent">
-              Missing from the answer.
-            </span>
+          <div
+            key={stage === 'day0' ? `d0-active-${caseIndex}` : 'd0-idle'}
+            className={stage === 'day0' ? 'answer-swap' : undefined}
+          >
+            <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-mute">
+              AI answer, today
+            </p>
+            <p className="mt-2.5 font-body text-[17px] leading-relaxed text-ink">
+              “{item.day0}”
+            </p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border border-dashed border-accent bg-surface px-3 py-2.5">
+              <span className="font-mono text-[11px] text-accent">
+                Your business
+              </span>
+              <span className="font-display text-sm font-semibold text-accent">
+                Missing from the answer.
+              </span>
+            </div>
           </div>
         </div>
 
@@ -186,29 +191,43 @@ export function AnswerGap() {
               : 'pointer-events-none translate-y-1.5 opacity-0',
           )}
         >
-          <div className="flex items-baseline justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.08em]">
-            <span className="text-mute">Same prompt, day 60</span>
-            <span className="inline-flex items-center gap-1.5 text-field">
-              <span aria-hidden="true" className="h-1.5 w-1.5 bg-field" />
-              Named + cited
-            </span>
-          </div>
-          <p className="mt-2.5 font-body text-[17px] leading-relaxed text-ink">
-            “{item.day60Before}
-            <mark className="bg-field/15 px-0.5 font-semibold text-ink">
-              {item.day60Highlight}
-            </mark>
-            {item.day60After}”
-          </p>
-          <div className="mt-5 flex min-w-0 items-center justify-between gap-4 border border-rule bg-panel/40 px-3 py-2.5 font-mono text-[10px]">
-            <span className="shrink-0 uppercase tracking-[0.08em] text-mute">
-              Cited source
-            </span>
-            <span className="min-w-0 truncate text-right text-ink">
-              {item.cite}
-            </span>
+          <div
+            key={stage === 'day60' ? `d60-active-${caseIndex}` : 'd60-idle'}
+            className={stage === 'day60' ? 'answer-swap' : undefined}
+          >
+            <div className="flex items-baseline justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.08em]">
+              <span className="text-mute">Same prompt, day 60</span>
+              <span className="inline-flex items-center gap-1.5 text-field">
+                <span aria-hidden="true" className="h-1.5 w-1.5 bg-field" />
+                Named + cited
+              </span>
+            </div>
+            <p className="mt-2.5 font-body text-[17px] leading-relaxed text-ink">
+              “{item.day60Before}
+              <mark className="answer-mark px-0.5 font-semibold text-ink">
+                {item.day60Highlight}
+              </mark>
+              <sup className="ml-0.5 align-super font-mono text-[9px] font-normal text-field">
+                [1]
+              </sup>
+              {item.day60After}”
+            </p>
+            <div className="mt-5 flex min-w-0 items-center justify-between gap-4 border border-rule bg-panel/40 px-3 py-2.5 font-mono text-[10px]">
+              <span className="shrink-0 uppercase tracking-[0.08em] text-mute">
+                Cited source
+              </span>
+              <span className="min-w-0 truncate text-right text-ink">
+                {item.cite}
+              </span>
+            </div>
           </div>
         </div>
+
+        <span
+          key={`scan-${caseIndex}-${stage}`}
+          aria-hidden="true"
+          className="answer-scan"
+        />
       </div>
 
       <figcaption className="mt-4 text-right font-mono text-[10px] leading-relaxed text-mute">

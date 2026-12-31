@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { AgentLoop } from '@/components/ai-search/AgentLoop'
 import { AnswerGap } from '@/components/ai-search/AnswerGap'
 import { FaqLedger } from '@/components/ai-search/FaqLedger'
 import { ResearchShift } from '@/components/ai-search/ResearchShift'
@@ -361,19 +362,11 @@ export default function AiSearch() {
                 come from that world: I built for AI search from the start, and
                 the same work still makes Google rank you better.
               </p>
-              <div className="mt-5 max-w-[54ch] border-l-2 border-accent-lift pl-4">
-                <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-accent-lift">
-                  Agents running 24/7
-                </p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-silver">
-                  My agents never stop. They research the questions buyers ask,
-                  think through what is changing in the answers, and test what
-                  gets your business named across ChatGPT, Perplexity, Gemini
-                  and Google. I make the call on what to fix and tell you what
-                  it means.
-                </p>
-              </div>
             </div>
+          </div>
+
+          <div className="mt-10">
+            <AgentLoop />
           </div>
         </Container>
       </section>
