@@ -6,7 +6,15 @@ import { usePathname } from 'next/navigation'
 import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
+import { Button } from '@/components/Button'
 import { Wordmark } from '@/components/Wordmark'
+
+const clientNav = [
+  { href: '#shift', label: 'Why now' },
+  { href: '#proof', label: 'Proof' },
+  { href: '#pilot', label: 'Pilot' },
+  { href: '#faq', label: 'FAQ' },
+]
 
 const nav = [
   { href: '/projects', label: 'Projects' },
@@ -37,6 +45,47 @@ export function Header() {
 
   const isActive = (href) =>
     pathname === href || (href !== '/' && pathname?.startsWith(`${href}/`))
+
+  // The client page gets a buyer-facing rail: no recruiter links, one action.
+  if (pathname === '/ai-search') {
+    return (
+      <header className="sticky top-0 z-40 border-b border-rule/80 bg-surface/90 backdrop-blur-sm">
+        <Container>
+          <div className="flex h-[72px] items-center justify-between gap-4">
+            <Link
+              href="/ai-search"
+              aria-label="Malek Hammoud, AI search"
+              className="flex min-w-0 items-baseline gap-3"
+            >
+              <Wordmark
+                key={pathname}
+                className="font-display text-xl font-semibold tracking-tight text-ink"
+              />
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.1em] text-mute sm:inline">
+                AI search
+              </span>
+            </Link>
+            <div className="flex items-center gap-6">
+              <nav aria-label="On this page" className="hidden items-center gap-6 md:flex">
+                {clientNav.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className="undraw font-display text-[0.95rem] font-medium text-mute transition hover:text-ink"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+              <Button href="/meet" track="ai-search-header">
+                Book a call
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </header>
+    )
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule/80 bg-surface/90 backdrop-blur-sm">

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import clsx from 'clsx'
 
 import { TTY_GLYPHS } from '@/lib/tty-font-data'
@@ -60,11 +60,33 @@ function buildLayout(text) {
   return { width, height, blocks }
 }
 
-export function TtyText({ text, className }) {
+export function TtyText({ text, className, playOnView = false }) {
   const layout = useMemo(() => buildLayout(text), [text])
   const wrapRef = useRef(null)
   const svgRef = useRef(null)
   const blockRefs = useRef([])
+  const [armed, setArmed] = useState(!playOnView)
+
+  useEffect(() => {
+    if (!playOnView || armed) return undefined
+    const wrap = wrapRef.current
+    if (!wrap) return undefined
+    if (typeof window.IntersectionObserver !== 'function') {
+      const timer = window.setTimeout(() => setArmed(true), 0)
+      return () => window.clearTimeout(timer)
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setArmed(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(wrap)
+    return () => observer.disconnect()
+  }, [playOnView, armed])
 
   useEffect(() => {
     const wrap = wrapRef.current
@@ -175,7 +197,14 @@ export function TtyText({ text, className }) {
   }, [layout])
 
   return (
-    <span ref={wrapRef} className={clsx('tty-text block select-none', className)}>
+    <span
+      ref={wrapRef}
+      className={clsx(
+        'tty-text block select-none',
+        armed && 'is-armed',
+        className,
+      )}
+    >
       <span className="sr-only">{text.replace(/\n/g, ' ')}</span>
       <svg
         ref={svgRef}

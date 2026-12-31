@@ -2,12 +2,14 @@
 
 import { usePathname } from 'next/navigation'
 
+import { ClientFooter } from '@/components/ClientFooter'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 
 export function Layout({ children }) {
   const pathname = usePathname()
   const bare = pathname === '/meet'
+  const isAiSearch = pathname === '/ai-search'
 
   return (
     <>
@@ -23,7 +25,7 @@ export function Layout({ children }) {
       <main id="main" className="flex-auto">
         {children}
       </main>
-      {!bare && <Footer />}
+      {!bare && (isAiSearch ? <ClientFooter /> : <Footer />)}
     </>
   )
 }

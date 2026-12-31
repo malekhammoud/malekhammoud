@@ -151,6 +151,25 @@ body::before {
   animation: status-pulse 2.4s ease-out 2;
 }
 
+/* ── Opaque paper: grain without the tiling ───────────────────────────────── */
+/* Same paper stock as the body, minus the Penrose lines. Quiet sections sit
+   on this so the hero and the case file keep the pattern as a watermark. */
+.paper-sheet {
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Ink-dark stock with the tiling reversed, so the dark chapter belongs to
+   the same printed system instead of reading as a flat dark-mode band. */
+.dark-sheet {
+  background-color: var(--deep);
+  background-image: url('/penrose-field-light.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 /* ── Footnotes ─────────────────────────────────────────────────────────────── */
 .footnote-marker {
   font-family: var(--font-mono);
@@ -259,12 +278,16 @@ a:focus-visible .plate {
 .tty-text-block {
   transform-box: fill-box;
   transform-origin: center;
-  animation: tty-text-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
-  animation-delay: var(--tty-text-delay, 0ms);
   transition:
     transform 420ms cubic-bezier(0.22, 0.8, 0.25, 1),
     opacity 320ms ease;
   transition-delay: calc(var(--tty-text-delay, 0ms) * 0.28);
+}
+
+/* The blocks are visible without JS; the assembly plays once armed. */
+.tty-text.is-armed .tty-text-block {
+  animation: tty-text-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  animation-delay: var(--tty-text-delay, 0ms);
 }
 
 .tty-text.is-tracking .tty-text-block {

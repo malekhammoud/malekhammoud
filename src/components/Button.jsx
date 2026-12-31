@@ -12,6 +12,7 @@ const variants = {
   primary: 'bg-ink px-5 py-3 text-surface hover:bg-accent',
   secondary:
     'border border-ink px-5 py-3 text-ink hover:bg-ink hover:text-surface',
+  light: 'bg-surface px-5 py-3 text-ink hover:bg-ink hover:text-surface',
   quiet: 'border border-rule px-4 py-2.5 text-ink hover:border-ink',
 }
 
