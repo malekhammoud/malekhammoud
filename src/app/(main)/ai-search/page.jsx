@@ -26,6 +26,7 @@ const PILOT_SPOTS_TAKEN = PILOT_SPOTS_TOTAL - PILOT_SPOTS_LEFT
 
 const proofStats = [
   { value: '30,000', label: 'People who have used it, cumulative' },
+  { value: '50%+', label: 'Traffic from AI search' },
   { value: '$0', label: 'Spent on ads' },
   { value: '0', label: 'Domain authority at launch' },
 ]
@@ -315,12 +316,13 @@ export default function AiSearch() {
                 IsMyTripSafe is my own product, not a client. It answers one
                 question for 1,000+ cities: is it safe to go there? I built it
                 with no domain authority, no audience and no ad budget. 30,000
-                people have used it. It still gets regular search traffic, and
+                people have used it, and more than half of its traffic now
+                comes from AI search. It still gets regular search traffic, and
                 that traffic has turned into real sales.
               </p>
               <p className="mt-4 max-w-[44ch] border-l-2 border-accent pl-4 font-display text-[15px] font-semibold leading-snug text-ink">
                 What it proves for your pilot: I know how to take one question
-                from nothing to pages an engine can read, cite and trust.
+                from nothing to pages AI engines read, cite and send buyers to.
               </p>
               <div className="mt-6">
                 <Link
@@ -349,7 +351,8 @@ export default function AiSearch() {
                 ))}
               </dl>
               <p className="mt-3 font-mono text-[10px] leading-relaxed text-mute">
-                Cumulative users from IsMyTripSafe analytics, December 2026.
+                More than half of traffic comes from AI search. IsMyTripSafe
+                analytics, December 2026.
               </p>
             </div>
           </div>
