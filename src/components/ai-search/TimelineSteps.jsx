@@ -52,7 +52,7 @@ export function TimelineSteps({ steps }) {
             refs.current[index] = node
           }}
           data-step={index}
-          className="grid gap-3 border-b border-rule py-6 sm:grid-cols-[10rem_1fr] sm:gap-8"
+          className="grid gap-3 border-b border-rule py-5 sm:grid-cols-[10rem_1fr] sm:gap-8"
         >
           <div className="flex items-start gap-3 sm:pt-0.5">
             <span
@@ -74,14 +74,9 @@ export function TimelineSteps({ steps }) {
             </span>
           </div>
           <div className="min-w-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <h3 className="font-display text-[1.35rem] font-semibold leading-snug text-ink">
-                {step.title}
-              </h3>
-              <span className="font-mono text-[10px] text-mute">
-                {step.output}
-              </span>
-            </div>
+            <h3 className="font-display text-[1.35rem] font-semibold leading-snug text-ink">
+              {step.title}
+            </h3>
             <p className="mt-1.5 max-w-[60ch] text-[15.5px] leading-relaxed text-mute">
               {step.body}
             </p>

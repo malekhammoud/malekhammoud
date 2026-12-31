@@ -21,8 +21,8 @@ export function ClientFooter() {
               className="display-wide font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl"
             />
             <p className="mt-3 max-w-sm text-base leading-relaxed text-mute">
-              GEO that turns AI answers into customers. Independent practice
-              by Malek Hammoud.
+              AI search optimization that turns answers into customers.
+              Independent practice by Malek Hammoud.
             </p>
           </div>
 

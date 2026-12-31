@@ -212,8 +212,7 @@ export function AnswerGap() {
       </div>
 
       <figcaption className="mt-4 text-right font-mono text-[10px] leading-relaxed text-mute">
-        Illustrative example, not a client result · 20 to 30 real prompts · 4
-        engines
+        Illustrative example, not a client result.
       </figcaption>
     </figure>
   )
