@@ -191,7 +191,7 @@ export default function AiSearch() {
                 className="intro mt-1.5 font-mono text-[10px] leading-relaxed text-mute"
                 style={{ animationDelay: '230ms' }}
               >
-                24/7 agents research, think and test.
+                Agents check your questions every day. I fix what they find.
               </p>
             </div>
 
