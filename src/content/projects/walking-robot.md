@@ -61,8 +61,8 @@ stack:
   - Stepper motor control
   - Forward kinematics
 links:
-  - label: Robotics Systems Log
-    href: /logs/walking-robot
+  - label: Robotics Systems Write-up
+    href: /write-ups/walking-robot
   - label: GitHub
     href: >-
       https://github.com/malekhammoud/Autonomous-Litter-Detection-System/tree/main/walking-robot

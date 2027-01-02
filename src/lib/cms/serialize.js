@@ -150,7 +150,7 @@ export function normalizeMedia(value) {
 
 export function normalizeLog(input) {
   const content = String(input.content || '').trim()
-  const title = String(input.title || '').trim() || 'Untitled log'
+  const title = String(input.title || '').trim() || 'Untitled write-up'
   const rawSlug = slugify(input.slug) || slugify(title)
   const slug = rawSlug.replace(/\.md$/, '')
 
@@ -167,7 +167,7 @@ export function normalizeLog(input) {
     readTime:
       String(input.readTime || '').trim() ||
       `${estimateReadTime(content)} min read`,
-    category: String(input.category || '').trim() || 'Log',
+    category: String(input.category || '').trim() || 'Write-up',
     description: String(input.description || '').trim(),
     content,
   }

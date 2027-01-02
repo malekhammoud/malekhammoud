@@ -40,7 +40,7 @@ export const buildLog = [
     year: '2026',
     title: 'Shadow Stalker',
     subtitle: 'A drone fleet that finds a moving boat in a Gazebo and ArduPilot Arctic simulation. A fixed-wing spots it, a quadcopter closes in, and the median position error drops from 79 m to 12.4 m.',
-    href: '/logs/shadow-stalker',
+    href: '/write-ups/shadow-stalker',
     source: 'Hack the North 2026, 1st place in the Dominion Dynamics sponsor track.',
     image: {
       src: '/images/logs/shadow-stalker/wing-refined-fix.jpg',
@@ -76,7 +76,7 @@ export const buildLog = [
     title: 'Drone litter-mapping system',
     subtitle: 'An F450 drone that flies GPS waypoint grids, detects litter with YOLOv5 at 90% accuracy, and tags each hit to a live map.',
     href: '/projects/litter-detection',
-    source: 'Research paper and write-up in the logs.',
+    source: 'Research paper and write-up.',
     image: {
       src: '/videos/drone.poster.jpg',
       video: '/videos/drone',
@@ -114,7 +114,7 @@ export const logSources = {
   'shadow-stalker': 'https://github.com/malekhammoud/Drone-Sim',
 }
 
-/* Logs pinned to the top of /logs with a "Start here" badge, in order. */
+/* Write-ups pinned to the top of /write-ups with a "Start here" badge, in order. */
 export const startHereLogs = ['shadow-stalker']
 
 export const contactLinks = [

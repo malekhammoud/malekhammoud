@@ -80,7 +80,7 @@ const chapters = [
   {
     year: 'Now',
     heading: 'Currently.',
-    body: 'I’m in first-year computer science at McMaster. Most weeks I’m maintaining Flow Arch, building AI search systems for clients, running LLMs locally with MLX so data never leaves the machine, and writing up the hard parts in the logs. I’m open to select client projects and Summer 2027 roles.',
+    body: 'I’m in first-year computer science at McMaster. Most weeks I’m maintaining Flow Arch, building AI search systems for clients, running LLMs locally with MLX so data never leaves the machine, and writing up the hard parts. I’m open to select client projects and Summer 2027 roles.',
   },
 ]
 
@@ -101,7 +101,7 @@ const fieldNotes = [
     src: '/images/photos/htn.webp',
     alt: 'The Shadow Stalker team at Hack the North 2026',
     caption: 'Hack the North 2026 / Shadow Stalker',
-    href: '/logs/shadow-stalker',
+    href: '/write-ups/shadow-stalker',
   },
 ]
 

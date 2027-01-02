@@ -56,8 +56,8 @@ links:
   - label: ProjectBoard Poster
     href: >-
       https://partner.projectboard.world/ysc/project/greenguardian-automated-weed-detection-and-elimination
-  - label: Engineering Log
-    href: /logs/GreenGuardian
+  - label: Engineering Write-up
+    href: /write-ups/GreenGuardian
   - label: GitHub
     href: >-
       https://github.com/malekhammoud/GreenGuardian-Automated-Weed-Detection-and-Elimination

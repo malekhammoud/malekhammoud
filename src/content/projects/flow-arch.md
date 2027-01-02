@@ -50,8 +50,8 @@ links:
     href: 'https://flowarch-os.github.io/'
   - label: SourceForge
     href: 'https://sourceforge.net/projects/flow-arch/'
-  - label: Technical Log
-    href: /logs/flow-arch
+  - label: Technical Write-up
+    href: /write-ups/flow-arch
 caseStudyText:
   problem: >-
     Every focus tool I'd used ran inside the environment it was meant to

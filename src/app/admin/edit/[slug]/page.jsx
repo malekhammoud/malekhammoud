@@ -43,7 +43,7 @@ export default async function EditLogPage({ params }) {
           href="/admin"
           className="font-mono text-2xs uppercase tracking-wider text-mute transition hover:text-accent"
         >
-          ← All logs
+          ← All write-ups
         </Link>
       </header>
       <LogEditor initial={initial} mode="edit" />

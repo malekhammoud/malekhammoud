@@ -8,7 +8,7 @@ const STATIC_ROUTES = [
   { path: '', priority: 1.0, changeFrequency: 'monthly' },
   { path: '/projects', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/contact', priority: 0.8, changeFrequency: 'monthly' },
-  { path: '/logs', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/write-ups', priority: 0.8, changeFrequency: 'weekly' },
   { path: '/resume', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/ai-search', priority: 0.8, changeFrequency: 'monthly' },
@@ -40,7 +40,7 @@ export default async function sitemap() {
     const logs = getAllLogs()
     entries.push(
       ...logs.map((log) => ({
-        url: `${siteConfig.url}/logs/${log.slug}`,
+        url: `${siteConfig.url}/write-ups/${log.slug}`,
         ...(log.date ? { lastModified: new Date(log.date) } : {}),
         changeFrequency: 'monthly',
         priority: 0.7,

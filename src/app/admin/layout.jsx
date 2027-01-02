@@ -28,7 +28,7 @@ function AdminHeader() {
             href="/admin"
             className="font-mono text-2xs uppercase tracking-wider text-ink transition hover:text-accent"
           >
-            Logs
+            Write-ups
           </Link>
           <Link
             href="/admin/projects"
@@ -40,7 +40,7 @@ function AdminHeader() {
             href="/admin/new"
             className="font-mono text-2xs uppercase tracking-wider text-ink transition hover:text-accent"
           >
-            New log
+            New write-up
           </Link>
           <a
             href="/"

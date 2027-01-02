@@ -17,15 +17,15 @@ export default function NotFound() {
           That page isn’t here.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-mute">
-          It may have moved. Try the projects or the logs.
+          It may have moved. Try the projects or the write-ups.
         </p>
         <div className="mt-9 flex flex-wrap gap-4">
           <Button href="/">Home</Button>
           <Button href="/projects" variant="secondary">
             Projects
           </Button>
-          <Button href="/logs" variant="secondary">
-            Logs
+          <Button href="/write-ups" variant="secondary">
+            Write-ups
           </Button>
         </div>
       </div>

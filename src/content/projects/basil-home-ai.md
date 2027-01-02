@@ -52,8 +52,8 @@ links:
     href: 'https://basilhome.ca/'
   - label: Devpost
     href: 'https://devpost.com/software/fridge-mind'
-  - label: Technical Log
-    href: /logs/basil-home-ai
+  - label: Technical Write-up
+    href: /write-ups/basil-home-ai
 caseStudyText:
   problem: >-
     Household food waste is a visibility problem. Groceries get pushed to the

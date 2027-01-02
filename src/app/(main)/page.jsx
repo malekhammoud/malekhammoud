@@ -29,7 +29,7 @@ function NoteCard({ log }) {
   const media = primaryMedia(log)
   return (
     <Link
-      href={`/logs/${log.slug}`}
+      href={`/write-ups/${log.slug}`}
       className="plate group flex flex-col rounded border border-rule bg-panel p-1.5 transition hover:border-accent"
     >
       <div className="relative aspect-[16/9] overflow-hidden rounded-sm border border-rule/70 bg-deep">
@@ -254,20 +254,20 @@ export default function Home() {
           <div className="mb-6 flex items-end justify-between gap-4">
             <div>
               <p className="font-mono text-[11px] text-mute">
-                <span className="text-accent">$</span> ls logs/
+                <span className="text-accent">$</span> ls write-ups/
               </p>
               <h2 className="mt-3">
                 <TtyText
-                  text={'LOGS ON\nTHE HARD PARTS.'}
+                  text={'WRITE-UPS ON\nTHE HARD PARTS.'}
                   className="w-full max-w-[19rem] text-ink sm:max-w-[22rem]"
                 />
               </h2>
             </div>
             <Link
-              href="/logs"
+              href="/write-ups"
               className="undraw shrink-0 font-display text-sm font-semibold text-accent"
             >
-              All logs <span aria-hidden="true">-&gt;</span>
+              All write-ups <span aria-hidden="true">-&gt;</span>
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

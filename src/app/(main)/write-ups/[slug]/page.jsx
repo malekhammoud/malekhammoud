@@ -54,11 +54,11 @@ export async function generateMetadata(props) {
     // The (main) layout's title template already appends the site name.
     title: log.title,
     description: log.description,
-    alternates: { canonical: `/logs/${log.slug}` },
+    alternates: { canonical: `/write-ups/${log.slug}` },
     ...socialMetadata({
       title: log.title,
       description: log.description,
-      path: `/logs/${log.slug}`,
+      path: `/write-ups/${log.slug}`,
       image: heroImage(log),
     }),
   }
@@ -86,10 +86,10 @@ export default async function LogDetailPage(props) {
       <div className="mx-auto max-w-measure py-12 sm:py-16">
         <nav aria-label="Breadcrumb">
           <Link
-            href="/logs"
+            href="/write-ups"
             className="font-display text-sm font-semibold text-mute transition hover:text-accent"
           >
-            &lt;- all logs
+            &lt;- all write-ups
           </Link>
         </nav>
 

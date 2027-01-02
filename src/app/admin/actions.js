@@ -100,13 +100,13 @@ export async function saveLogAction(prevState, formData) {
     return { error: 'A slug is required (it is auto-derived from the title).' }
   }
   if (!isNew && originalSlug !== slug) {
-    return { error: 'The slug is fixed after a log is created. Create a new log instead.' }
+    return { error: 'The slug is fixed after a write-up is created. Create a new write-up instead.' }
   }
 
   // Resolve the existing content file case-insensitively. GitHub paths are
   // case-sensitive, so a file named "Robotics.md" with slug "robotics" would
   // otherwise be written to a brand-new "robotics.md", leaving both files to
-  // publish duplicate /logs pages.
+  // publish duplicate /write-ups pages.
   let contentPath = `src/content/logs/${slug}.md`
   try {
     const existing = await resolveBlobPath('src/content/logs', `${slug}.md`)
@@ -118,7 +118,7 @@ export async function saveLogAction(prevState, formData) {
 
   try {
     if (await fileExists(contentPath)) {
-      if (isNew) return { error: `A log with the slug "${slug}" already exists.` }
+      if (isNew) return { error: `A write-up with the slug "${slug}" already exists.` }
     }
   } catch (error) {
     if (error instanceof GithubError) return { error: error.message }
@@ -163,7 +163,7 @@ export async function saveLogAction(prevState, formData) {
 
   const imageNoun = uploads.length ? ` + ${uploads.length} image${uploads.length === 1 ? '' : 's'}` : ''
   const action = isNew ? 'Add' : 'Update'
-  const message = `${action} log: ${slug}${imageNoun}`
+  const message = `${action} write-up: ${slug}${imageNoun}`
 
   try {
     await commitChanges({ message, filesToWrite, filesToDelete: deletes })
@@ -174,8 +174,8 @@ export async function saveLogAction(prevState, formData) {
     throw error
   }
 
-  revalidatePath('/logs', 'page')
-  revalidatePath('/logs/[slug]', 'page')
+  revalidatePath('/write-ups', 'page')
+  revalidatePath('/write-ups/[slug]', 'page')
   revalidatePath('/')
 
   redirect(`/admin?saved=1&slug=${encodeURIComponent(slug)}`)
@@ -207,14 +207,14 @@ export async function deleteLogAction(formData) {
   const filesToDelete = [contentPath, ...imagePaths]
 
   try {
-    await commitChanges({ message: `Delete log: ${slug}`, filesToDelete })
+    await commitChanges({ message: `Delete write-up: ${slug}`, filesToDelete })
   } catch (error) {
     if (error instanceof GithubError) return { error: error.message }
     throw error
   }
 
-  revalidatePath('/logs', 'page')
-  revalidatePath('/logs/[slug]', 'page')
+  revalidatePath('/write-ups', 'page')
+  revalidatePath('/write-ups/[slug]', 'page')
   revalidatePath('/')
 
   redirect(`/admin?deleted=1&slug=${encodeURIComponent(slug)}`)
@@ -245,7 +245,7 @@ export async function saveProjectAction(prevState, formData) {
     return { error: 'The slug is fixed after a project is created. Create a new project instead.' }
   }
 
-  // Same case-insensitive resolution as logs, which prevents writing a new
+  // Same case-insensitive resolution as write-ups, which prevents writing a new
   // lowercase file next to an existing mixed-case project file.
   let contentPath = `src/content/projects/${slug}.md`
   try {

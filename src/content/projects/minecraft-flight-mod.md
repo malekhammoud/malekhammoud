@@ -45,8 +45,8 @@ links:
     href: 'https://www.youtube.com/watch?v=XpVNSnGqamM'
   - label: GitHub
     href: 'https://github.com/malekhammoud/PlaneCraft'
-  - label: Engineering Log
-    href: /logs/minecraft-flight-mod
+  - label: Engineering Write-up
+    href: /write-ups/minecraft-flight-mod
 caseStudyText:
   problem: >-
     Minecraft has no aerodynamics. Entities either fall or float, so nothing

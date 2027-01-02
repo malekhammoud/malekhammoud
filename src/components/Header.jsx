@@ -18,7 +18,7 @@ const clientNav = [
 
 const nav = [
   { href: '/projects', label: 'Projects' },
-  { href: '/logs', label: 'Logs' },
+  { href: '/write-ups', label: 'Write-ups' },
   { href: '/about', label: 'About' },
   { href: '/resume', label: 'Résumé' },
   { href: '/contact', label: 'Contact' },

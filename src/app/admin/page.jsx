@@ -27,7 +27,7 @@ export default async function AdminDashboard({ searchParams }) {
         <div>
           <p className="font-mono text-2xs uppercase tracking-[0.16em] text-accent">Admin</p>
           <div className="mt-3 flex items-center gap-4">
-            <h1 className="font-display text-2xl font-semibold">Logs</h1>
+            <h1 className="font-display text-2xl font-semibold">Write-ups</h1>
             <AdminTabs active="logs" />
           </div>
         </div>
@@ -35,7 +35,7 @@ export default async function AdminDashboard({ searchParams }) {
           href="/admin/new"
           className="rounded bg-accent px-4 py-2.5 font-display text-sm font-semibold text-surface transition hover:bg-ink"
         >
-          + New log
+          + New write-up
         </Link>
       </header>
 
@@ -76,7 +76,7 @@ export default async function AdminDashboard({ searchParams }) {
             </div>
             <div className="flex items-center gap-2">
               <a
-                href={`/logs/${log.slug}`}
+                href={`/write-ups/${log.slug}`}
                 target="_blank"
                 rel="noreferrer"
                 className="rounded border border-rule px-2.5 py-1.5 font-mono text-2xs uppercase tracking-wider text-mute transition hover:text-accent"
@@ -97,7 +97,7 @@ export default async function AdminDashboard({ searchParams }) {
 
       {logs.length === 0 && (
         <p className="rounded border border-rule bg-panel/40 px-4 py-8 text-center font-mono text-sm text-mute">
-          No logs yet. <Link href="/admin/new" className="text-accent hover:underline">Write the first one →</Link>
+          No write-ups yet. <Link href="/admin/new" className="text-accent hover:underline">Write the first one →</Link>
         </p>
       )}
     </div>

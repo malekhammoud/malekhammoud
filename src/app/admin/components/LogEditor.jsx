@@ -60,7 +60,7 @@ export function LogEditor({ initial, mode }) {
                 setTitle(e.target.value)
                 if (!isEdit) setSlug(clientSlugify(e.target.value))
               }}
-              placeholder="An engineering log…"
+              placeholder="A project write-up…"
               required
               maxLength={160}
             />
@@ -72,7 +72,7 @@ export function LogEditor({ initial, mode }) {
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 readOnly={isEdit}
-                placeholder="my-log-slug"
+                placeholder="my-write-up-slug"
                 className={isEdit ? 'cursor-not-allowed opacity-60' : ''}
               />
             </Field>
@@ -98,7 +98,7 @@ export function LogEditor({ initial, mode }) {
             <Input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="Robotics, Python, OpenCV" />
           </Field>
 
-          <Field label="Description" hint="shown on /logs and previews">
+          <Field label="Description" hint="shown on /write-ups and previews">
             <Textarea
               rows={3}
               value={description}
@@ -205,7 +205,7 @@ export function LogEditor({ initial, mode }) {
               disabled={pending}
               className="w-full rounded bg-accent px-4 py-3 font-display text-sm font-semibold text-surface transition hover:bg-ink disabled:opacity-60"
             >
-              {pending ? 'Publishing…' : isEdit ? 'Publish changes' : 'Publish log'}
+              {pending ? 'Publishing…' : isEdit ? 'Publish changes' : 'Publish write-up'}
             </button>
 
             <p className="font-mono text-[11px] leading-relaxed text-mute">

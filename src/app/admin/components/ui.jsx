@@ -63,7 +63,7 @@ export function AdminTabs({ active }) {
             : 'rounded px-3 py-1.5 font-mono text-xs text-mute transition hover:text-ink'
         }
       >
-        Logs
+        Write-ups
       </Link>
       <Link
         href="/admin/projects"

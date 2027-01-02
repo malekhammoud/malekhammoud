@@ -1,5 +1,5 @@
 /*
-  Prose styles for markdown content (/logs). Built from the site tokens — see
+  Prose styles for markdown content (/write-ups). Built from the site tokens — see
   tailwind.config.js. Dense: 68ch measure, serif body.
 */
 module.exports = ({ theme }) => ({

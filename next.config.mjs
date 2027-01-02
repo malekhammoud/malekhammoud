@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   outputFileTracingIncludes: {
-    '/logs/*': ['./src/app/(main)/logs/**/*'],
+    '/write-ups/*': ['./src/app/(main)/write-ups/**/*'],
     '/projects/*': ['./src/app/(main)/projects/**/*'],
     // The admin reads src/content/**/*.md at runtime via fs, so the
     // serverless functions need those files traced into the bundle.
@@ -54,8 +54,10 @@ const nextConfig = {
     return [
       { source: '/work', destination: '/projects', permanent: true },
       { source: '/work/:slug*', destination: '/projects/:slug*', permanent: true },
-      { source: '/articles', destination: '/logs', permanent: true },
-      { source: '/articles/:slug*', destination: '/logs/:slug*', permanent: true },
+      { source: '/articles', destination: '/write-ups', permanent: true },
+      { source: '/articles/:slug*', destination: '/write-ups/:slug*', permanent: true },
+      { source: '/logs', destination: '/write-ups', permanent: true },
+      { source: '/logs/:slug*', destination: '/write-ups/:slug*', permanent: true },
       { source: '/CV.pdf', destination: '/resume.pdf', permanent: true },
       { source: '/services', destination: '/projects', permanent: true },
       { source: '/geo', destination: '/ai-search', permanent: true },

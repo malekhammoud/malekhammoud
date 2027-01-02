@@ -53,10 +53,10 @@ stack:
 links:
   - label: Research Paper (PDF)
     href: /Autonomous_Litter_Detection_and_Recovery_System.pdf
-  - label: Drone Anatomy Log
-    href: /logs/Anatomy-Drone
-  - label: Pixhawk Integration Log
-    href: /logs/rpi-pixhawk-drone
+  - label: Drone Anatomy Write-up
+    href: /write-ups/Anatomy-Drone
+  - label: Pixhawk Integration Write-up
+    href: /write-ups/rpi-pixhawk-drone
   - label: Walking Robot
     href: /projects/walking-robot
 caseStudyText:

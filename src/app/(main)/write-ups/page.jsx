@@ -7,16 +7,16 @@ import { getAllLogs } from '@/lib/logs'
 import { startHereLogs } from '@/lib/site'
 
 export const metadata = {
-  title: 'Logs',
+  title: 'Write-ups',
   description:
-    'Build logs by Malek Hammoud on robotics, drones, computer vision, Linux, and running AI locally.',
-  alternates: { canonical: '/logs' },
+    'Write-ups by Malek Hammoud on robotics, drones, computer vision, Linux, and running AI locally.',
+  alternates: { canonical: '/write-ups' },
 }
 
 export const dynamic = 'force-static'
 
-export default function LogsCatalog() {
-  // Pinned "Start here" logs lead the list; everything else stays newest first.
+export default function WriteUpsCatalog() {
+  // Pinned "Start here" write-ups lead the list; everything else stays newest first.
   const all = getAllLogs()
   const pinned = startHereLogs
     .map((slug) => all.find((log) => log.slug.toLowerCase() === slug.toLowerCase()))
@@ -27,11 +27,11 @@ export default function LogsCatalog() {
     <Container>
       <header className="max-w-[62ch] pb-12 pt-14 sm:pb-16 sm:pt-20">
         <p className="mb-4 text-xs text-mute">
-          <span className="text-accent">$</span> ls logs/
+          <span className="text-accent">$</span> ls write-ups/
         </p>
         <h1 className="mt-3">
           <TtyText
-            text={'LOGS ON\nTHE HARD PARTS.'}
+            text={'WRITE-UPS ON\nTHE HARD PARTS.'}
             className="w-full max-w-[19rem] text-ink sm:max-w-[23rem]"
           />
         </h1>
@@ -48,7 +48,7 @@ export default function LogsCatalog() {
         {logs.map((log) => (
           <li key={log.slug}>
             <Link
-              href={`/logs/${log.slug}`}
+              href={`/write-ups/${log.slug}`}
               className={
                 log.thumb || log.media
                   ? 'group grid gap-6 border-b border-rule py-10 sm:grid-cols-[5.5rem_20rem_minmax(0,1fr)] sm:items-start sm:gap-8 sm:py-12'
